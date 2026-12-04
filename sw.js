@@ -1,0 +1,58 @@
+/* خدها ستور — service worker
+   Cache-first app shell for the single-file store site, so the installed
+   PWA opens instantly and still shows the store shell when offline.
+   Bump CACHE when the site build changes meaningfully. */
+var CACHE = "khodha-store-v1";
+var SHELL = [
+  "./",
+  "index.html",
+  "manifest.json",
+  "icon-192.png",
+  "icon-512.png"
+];
+
+self.addEventListener("install", function (event) {
+  event.waitUntil(
+    caches.open(CACHE).then(function (cache) {
+      // add one by one so a single missing file never fails the whole install
+      return Promise.all(SHELL.map(function (url) {
+        return cache.add(url).catch(function () {});
+      }));
+    }).then(function () { return self.skipWaiting(); })
+  );
+});
+
+self.addEventListener("activate", function (event) {
+  event.waitUntil(
+    caches.keys().then(function (keys) {
+      return Promise.all(keys.map(function (k) {
+        return k === CACHE ? null : caches.delete(k);
+      }));
+    }).then(function () { return self.clients.claim(); })
+  );
+});
+
+self.addEventListener("fetch", function (event) {
+  var req = event.request;
+  if (req.method !== "GET") return;
+  var url = new URL(req.url);
+  if (url.origin !== self.location.origin) return; // fonts / pixel / wa.me go straight to network
+
+  event.respondWith(
+    caches.match(req, { ignoreSearch: true }).then(function (cached) {
+      var network = fetch(req).then(function (res) {
+        if (res && res.ok) {
+          var copy = res.clone();
+          caches.open(CACHE).then(function (cache) { cache.put(req, copy); });
+        }
+        return res;
+      }).catch(function () {
+        // offline: fall back to the cached shell for page navigations
+        if (req.mode === "navigate") return caches.match("./", { ignoreSearch: true });
+        return cached;
+      });
+      // cache-first for the shell, refreshed in the background
+      return cached || network;
+    })
+  );
+});
