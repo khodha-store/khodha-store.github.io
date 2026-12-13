@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>صالة عرض خدها ستور التفاعلية</title>
+<style>
+  :root{
+    --navy:#131921; --navy2:#1d2a3a; --orange:#f68b1e; --orange2:#ff9d3c;
+    --bg:#eef1f5; --card:#ffffff; --ink:#17202b; --muted:#667085; --line:#e3e8ef;
+    --ok:#12805c; --radius:18px; --shadow:0 14px 34px rgba(19,25,33,.14);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  button{font-family:inherit;cursor:pointer;border:0}
+  a{color:inherit;text-decoration:none}
+
+  /* ===== الهيدر ===== */
+  header{background:var(--navy);color:#fff;padding:14px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;position:sticky;top:0;z-index:40}
+  .logo{font-size:24px;font-weight:900;letter-spacing:.3px}
+  .logo span{color:var(--orange)}
+  .tagline{font-size:13px;color:#c7d2e0}
+  .head-actions{margin-inline-start:auto;display:flex;gap:10px;align-items:center}
+  .store-link{background:#fff;color:var(--navy);padding:9px 16px;border-radius:999px;font-weight:800;font-size:14px}
+  .cart-btn{background:var(--orange);color:#fff;padding:9px 16px;border-radius:999px;font-weight:900;font-size:14px;position:relative}
+  .cart-count{background:#fff;color:var(--orange);border-radius:999px;padding:0 7px;margin-inline-start:6px;font-size:13px}
+
+  .wrap{max-width:1180px;margin:0 auto;padding:18px 14px 90px}
+  .hero{background:linear-gradient(120deg,var(--navy),var(--navy2));color:#fff;border-radius:22px;padding:22px;box-shadow:var(--shadow);margin-bottom:16px}
+  .hero h1{font-size:clamp(22px,4vw,34px);margin-bottom:8px}
+  .hero h1 span{color:var(--orange)}
+  .hero p{color:#d5deea;line-height:1.9;font-size:15px;max-width:760px}
+  .steps{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .steps li{list-style:none;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);padding:7px 13px;border-radius:999px;font-size:13px;font-weight:700}
+
+  /* ===== التخطيط ===== */
+  .layout{display:grid;grid-template-columns:400px 1fr;gap:16px;align-items:start}
+  @media(max-width:900px){.layout{grid-template-columns:1fr}}
+
+  /* ===== المسرح والعارض ===== */
+  .stage-card{background:var(--card);border-radius:22px;box-shadow:var(--shadow);overflow:hidden;position:sticky;top:86px}
+  @media(max-width:900px){.stage-card{position:static}}
+  .stage{position:relative;background:
+      radial-gradient(ellipse 70% 46% at 50% 30%,rgba(246,139,30,.28),transparent 65%),
+      linear-gradient(180deg,#26364c 0%,#16222f 68%,#0f1824 100%);
+    padding:18px 10px 6px;text-align:center}
+  .stage::before,.stage::after{content:"";position:absolute;top:-10px;width:120px;height:280px;
+    background:linear-gradient(180deg,rgba(255,214,150,.35),transparent 80%);filter:blur(6px);pointer-events:none}
+  .stage::before{inset-inline-start:8%;transform:rotate(14deg)}
+  .stage::after{inset-inline-end:8%;transform:rotate(-14deg)}
+  .stage-sign{color:#ffd9ad;font-weight:900;letter-spacing:2px;font-size:13px;margin-bottom:4px}
+  .mannequin{width:min(300px,78vw);height:auto;position:relative;z-index:2;filter:drop-shadow(0 18px 18px rgba(0,0,0,.45))}
+  .floor{height:26px;margin:-14px 26px 10px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(246,139,30,.55),rgba(0,0,0,.25) 62%,transparent 72%)}
+  .layer{transition:opacity .35s ease,fill .35s ease,transform .35s ease;transform-origin:center}
+  .pop{animation:pop .45s ease}
+  @keyframes pop{0%{transform:scale(.94)}55%{transform:scale(1.035)}100%{transform:scale(1)}}
+
+  .look-panel{padding:16px}
+  .look-panel h2{font-size:18px;margin-bottom:10px}
+  .look-slots{display:grid;gap:8px}
+  .slot{display:flex;align-items:center;gap:10px;border:1px dashed var(--line);border-radius:12px;padding:9px 12px;font-size:14px}
+  .slot.filled{border-style:solid;background:#fff8f1}
+  .slot .dot{width:16px;height:16px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line);flex:none}
+  .slot .slot-cat{color:var(--muted);font-size:12px;font-weight:800;min-width:64px}
+  .slot .slot-name{font-weight:800;flex:1}
+  .slot .slot-price{font-weight:900;color:var(--orange)}
+  .slot .remove{background:#f1f3f6;border-radius:8px;padding:3px 9px;font-size:12px;font-weight:800;color:#b42318}
+  .look-total{display:flex;justify-content:space-between;align-items:center;margin:14px 2px;font-size:17px;font-weight:900}
+  .look-total b{color:var(--orange);font-size:21px}
+  .look-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .btn-primary{background:var(--orange);color:#fff;padding:13px;border-radius:13px;font-weight:900;font-size:15px}
+  .btn-primary:hover{background:var(--orange2)}
+  .btn-ghost{background:#fff;border:2px solid var(--line);padding:13px;border-radius:13px;font-weight:900;font-size:15px}
+  .hint{font-size:12.5px;color:var(--muted);line-height:1.8;margin-top:10px;text-align:center}
+
+  /* ===== الأقسام والمنتجات ===== */
+  .cats{display:flex;gap:9px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:none}
+  .cats::-webkit-scrollbar{display:none}
+  .cat-btn{flex:none;background:#fff;border:2px solid var(--line);padding:10px 18px;border-radius:999px;font-weight:900;font-size:14.5px;transition:.2s}
+  .cat-btn.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .cat-btn .n{color:var(--orange);font-size:12px;margin-inline-start:5px}
+
+  .rail{display:flex;gap:13px;overflow-x:auto;padding:6px 2px 16px;scroll-snap-type:x mandatory}
+  .rail::-webkit-scrollbar{height:8px}
+  .rail::-webkit-scrollbar-thumb{background:#c9d3e0;border-radius:99px}
+  .product{flex:0 0 196px;scroll-snap-align:start;background:var(--card);border:2px solid transparent;border-radius:var(--radius);
+    box-shadow:0 6px 18px rgba(19,25,33,.08);padding:13px;text-align:center;transition:.2s;position:relative}
+  .product:hover{transform:translateY(-3px)}
+  .product.worn{border-color:var(--orange)}
+  .worn-badge{position:absolute;top:10px;inset-inline-start:10px;background:var(--ok);color:#fff;font-size:11.5px;font-weight:900;padding:4px 10px;border-radius:999px;display:none}
+  .product.worn .worn-badge{display:block}
+  .product .thumb{height:118px;display:grid;place-items:center;background:linear-gradient(180deg,#f6f8fb,#e9eef5);border-radius:13px;margin-bottom:10px}
+  .product .thumb svg{width:92px;height:92px}
+  .product h3{font-size:15px;line-height:1.55;min-height:44px}
+  .product .meta{font-size:12px;color:var(--muted);margin:3px 0 8px}
+  .price-row{display:flex;justify-content:center;gap:8px;align-items:baseline;margin-bottom:10px}
+  .price{font-size:18px;font-weight:900;color:var(--orange)}
+  .old{font-size:13px;color:#98a2b3;text-decoration:line-through}
+  .wear-btn{width:100%;background:var(--navy);color:#fff;padding:10px;border-radius:11px;font-weight:900;font-size:14px}
+  .product.worn .wear-btn{background:var(--ok)}
+  .add-btn{width:100%;background:#fff;border:2px solid var(--orange);color:var(--orange);padding:9px;border-radius:11px;font-weight:900;font-size:14px;margin-top:8px}
+
+  .grid-note{background:#fff;border-radius:16px;padding:15px 18px;box-shadow:0 6px 18px rgba(19,25,33,.07);line-height:1.95;font-size:14.5px;color:#344054}
+  .grid-note b{color:var(--navy)}
+
+  /* ===== السلة ===== */
+  .overlay{position:fixed;inset:0;background:rgba(10,16,24,.55);z-index:60;opacity:0;pointer-events:none;transition:.25s}
+  .overlay.open{opacity:1;pointer-events:auto}
+  .drawer{position:fixed;top:0;bottom:0;inset-inline-start:0;width:min(400px,92vw);background:#fff;z-index:61;
+    transform:translateX(110%);transition:transform .3s ease;display:flex;flex-direction:column;box-shadow:var(--shadow)}
+  .drawer.open{transform:translateX(0)!important}
+  .drawer-head{padding:17px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
+  .drawer-head h2{font-size:19px}
+  .close-x{background:#f1f3f6;width:36px;height:36px;border-radius:50%;font-size:17px;font-weight:900}
+  .cart-items{flex:1;overflow-y:auto;padding:14px 17px;display:grid;gap:11px;align-content:start}
+  .cart-item{display:flex;gap:11px;border:1px solid var(--line);border-radius:14px;padding:11px;align-items:center}
+  .cart-item .dot{width:34px;height:34px;border-radius:11px;flex:none;display:grid;place-items:center;color:#fff;font-size:17px}
+  .cart-item .info{flex:1}
+  .cart-item .info b{font-size:14px;display:block;line-height:1.5}
+  .cart-item .info small{color:var(--muted)}
+  .qty{display:flex;align-items:center;gap:7px}
+  .qty button{width:27px;height:27px;border-radius:8px;background:#f1f3f6;font-weight:900;font-size:15px}
+  .empty-cart{text-align:center;color:var(--muted);padding:44px 10px;line-height:2}
+  .drawer-foot{padding:16px 17px;border-top:1px solid var(--line);display:grid;gap:10px}
+  .cart-total{display:flex;justify-content:space-between;font-size:17px;font-weight:900}
+  .cart-total b{color:var(--orange);font-size:20px}
+  .checkout{background:var(--orange);color:#fff;padding:14px;border-radius:13px;font-weight:900;font-size:16px;text-align:center;display:block}
+  .copy-order{background:#fff;border:2px solid var(--line);padding:12px;border-radius:13px;font-weight:900;font-size:14.5px}
+  .pay-note{font-size:12.5px;color:var(--muted);text-align:center;line-height:1.8}
+
+  .toast{position:fixed;bottom:22px;inset-inline-start:50%;transform:translate(50%,80px);background:var(--navy);color:#fff;
+    padding:13px 22px;border-radius:999px;font-weight:800;font-size:14.5px;z-index:80;transition:.3s;box-shadow:var(--shadow);max-width:92vw;text-align:center}
+  .toast.show{transform:translate(50%,0)}
+
+  footer{text-align:center;color:var(--muted);font-size:13px;padding:8px 14px 30px;line-height:2}
+  footer a{color:var(--orange);font-weight:900}
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <div class="logo">خدها <span>ستور</span></div>
+    <div class="tagline">صالة العرض التفاعلية — جرّب الإطلالة قبل ما تشتري</div>
+  </div>
+  <div class="head-actions">
+    <a class="store-link" href="https://khodha-store.github.io/" target="_blank" rel="noopener">المتجر الرئيسي</a>
+    <button class="cart-btn" onclick="openCart()">🛒 السلة<span class="cart-count" id="cartCount">0</span></button>
+  </div>
+</header>
+
+<div class="wrap">
+  <section class="hero">
+    <h1>تسوّق كأنك واقف جوه <span>صالة العرض</span> 👕</h1>
+    <p>مرّر بين الملابس والجاكيتات والأحذية والحقائب والإكسسوارات، واضغط على أي قطعة والعارض هيلبسها قدامك فورًا. ركّب إطلالتك كاملة وضيفها للسلة من نفس الصفحة.</p>
+    <ul class="steps">
+      <li>١) اختر القسم</li><li>٢) اضغط «جرّبها على العارض»</li><li>٣) ركّب الإطلالة</li><li>٤) ضيفها للسلة واطلب</li>
+    </ul>
+  </section>
+
+  <div class="layout">
+    <!-- العارض -->
+    <section class="stage-card">
+      <div class="stage">
+        <div class="stage-sign">✦ KHODHA SHOWROOM ✦</div>
+        <svg class="mannequin" id="mannequin" viewBox="0 0 300 460" role="img" aria-label="عارض خدها ستور">
+          <!-- الجسم -->
+          <g id="bodyLayer">
+            <circle cx="150" cy="52" r="30" fill="#e8b98d"/>
+            <rect x="139" y="76" width="22" height="22" rx="7" fill="#dda87a"/>
+            <path d="M104 108 Q150 92 196 108 L206 196 Q150 210 94 196 Z" fill="#e8b98d"/>
+            <path d="M104 112 L72 196 Q68 210 80 214 Q92 218 97 204 L116 150 Z" fill="#e8b98d"/>
+            <path d="M196 112 L228 196 Q232 210 220 214 Q208 218 203 204 L184 150 Z" fill="#e8b98d"/>
+            <circle cx="82" cy="218" r="11" fill="#e8b98d"/>
+            <circle cx="218" cy="218" r="11" fill="#e8b98d"/>
+            <path d="M112 202 L118 352 L142 352 L148 252 L152 252 L158 352 L182 352 L188 202 Z" fill="#33415c"/>
+            <ellipse cx="128" cy="40" rx="27" ry="17" fill="#2b2118"/>
+          </g>
+          <!-- طبقة الملابس: تيشيرت/قميص -->
+          <g class="layer" id="layer-clothing" opacity="0">
+            <path id="clothingBody" d="M102 104 Q150 88 198 104 L210 148 L188 158 L192 202 Q150 214 108 202 L112 158 L90 148 Z" fill="#2f6fed"/>
+            <path id="clothingStripe" d="M108 176 Q150 188 192 176 L192 190 Q150 202 108 190 Z" fill="#ffffff" opacity=".85"/>
+            <circle cx="150" cy="138" r="13" fill="#ffffff" opacity=".9"/>
+            <text x="150" y="144" text-anchor="middle" font-size="15" font-weight="900" fill="#131921">خ</text>
+          </g>
+          <!-- طبقة الجاكيت -->
+          <g class="layer" id="layer-jacket" opacity="0">
+            <path id="jacketLeft" d="M104 100 L140 94 L146 208 Q122 212 104 206 L98 150 L82 140 L92 112 Z" fill="#1f2937"/>
+            <path id="jacketRight" d="M196 100 L160 94 L154 208 Q178 212 196 206 L202 150 L218 140 L208 112 Z" fill="#1f2937"/>
+            <path d="M140 94 L150 122 L160 94 L168 100 L150 136 L132 100 Z" fill="#111827" opacity=".55"/>
+            <rect x="112" y="168" width="24" height="7" rx="3.5" fill="#ffffff" opacity=".35"/>
+            <rect x="164" y="168" width="24" height="7" rx="3.5" fill="#ffffff" opacity=".35"/>
+          </g>
+          <!-- طبقة الحقيبة -->
+          <g class="layer" id="layer-bag" opacity="0">
+            <path d="M196 118 L238 238" stroke="#5b3a1e" stroke-width="9" stroke-linecap="round"/>
+            <rect id="bagBody" x="206" y="232" width="66" height="56" rx="13" fill="#8a5a2b"/>
+            <rect id="bagFlap" x="206" y="232" width="66" height="22" rx="11" fill="#6f451f"/>
+            <circle cx="239" cy="262" r="7" fill="#f6c453"/>
+          </g>
+          <!-- طبقة الإكسسوار: كاب + نظارة -->
+          <g class="layer" id="layer-accessory" opacity="0">
+            <path id="capBody" d="M118 44 Q150 12 182 44 L182 52 L118 52 Z" fill="#f68b1e"/>
+            <path id="capBrim" d="M112 52 Q150 40 196 52 Q198 62 184 62 L118 62 Q104 62 112 52Z" fill="#d96f0d"/>
+            <g id="glasses">
+              <rect x="118" y="58" width="27" height="17" rx="7" fill="#131921"/>
+              <rect x="155" y="58" width="27" height="17" rx="7" fill="#131921"/>
+              <rect x="143" y="63" width="14" height="4" fill="#131921"/>
+            </g>
+          </g>
+          <!-- طبقة الأحذية -->
+          <g class="layer" id="layer-shoes" opacity="0">
+            <path id="shoeLeft" d="M104 352 L146 352 L152 374 Q152 384 140 384 L104 384 Q94 384 96 372 Z" fill="#e23b3b"/>
+            <path id="shoeRight" d="M154 352 L196 352 L204 372 Q206 384 196 384 L160 384 Q148 384 148 374 Z" fill="#e23b3b"/>
+            <rect x="95" y="380" width="58" height="9" rx="4.5" fill="#ffffff"/>
+            <rect x="147" y="380" width="58" height="9" rx="4.5" fill="#ffffff"/>
+            <path d="M112 360 L138 360 M112 368 L140 368 M164 360 L190 360 M162 368 L192 368" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+          </g>
+          <!-- حذاء افتراضي بسيط -->
+          <g id="defaultShoes">
+            <path d="M104 352 L146 352 L150 378 L100 378 Q94 362 104 352Z" fill="#475467"/>
+            <path d="M154 352 L196 352 Q206 362 200 378 L150 378Z" fill="#475467"/>
+          </g>
+        </svg>
+        <div class="floor"></div>
+      </div>
+
+      <div class="look-panel">
+        <h2>👔 إطلالتك الحالية</h2>
+        <div class="look-slots" id="lookSlots"></div>
+        <div class="look-total"><span>إجمالي الإطلالة</span><b id="lookTotal">٠ جنيه</b></div>
+        <div class="look-actions">
+          <button class="btn-primary" onclick="addLookToCart()">ضيف الإطلالة كلها للسلة</button>
+          <button class="btn-ghost" onclick="clearLook()">ابدأ إطلالة جديدة</button>
+        </div>
+        <p class="hint">الدفع عند الاستلام 🚚 — الأسعار استرشادية داخل صالة العرض، والسعر النهائي وتأكيد الطلب من المتجر الرئيسي.</p>
+      </div>
+    </section>
+
+    <!-- المنتجات -->
+    <section>
+      <nav class="cats" id="cats"></nav>
+      <div class="rail" id="rail"></div>
+      <div class="grid-note">
+        <b>إزاي بتشتغل صالة العرض؟</b><br>
+        كل قطعة ليها مكانها على العارض: الملابس طبقة، والجاكيت بيتلبس فوقها، والحذاء والحقيبة والإكسسوار بيكملوا الإطلالة.
+        اضغط أي قطعة تانية من نفس القسم والعارض هيبدّلها فورًا. ولما تعجبك الإطلالة، ضيفها كلها للسلة بضغطة واحدة.
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- السلة -->
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+<aside class="drawer" id="drawer" aria-label="سلة التسوق">
+  <div class="drawer-head">
+    <h2>🛒 سلة التسوق</h2>
+    <button class="close-x" onclick="closeCart()" aria-label="إغلاق">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="drawer-foot">
+    <div class="cart-total"><span>الإجمالي</span><b id="cartTotal">٠ جنيه</b></div>
+    <a class="checkout" href="https://khodha-store.github.io/" target="_blank" rel="noopener">إتمام الطلب من المتجر الرئيسي ←</a>
+    <button class="copy-order" onclick="copyOrder()">📋 نسخ تفاصيل الطلب</button>
+    <p class="pay-note">الدفع عند الاستلام. انسخ تفاصيل طلبك والصقها عند إتمام الطلب في المتجر، أو ابعتها لنا من صفحة المتجر.</p>
+  </div>
+</aside>
+
+<div class="toast" id="toast"></div>
+
+<footer>
+  صالة عرض <a href="https://khodha-store.github.io/" target="_blank" rel="noopener">خدها ستور</a> التفاعلية — تجربة تسوّق أقرب للواقع من تصفّح صور عادية.
+</footer>
+
+<script>
+"use strict";
+const STORE_URL = "https://khodha-store.github.io/";
+
+const CATEGORIES = [
+  {id:"all",       name:"الكل",        icon:"✨"},
+  {id:"clothing",  name:"ملابس",       icon:"👕"},
+  {id:"jacket",    name:"جاكيتات",     icon:"🧥"},
+  {id:"shoes",     name:"أحذية",       icon:"👟"},
+  {id:"bag",       name:"حقائب",       icon:"👜"},
+  {id:"accessory", name:"إكسسوارات",   icon:"🧢"}
+];
+const SLOT_NAMES = {clothing:"ملابس", jacket:"جاكيت", shoes:"حذاء", bag:"حقيبة", accessory:"إكسسوار"};
+
+/* كل منتج: قسمه = طبقته على العارض، ولونه بيتلبس فورًا */
+const PRODUCTS = [
+  {id:1,  cat:"clothing",  name:"تيشيرت رياضي أزرق",        price:349, old:499, color:"#2f6fed", accent:"#ffffff", meta:"قطن مريح • مقاسات M–XXL"},
+  {id:2,  cat:"clothing",  name:"تيشيرت أحمر كلاسيك",       price:299, old:429, color:"#d92d20", accent:"#ffe4e0", meta:"خامة خفيفة • صيفي"},
+  {id:3,  cat:"clothing",  name:"هودي أخضر زيتوني",         price:549, old:749, color:"#5b7553", accent:"#eef3ea", meta:"بطانة دافئة • شتوي"},
+  {id:4,  cat:"clothing",  name:"قميص أصفر صيفي",           price:399, old:549, color:"#f2b705", accent:"#fff6d6", meta:"أكمام قصيرة • كاجوال"},
+  {id:5,  cat:"jacket",    name:"جاكيت أسود أنيق",          price:899, old:1299,color:"#1f2937", accent:"#111827", meta:"مقاوم للهوا • سحّاب معدني"},
+  {id:6,  cat:"jacket",    name:"جاكيت جينز أزرق",          price:749, old:999, color:"#31517d", accent:"#223a5c", meta:"دنيم متين • كلاسيك"},
+  {id:7,  cat:"jacket",    name:"جاكيت برتقالي رياضي",      price:799, old:1099,color:"#f68b1e", accent:"#d96f0d", meta:"خفيف • للجري والخروجات"},
+  {id:8,  cat:"jacket",    name:"جاكيت جلد بني",            price:1199,old:1599,color:"#6f451f", accent:"#54320f", meta:"مظهر جلد فاخر • دافئ"},
+  {id:9,  cat:"shoes",     name:"حذاء جري أحمر",             price:649, old:899, color:"#e23b3b", accent:"#ffffff", meta:"نعل مريح • خفيف"},
+  {id:10, cat:"shoes",     name:"سنيكرز أبيض وأسود",        price:599, old:799, color:"#23272f", accent:"#ffffff", meta:"يليق على كل حاجة"},
+  {id:11, cat:"shoes",     name:"حذاء رياضي أزرق",          price:699, old:949, color:"#2563eb", accent:"#ffffff", meta:"تهوية ممتازة"},
+  {id:12, cat:"shoes",     name:"حذاء كاجوال بني",           price:549, old:729, color:"#8a5a2b", accent:"#ffffff", meta:"جلد صناعي • يومي"},
+  {id:13, cat:"bag",       name:"حقيبة كتف جلد بني",        price:449, old:649, color:"#8a5a2b", accent:"#6f451f", meta:"جيوب منظمة • حزام قابل للتعديل"},
+  {id:14, cat:"bag",       name:"حقيبة ظهر سوداء",          price:499, old:699, color:"#23272f", accent:"#111827", meta:"مكان لابتوب • ضد المية"},
+  {id:15, cat:"bag",       name:"حقيبة رياضية برتقالية",    price:399, old:549, color:"#f68b1e", accent:"#d96f0d", meta:"واسعة • للجيم والسفر"},
+  {id:16, cat:"bag",       name:"حقيبة يد زرقاء",           price:429, old:599, color:"#31517d", accent:"#223a5c", meta:"أنيقة • خفيفة"},
+  {id:17, cat:"accessory", name:"كاب برتقالي + نظارة",      price:249, old:349, color:"#f68b1e", accent:"#d96f0d", meta:"حماية من الشمس"},
+  {id:18, cat:"accessory", name:"كاب أسود + نظارة",         price:229, old:329, color:"#23272f", accent:"#111827", meta:"ستايل كاجوال"},
+  {id:19, cat:"accessory", name:"كاب أحمر + نظارة",         price:239, old:339, color:"#d92d20", accent:"#a81f14", meta:"لون ملفت"},
+  {id:20, cat:"accessory", name:"كاب أزرق + نظارة",         price:239, old:339, color:"#2563eb", accent:"#1e4fa3", meta:"إطلالة صيفية"}
+];
+
+let activeCat = "all";
+const look = {clothing:null, jacket:null, shoes:null, bag:null, accessory:null};
+const cart = new Map(); /* id -> qty */
+
+const fmt = n => n.toLocaleString("ar-EG") + " جنيه";
+const byId = id => PRODUCTS.find(p => p.id === id);
+const $ = id => document.getElementById(id);
+
+/* أيقونة منتج SVG صغيرة بلونه */
+function thumbSVG(p){
+  const c = p.color, a = p.accent;
+  if(p.cat==="clothing") return `<svg viewBox="0 0 100 100"><path d="M32 22 Q50 14 68 22 L82 40 L68 48 L68 82 L32 82 L32 48 L18 40Z" fill="${c}"/><rect x="32" y="62" width="36" height="8" fill="${a}" opacity=".85"/></svg>`;
+  if(p.cat==="jacket")   return `<svg viewBox="0 0 100 100"><path d="M34 18 L48 15 L49 84 L30 82 L28 46 L18 40 L26 24Z" fill="${c}"/><path d="M66 18 L52 15 L51 84 L70 82 L72 46 L82 40 L74 24Z" fill="${c}"/><path d="M42 15 L50 30 L58 15 L62 19 L50 40 L38 19Z" fill="${a}"/></svg>`;
+  if(p.cat==="shoes")    return `<svg viewBox="0 0 100 100"><path d="M12 66 L40 66 L58 48 Q64 42 72 48 L88 60 Q94 64 92 72 L90 78 L14 78 Q10 72 12 66Z" fill="${c}"/><rect x="10" y="76" width="84" height="8" rx="4" fill="#fff" stroke="#d0d7e2"/><path d="M44 58 L58 58 M40 65 L56 65" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>`;
+  if(p.cat==="bag")      return `<svg viewBox="0 0 100 100"><path d="M34 40 Q50 12 66 40" fill="none" stroke="${a}" stroke-width="7"/><rect x="20" y="38" width="60" height="46" rx="12" fill="${c}"/><rect x="20" y="38" width="60" height="18" rx="9" fill="${a}"/><circle cx="50" cy="64" r="6" fill="#f6c453"/></svg>`;
+  return `<svg viewBox="0 0 100 100"><path d="M24 46 Q50 16 76 46 L76 52 L24 52Z" fill="${c}"/><path d="M16 52 Q50 42 88 52 Q90 60 78 60 L24 60 Q12 60 16 52Z" fill="${a}"/><rect x="26" y="68" width="20" height="14" rx="6" fill="#131921"/><rect x="54" y="68" width="20" height="14" rx="6" fill="#131921"/><rect x="44" y="72" width="12" height="4" fill="#131921"/></svg>`;
+}
+
+function renderCats(){
+  $("cats").innerHTML = CATEGORIES.map(c=>{
+    const n = c.id==="all" ? PRODUCTS.length : PRODUCTS.filter(p=>p.cat===c.id).length;
+    return `<button class="cat-btn ${c.id===activeCat?"active":""}" onclick="setCat('${c.id}')">${c.icon} ${c.name}<span class="n">${n.toLocaleString("ar-EG")}</span></button>`;
+  }).join("");
+}
+function setCat(id){ activeCat = id; renderCats(); renderRail(); }
+
+function renderRail(){
+  const list = activeCat==="all" ? PRODUCTS : PRODUCTS.filter(p=>p.cat===activeCat);
+  $("rail").innerHTML = list.map(p=>{
+    const worn = look[p.cat] && look[p.cat].id===p.id;
+    return `<article class="product ${worn?"worn":""}" id="prod-${p.id}">
+      <span class="worn-badge">✓ على العارض</span>
+      <div class="thumb">${thumbSVG(p)}</div>
+      <h3>${p.name}</h3>
+      <div class="meta">${p.meta}</div>
+      <div class="price-row"><span class="price">${fmt(p.price)}</span><span class="old">${fmt(p.old)}</span></div>
+      <button class="wear-btn" onclick="wear(${p.id})">${worn?"✓ لابسها العارض":"👕 جرّبها على العارض"}</button>
+      <button class="add-btn" onclick="addToCart(${p.id})">🛒 ضيفها للسلة</button>
+    </article>`;
+  }).join("");
+}
+
+/* ===== لبس القطعة على العارض فورًا ===== */
+function wear(id){
+  const p = byId(id);
+  look[p.cat] = p;
+  applyLayer(p);
+  renderRail(); renderLook();
+  toast(`العارض لبس: ${p.name} 👌`);
+}
+function applyLayer(p){
+  const layer = $("layer-"+p.cat);
+  if(p.cat==="clothing"){
+    $("clothingBody").setAttribute("fill", p.color);
+    $("clothingStripe").setAttribute("fill", p.accent);
+  }else if(p.cat==="jacket"){
+    $("jacketLeft").setAttribute("fill", p.color);
+    $("jacketRight").setAttribute("fill", p.color);
+  }else if(p.cat==="shoes"){
+    $("shoeLeft").setAttribute("fill", p.color);
+    $("shoeRight").setAttribute("fill", p.color);
+    $("defaultShoes").style.display = "none";
+  }else if(p.cat==="bag"){
+    $("bagBody").setAttribute("fill", p.color);
+    $("bagFlap").setAttribute("fill", p.accent);
+  }else if(p.cat==="accessory"){
+    $("capBody").setAttribute("fill", p.color);
+    $("capBrim").setAttribute("fill", p.accent);
+  }
+  layer.setAttribute("opacity","1");
+  layer.classList.remove("pop"); void layer.getBBox; layer.classList.add("pop");
+}
+function removeFromLook(cat){
+  look[cat] = null;
+  $("layer-"+cat).setAttribute("opacity","0");
+  if(cat==="shoes") $("defaultShoes").style.display = "";
+  renderRail(); renderLook();
+}
+function clearLook(){
+  Object.keys(look).forEach(cat=>{ look[cat]=null; $("layer-"+cat).setAttribute("opacity","0"); });
+  $("defaultShoes").style.display = "";
+  renderRail(); renderLook();
+  toast("بدأنا إطلالة جديدة ✨");
+}
+
+function renderLook(){
+  let total = 0;
+  $("lookSlots").innerHTML = Object.keys(SLOT_NAMES).map(cat=>{
+    const p = look[cat];
+    if(p) total += p.price;
+    return `<div class="slot ${p?"filled":""}">
+      <span class="dot" style="background:${p?p.color:"#e3e8ef"}"></span>
+      <span class="slot-cat">${SLOT_NAMES[cat]}</span>
+      <span class="slot-name">${p?p.name:"لسه ما اخترتش"}</span>
+      ${p?`<span class="slot-price">${fmt(p.price)}</span><button class="remove" onclick="removeFromLook('${cat}')">شيل</button>`:""}
+    </div>`;
+  }).join("");
+  $("lookTotal").textContent = fmt(total);
+}
+
+/* ===== السلة ===== */
+function addToCart(id, silent){
+  cart.set(id, (cart.get(id)||0) + 1);
+  renderCart();
+  if(!silent) toast(`اتضافت للسلة: ${byId(id).name} 🛒`);
+}
+function addLookToCart(){
+  const items = Object.values(look).filter(Boolean);
+  if(!items.length){ toast("ركّب إطلالة الأول باختيار قطعة على الأقل 👕"); return; }
+  items.forEach(p=>addToCart(p.id, true));
+  toast(`اتضافت إطلالتك كاملة (${items.length.toLocaleString("ar-EG")} قطع) للسلة 🎉`);
+  openCart();
+}
+function changeQty(id, delta){
+  const q = (cart.get(id)||0) + delta;
+  if(q<=0) cart.delete(id); else cart.set(id, q);
+  renderCart();
+}
+function renderCart(){
+  let count = 0, total = 0;
+  const rows = [...cart.entries()].map(([id,qty])=>{
+    const p = byId(id); count += qty; total += p.price*qty;
+    return `<div class="cart-item">
+      <span class="dot" style="background:${p.color}">${CATEGORIES.find(c=>c.id===p.cat).icon}</span>
+      <div class="info"><b>${p.name}</b><small>${fmt(p.price)} × ${qty.toLocaleString("ar-EG")} = ${fmt(p.price*qty)}</small></div>
+      <div class="qty">
+        <button onclick="changeQty(${id},1)" aria-label="زيادة">+</button>
+        <b>${qty.toLocaleString("ar-EG")}</b>
+        <button onclick="changeQty(${id},-1)" aria-label="تقليل">−</button>
+      </div>
+    </div>`;
+  }).join("");
+  $("cartItems").innerHTML = rows || `<div class="empty-cart">🛒<br>السلة فاضية لسه<br>جرّب قطعة على العارض وضيفها</div>`;
+  $("cartCount").textContent = count.toLocaleString("ar-EG");
+  $("cartTotal").textContent = fmt(total);
+}
+function openCart(){ $("drawer").classList.add("open"); $("overlay").classList.add("open"); }
+function closeCart(){ $("drawer").classList.remove("open"); $("overlay").classList.remove("open"); }
+
+function copyOrder(){
+  if(!cart.size){ toast("السلة فاضية، ضيف منتجات الأول 🛒"); return; }
+  let total = 0;
+  const lines = [...cart.entries()].map(([id,qty])=>{
+    const p = byId(id); total += p.price*qty;
+    return `• ${p.name} × ${qty} = ${p.price*qty} جنيه`;
+  });
+  const text = `طلب من صالة عرض خدها ستور:\n${lines.join("\n")}\nالإجمالي: ${total} جنيه\nالدفع عند الاستلام 🚚\nالمتجر: ${STORE_URL}`;
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(()=>toast("اتنسخت تفاصيل الطلب 📋 الصقها عند إتمام الطلب"));
+  }else{
+    const ta = document.createElement("textarea");
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    document.execCommand("copy"); ta.remove();
+    toast("اتنسخت تفاصيل الطلب 📋");
+  }
+}
+
+let toastTimer;
+function toast(msg){
+  const t = $("toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(()=>t.classList.remove("show"), 2600);
+}
+
+/* إطلالة افتتاحية جاهزة */
+renderCats(); renderRail(); renderLook(); renderCart();
+[1,5,9,13,17].forEach(id=>{ const p=byId(id); look[p.cat]=p; applyLayer(p); });
+renderRail(); renderLook();
+</script>
+</body>
+</html>
