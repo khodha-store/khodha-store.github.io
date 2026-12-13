@@ -2,31 +2,18 @@
    Cache-first app shell for the single-file store site, so the installed
    PWA opens instantly and still shows the store shell when offline.
    Bump CACHE when the site build changes meaningfully. */
-var CACHE = "khodha-store-v8";
+var CACHE = "khodha-store-v9";
 var SHELL = [
   "./",
   "index.html",
   "manifest.json",
   "icon-192.png",
   "icon-512.png",
-  "data-1.js?v=8",
-  "data-2.js?v=8",
-  "data-3.js?v=8",
-  "data-4.js?v=8",
-  "data-5.js?v=8",
-  "data-6.js?v=8",
-  "data-7.js?v=8",
-  "data-8.js?v=8",
-  "data-9.js?v=8",
-  "data-10.js?v=8",
-  "data-11.js?v=8",
-  "data-12.js?v=8",
-  "data-13.js?v=8",
-  "data-14.js?v=8",
-  "data-15.js?v=8",
-  "data-16.js?v=8",
-  "data-17.js?v=8",
-  "data-18.js?v=8"
+  "data-1.js?v=9",
+  "data-2.js?v=9",
+  "data-3.js?v=9",
+  "data-4.js?v=9",
+  "data-5.js?v=9"
 ];
 
 self.addEventListener("install", function (event) {
