@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>صيدليتي — صحتك تهمنا</title>
+<style>
+:root{--blue:#0b6fa4;--blue2:#084e78;--green:#1fae6b;--bg:#f2f7fa;--card:#fff;--text:#16303f;--muted:#6b8291;--line:#dce9f0;--radius:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text)}
+button{font-family:inherit;cursor:pointer}
+input,select,textarea{font-family:inherit}
+header{position:sticky;top:0;z-index:50;background:linear-gradient(135deg,var(--blue2),var(--blue));color:#fff;box-shadow:0 4px 18px rgba(8,78,120,.25)}
+.hwrap{max-width:1180px;margin:auto;padding:12px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-size:24px;font-weight:800}
+.logo .mark{width:44px;height:44px;background:#fff;color:var(--green);border-radius:12px;display:grid;place-items:center;font-size:28px;font-weight:900}
+.logo small{display:block;font-size:12px;font-weight:600;opacity:.9}
+.search{flex:1;min-width:200px;display:flex;background:#fff;border-radius:12px;overflow:hidden}
+.search input{flex:1;border:0;padding:12px 14px;font-size:15px;outline:none}
+.search button{border:0;background:var(--green);color:#fff;padding:0 18px;font-size:17px}
+.hbtn{border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.12);color:#fff;border-radius:12px;padding:10px 14px;font-weight:700;position:relative}
+.badge{position:absolute;top:-7px;inset-inline-start:-7px;background:#ff5a5a;color:#fff;border-radius:50%;width:22px;height:22px;display:grid;place-items:center;font-size:12px}
+main{max-width:1180px;margin:auto;padding:18px 16px 60px}
+.hero{background:linear-gradient(120deg,var(--blue),var(--green));color:#fff;border-radius:22px;padding:28px;display:flex;justify-content:space-between;gap:18px;align-items:center;flex-wrap:wrap}
+.hero h1{font-size:30px;margin-bottom:8px}
+.hero p{opacity:.95;line-height:1.7}
+.hero .big{font-size:76px}
+.btn{border:0;border-radius:12px;padding:12px 20px;font-weight:800;font-size:15px}
+.btn-green{background:var(--green);color:#fff}
+.btn-blue{background:var(--blue);color:#fff}
+.btn-white{background:#fff;color:var(--blue2)}
+.btn-ghost{background:#fff;color:var(--blue);border:1.5px solid var(--blue)}
+h2.sec{margin:26px 0 12px;font-size:21px}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+.cat{background:var(--card);border:2px solid transparent;border-radius:var(--radius);padding:16px 8px;text-align:center;font-weight:700;box-shadow:0 2px 8px rgba(20,60,90,.06);transition:.15s}
+.cat:hover{transform:translateY(-2px)}
+.cat.active{border-color:var(--green);background:#eafaf2}
+.cat .ic{font-size:32px;display:block;margin-bottom:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:14px}
+.card{background:var(--card);border-radius:var(--radius);padding:16px;box-shadow:0 2px 10px rgba(20,60,90,.07);display:flex;flex-direction:column;gap:7px}
+.card .pic{height:105px;border-radius:12px;background:linear-gradient(135deg,#e3f2f9,#e6f7ee);display:grid;place-items:center;font-size:52px}
+.card h3{font-size:16px}
+.card .desc{color:var(--muted);font-size:13px;line-height:1.6;flex:1}
+.card .catname{font-size:12px;color:var(--green);font-weight:800}
+.price{font-size:19px;font-weight:900;color:var(--blue)}
+.price small{font-size:12px;color:var(--muted);font-weight:600}
+.row{display:flex;gap:8px}
+.row .btn{flex:1;padding:10px 6px;font-size:14px}
+.rx{background:#fff;border:2px dashed var(--green);border-radius:22px;padding:24px;text-align:center;margin-top:26px}
+.rx h2{margin-bottom:8px}.rx p{color:var(--muted);margin-bottom:14px;line-height:1.7}
+.overlay{position:fixed;inset:0;background:rgba(10,35,50,.55);z-index:80;display:none;align-items:flex-end;justify-content:center}
+.overlay.open{display:flex}
+.sheet{background:#fff;width:min(560px,100%);max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:22px}
+@media(min-width:640px){.overlay{align-items:center}.sheet{border-radius:22px}}
+.sheet h3{font-size:20px;margin-bottom:6px}
+.close{float:left;border:0;background:#eef4f8;width:34px;height:34px;border-radius:50%;font-size:16px}
+.typeopt{display:flex;gap:10px;margin:14px 0}
+.typeopt button{flex:1;border:2px solid var(--line);background:#fff;border-radius:14px;padding:14px;font-weight:800}
+.typeopt button.sel{border-color:var(--green);background:#eafaf2;color:var(--blue2)}
+.qty{display:flex;align-items:center;gap:14px;margin:14px 0}
+.qty button{width:40px;height:40px;border-radius:50%;border:2px solid var(--blue);background:#fff;color:var(--blue);font-size:20px;font-weight:900}
+.qty b{font-size:19px;min-width:30px;text-align:center}
+.drawer{position:fixed;top:0;inset-inline-end:0;height:100%;width:min(430px,100%);background:#fff;z-index:90;box-shadow:-6px 0 30px rgba(0,0,0,.18);transform:translateX(-110%);transition:.25s;display:flex;flex-direction:column}
+[dir=rtl] .drawer{transform:translateX(-110%)}
+.drawer.open{transform:translateX(0)}
+.drawer header2{display:block}
+.dhead{padding:16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.dbody{flex:1;overflow:auto;padding:16px}
+.dfoot{padding:16px;border-top:1px solid var(--line)}
+.citem{display:flex;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.citem .pic{width:52px;height:52px;border-radius:10px;background:#eaf4fa;display:grid;place-items:center;font-size:26px}
+.citem .info{flex:1}.citem small{color:var(--muted)}
+.mini{border:1px solid var(--line);background:#fff;border-radius:8px;width:28px;height:28px;font-weight:900}
+.del{border:0;background:none;color:#d33;font-size:17px}
+.tot{display:flex;justify-content:space-between;padding:6px 0}
+.tot.grand{font-size:18px;font-weight:900;color:var(--blue2);border-top:1px dashed var(--line);margin-top:6px;padding-top:10px}
+.field{margin-bottom:12px}
+.field label{display:block;font-weight:700;margin-bottom:6px;font-size:14px}
+.field input,.field textarea,.field select{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;font-size:15px;outline:none}
+.field input:focus,.field textarea:focus{border-color:var(--green)}
+.empty{text-align:center;color:var(--muted);padding:40px 10px;line-height:1.8}
+.confirm{text-align:center;padding:36px 10px}
+.confirm .ok{width:92px;height:92px;margin:auto;background:#e6f8ee;color:var(--green);border-radius:50%;display:grid;place-items:center;font-size:52px}
+.confirm h2{margin:16px 0 8px}.confirm p{color:var(--muted);line-height:1.8;margin-bottom:18px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+.stat{background:#fff;border-radius:var(--radius);padding:20px;box-shadow:0 2px 10px rgba(20,60,90,.07)}
+.stat .n{font-size:27px;font-weight:900;color:var(--blue)}
+.stat .l{color:var(--muted);font-weight:700;margin-top:4px}
+.panel{background:#fff;border-radius:var(--radius);padding:18px;margin-top:16px;box-shadow:0 2px 10px rgba(20,60,90,.07);overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:560px}
+th,td{padding:10px 8px;text-align:right;border-bottom:1px solid var(--line);font-size:14px}
+th{color:var(--muted)}
+.pill{background:#e6f8ee;color:#0d7a45;border-radius:20px;padding:3px 11px;font-weight:800;font-size:12px}
+.pill.new{background:#fff3d6;color:#9a6a00}
+.toast{position:fixed;bottom:22px;inset-inline:0;margin:auto;width:fit-content;max-width:92%;background:#123;color:#fff;padding:12px 20px;border-radius:30px;z-index:120;display:none;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.hidden{display:none!important}
+footer{text-align:center;color:var(--muted);padding:24px;line-height:1.8;font-size:14px}
+.setgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+input[type=color]{height:46px;padding:4px}
+.note{background:#fff8e6;border:1px solid #f2dd9b;border-radius:12px;padding:12px 14px;line-height:1.8;font-size:14px;margin-top:14px}
+</style>
+</head>
+<body>
+<header>
+  <div class="hwrap">
+    <div class="logo"><span class="mark" id="logoMark">✚</span><span><span id="storeName">صيدليتي</span><small id="storeSlogan">صحتك .. تهمنا</small></span></div>
+    <div class="search"><input id="search" placeholder="ابحث عن منتج..."><button aria-label="بحث">🔍</button></div>
+    <button class="hbtn" onclick="showView('admin')">📊 لوحة التحكم</button>
+    <button class="hbtn" onclick="openCart()">🛒 السلة<span class="badge" id="cartBadge">0</span></button>
+  </div>
+</header>
+
+<main id="view-home">
+  <section class="hero">
+    <div>
+      <h1>أدوية أصلية بأفضل الأسعار</h1>
+      <p>اطلب دواءك أونلاين، اختر شريط أو باكيت، وارفع وصفتك الطبية،<br>ويصلك طلبك لحد باب البيت. الدفع عند الاستلام.</p>
+      <br><button class="btn btn-white" onclick="document.getElementById('cats').scrollIntoView({behavior:'smooth'})">تصفح الأقسام ↓</button>
+    </div>
+    <div class="big">💊</div>
+  </section>
+
+  <h2 class="sec" id="cats">أقسام المتجر</h2>
+  <div class="cats" id="catGrid"></div>
+
+  <h2 class="sec" id="prodTitle">كل المنتجات</h2>
+  <div class="note" style="margin-bottom:14px">⚠️ الأسعار المعروضة استرشادية تقريبية بالجنيه المصري وقد تختلف حسب الصيدلية وتاريخ الشراء، والأدوية التي تحتاج وصفة تُصرف بوصفة طبية معتمدة.</div>
+  <div class="grid" id="prodGrid"></div>
+  <div class="empty hidden" id="noResults">لا توجد نتائج مطابقة لبحثك 🔍</div>
+
+  <section class="rx">
+    <h2>📋 عندك وصفة طبية؟</h2>
+    <p>ارفع صورة الوصفة وسنجهز لك الطلب ونؤكده معك على واتساب.</p>
+    <input type="file" id="rxFile" accept="image/*,.pdf" class="hidden">
+    <button class="btn btn-green" onclick="document.getElementById('rxFile').click()">⬆️ رفع الوصفة</button>
+    <p id="rxName" style="margin:12px 0 0;font-weight:800;color:var(--green)"></p>
+  </section>
+</main>
+
+<main id="view-confirm" class="hidden">
+  <div class="confirm">
+    <div class="ok">✓</div>
+    <h2>تم إرسال طلبك بنجاح 🎉</h2>
+    <p id="confirmText"></p>
+    <div class="row" style="max-width:440px;margin:auto">
+      <a id="waLink" target="_blank" rel="noopener" style="flex:1;text-decoration:none"><button class="btn btn-green" style="width:100%">💬 تأكيد الطلب على واتساب</button></a>
+      <button class="btn btn-ghost" onclick="showView('home')">العودة للمتجر 🏠</button>
+    </div>
+  </div>
+</main>
+
+<main id="view-admin" class="hidden">
+  <h2 class="sec">📊 لوحة التحكم <small style="color:var(--muted);font-size:13px">(غير ظاهرة للزبائن — نموذج تجريبي)</small></h2>
+  <div class="stats">
+    <div class="stat"><div class="n" id="stOrders">0</div><div class="l">🛒 عدد الطلبات</div></div>
+    <div class="stat"><div class="n" id="stSales">0</div><div class="l">💰 إجمالي المبيعات</div></div>
+    <div class="stat"><div class="n" id="stCustomers">0</div><div class="l">👥 عدد العملاء</div></div>
+    <div class="stat"><div class="n" id="stProducts">0</div><div class="l">💊 عدد المنتجات</div></div>
+  </div>
+  <div class="panel">
+    <h3 style="margin-bottom:10px">آخر الطلبات</h3>
+    <table><thead><tr><th>#</th><th>العميل</th><th>المنتجات</th><th>المبلغ</th><th>التاريخ</th><th>الحالة</th></tr></thead><tbody id="ordersBody"></tbody></table>
+  </div>
+  <div class="panel">
+    <h3 style="margin-bottom:6px">⚙️ إعدادات الصيدلية (تخصيص لكل عميل)</h3>
+    <p style="color:var(--muted);margin-bottom:14px;line-height:1.7">غيّر الاسم والشعار والألوان ورقم الواتساب، وتُحفظ الإعدادات في هذا المتصفح. عند بيع المتجر لعميل جديد يكفي تعديل هذه الخانات أو قيم <b>STORE_CONFIG</b> في أول الكود.</p>
+    <div class="setgrid">
+      <div class="field"><label>اسم الصيدلية</label><input id="setName"></div>
+      <div class="field"><label>الشعار النصي</label><input id="setSlogan"></div>
+      <div class="field"><label>رمز الشعار</label><input id="setMark" maxlength="2"></div>
+      <div class="field"><label>رقم واتساب الطلبات (بكود الدولة)</label><input id="setWa" dir="ltr" style="text-align:left"></div>
+      <div class="field"><label>اللون الأساسي</label><input type="color" id="setBlue"></div>
+      <div class="field"><label>اللون الثاني</label><input type="color" id="setGreen"></div>
+      <div class="field"><label>رسوم التوصيل (ج.م)</label><input type="number" id="setDelivery" min="0"></div>
+    </div>
+    <div class="row" style="max-width:420px">
+      <button class="btn btn-green" onclick="saveSettings()">💾 حفظ الإعدادات</button>
+      <button class="btn btn-ghost" onclick="resetSettings()">استعادة الافتراضي</button>
+    </div>
+    <div class="note">⚠️ تنبيه: هذا نموذج تجريبي. بيع الأدوية أونلاين يخضع لتراخيص وقوانين كل دولة، والأدوية التي تحتاج وصفة يجب صرفها بوصفة طبية معتمدة وبإشراف صيدلي.</div>
+  </div>
+  <br><button class="btn btn-blue" onclick="showView('home')">← العودة للمتجر</button>
+</main>
+
+<footer><span id="footName">صيدليتي</span> — توصيل لجميع المناطق 🚚 · الدفع عند الاستلام</footer>
+
+<!-- تفاصيل المنتج -->
+<div class="overlay" id="detailOverlay">
+  <div class="sheet">
+    <button class="close" onclick="closeDetail()">✕</button>
+    <div style="font-size:64px;text-align:center;background:linear-gradient(135deg,#e3f2f9,#e6f7ee);border-radius:16px;padding:22px" id="dPic">💊</div>
+    <h3 id="dName" style="margin-top:14px"></h3>
+    <p id="dDesc" style="color:var(--muted);line-height:1.7"></p>
+    <p style="margin-top:6px">⭐ <b id="dRate"></b></p>
+    <b style="display:block;margin-top:14px">نوع المنتج:</b>
+    <div class="typeopt">
+      <button id="typeStrip" onclick="setType('strip')">📦 شريط<br><span id="stripPrice"></span></button>
+      <button id="typePack" onclick="setType('pack')">🧰 باكيت كامل<br><span id="packPrice"></span></button>
+    </div>
+    <b>العدد:</b>
+    <div class="qty"><button onclick="chgQty(1)">+</button><b id="dQty">1</b><button onclick="chgQty(-1)">−</button>
+      <span style="margin-inline-start:auto" class="price" id="dTotal"></span></div>
+    <button class="btn btn-green" style="width:100%" onclick="addFromDetail()">🛒 أضف إلى السلة</button>
+  </div>
+</div>
+
+<!-- السلة وإتمام الطلب -->
+<aside class="drawer" id="cartDrawer">
+  <div class="dhead"><b style="font-size:18px">🛒 سلة المشتريات</b><button class="close" onclick="closeCart()">✕</button></div>
+  <div class="dbody">
+    <div id="cartItems"></div>
+    <div id="checkoutBox">
+      <h3 style="margin:18px 0 12px">بيانات التوصيل</h3>
+      <div class="field"><label>الاسم بالكامل *</label><input id="coName" placeholder="مثال: أحمد محمد"></div>
+      <div class="field"><label>رقم الهاتف (واتساب) *</label><input id="coPhone" placeholder="01xxxxxxxxx" inputmode="tel"></div>
+      <div class="field"><label>العنوان بالتفصيل *</label><textarea id="coAddress" rows="2" placeholder="المحافظة، المنطقة، الشارع، علامة مميزة"></textarea></div>
+      <div class="field"><label>ملاحظات (اختياري)</label><input id="coNotes" placeholder="أي تعليمات خاصة"></div>
+      <div class="field"><label>الوصفة الطبية (اختياري)</label>
+        <input type="file" id="coRx" accept="image/*,.pdf">
+        <small id="coRxName" style="color:var(--green);font-weight:700"></small></div>
+    </div>
+  </div>
+  <div class="dfoot">
+    <div class="tot"><span>المجموع الفرعي</span><b id="subTotal">0 ج.م</b></div>
+    <div class="tot"><span>رسوم التوصيل</span><b id="deliveryFee">0 ج.م</b></div>
+    <div class="tot grand"><span>المجموع الكلي</span><span id="grandTotal">0 ج.م</span></div>
+    <button class="btn btn-green" style="width:100%;margin-top:10px" onclick="placeOrder()">✅ إتمام الطلب</button>
+  </div>
+</aside>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================================
+   إعدادات الصيدلية — عدّل هنا لتخصيص المتجر لكل عميل جديد
+   ============================================================ */
+const STORE_CONFIG = {
+  name: "صيدليتي",
+  slogan: "صحتك .. تهمنا",
+  logoMark: "✚",
+  whatsapp: "201000000000",   // رقم واتساب استقبال الطلبات بكود الدولة
+  colorBlue: "#0b6fa4",
+  colorGreen: "#1fae6b",
+  deliveryFee: 30,            // رسوم التوصيل بالجنيه
+  currency: "ج.م"
+};
+
+const CATEGORIES = [
+  {id:"injections", name:"أدوية الحقن", icon:"💉"},
+  {id:"women", name:"النسائية", icon:"♀️"},
+  {id:"pressure", name:"الضغط والسكر", icon:"❤️"},
+  {id:"fats", name:"الدهون", icon:"🩸"},
+  {id:"clot", name:"أدوية التخثر", icon:"🩹"},
+  {id:"supplements", name:"المكملات الغذائية", icon:"🌿"},
+  {id:"cough", name:"الكحة", icon:"🤧"},
+  {id:"fever", name:"خافضات الحرارة", icon:"🌡️"},
+  {id:"antibiotics", name:"المضادات الحيوية", icon:"🦠"},
+  {id:"allergy", name:"الحساسية", icon:"🌸"},
+  {id:"digestive", name:"الجهاز الهضمي", icon:"🫃"},
+  {id:"doses", name:"العيارات والمستلزمات", icon:"🩺"}
+];
+
+/* منتجات تجريبية: strip = سعر الشريط، pack = سعر الباكيت الكامل */
+const PRODUCTS = [
+  {id:1, cat:"fever", icon:"💊", name:"باراسيتامول 500 ملجم", desc:"مسكن للألم وخافض للحرارة، 10 أقراص في الشريط.", strip:15, pack:40, rate:4.8},
+  {id:2, cat:"fever", icon:"🌡️", name:"إيبوبروفين 400 ملجم", desc:"مسكن ومضاد للالتهاب لآلام العضلات والمفاصل.", strip:22, pack:60, rate:4.6},
+  {id:3, cat:"cough", icon:"🍯", name:"شراب كحة بالأعشاب 120 مل", desc:"مهدئ للكحة الجافة والبلغم، مناسب للكبار.", strip:55, pack:55, rate:4.7},
+  {id:4, cat:"cough", icon:"🤧", name:"أقراص استحلاب للحلق", desc:"تخفيف التهاب واحتقان الحلق بنكهة النعناع.", strip:18, pack:45, rate:4.5},
+  {id:5, cat:"pressure", icon:"❤️", name:"أملوديبين 5 ملجم", desc:"لعلاج ارتفاع ضغط الدم — يصرف بوصفة طبية.", strip:30, pack:85, rate:4.9},
+  {id:6, cat:"pressure", icon:"🍬", name:"شرائط قياس السكر (50 شريط)", desc:"شرائط متوافقة مع أجهزة قياس السكر المنزلية.", strip:180, pack:180, rate:4.8},
+  {id:7, cat:"supplements", icon:"☀️", name:"فيتامين د3 1000 وحدة", desc:"دعم صحة العظام والمناعة، كبسولات يومية.", strip:45, pack:120, rate:4.7},
+  {id:8, cat:"supplements", icon:"🐟", name:"أوميجا 3 زيت السمك", desc:"دعم صحة القلب والدماغ، 30 كبسولة.", strip:70, pack:190, rate:4.6},
+  {id:9, cat:"digestive", icon:"🫃", name:"أوميبرازول 20 ملجم", desc:"لعلاج الحموضة وارتجاع المريء.", strip:28, pack:75, rate:4.7},
+  {id:10, cat:"digestive", icon:"🌿", name:"أقراص هضم بالأعشاب", desc:"تخفيف الانتفاخ وعسر الهضم بعد الأكل.", strip:20, pack:50, rate:4.4},
+  {id:11, cat:"allergy", icon:"🌸", name:"سيتريزين 10 ملجم", desc:"مضاد للحساسية وحكة الجلد والرشح.", strip:16, pack:42, rate:4.6},
+  {id:12, cat:"allergy", icon:"👃", name:"بخاخ أنف ملحي", desc:"تنظيف وترطيب الأنف وتخفيف الاحتقان.", strip:65, pack:65, rate:4.5},
+  {id:13, cat:"antibiotics", icon:"🦠", name:"أموكسيسيلين 500 ملجم", desc:"مضاد حيوي — يصرف بوصفة طبية فقط.", strip:35, pack:95, rate:4.8},
+  {id:14, cat:"antibiotics", icon:"🧴", name:"كريم مضاد حيوي موضعي", desc:"لعلاج الالتهابات الجلدية البسيطة والجروح.", strip:40, pack:40, rate:4.5},
+  {id:15, cat:"women", icon:"♀️", name:"حمض الفوليك 400 ميكروجرام", desc:"مهم قبل وأثناء الحمل لصحة الجنين.", strip:14, pack:36, rate:4.9},
+  {id:16, cat:"women", icon:"🩷", name:"حديد + فيتامينات للنساء", desc:"دعم الطاقة وتعويض نقص الحديد.", strip:60, pack:160, rate:4.6},
+  {id:17, cat:"injections", icon:"💉", name:"فيتامين ب12 حقن", desc:"لعلاج نقص فيتامين ب12 — بوصفة طبية.", strip:25, pack:110, rate:4.7},
+  {id:18, cat:"injections", icon:"🩹", name:"سرنجات معقمة 5 مل (10 قطع)", desc:"سرنجات استخدام مرة واحدة معقمة.", strip:30, pack:30, rate:4.8},
+  {id:19, cat:"fats", icon:"🩸", name:"أتورفاستاتين 20 ملجم", desc:"لخفض الكوليسترول — يصرف بوصفة طبية.", strip:38, pack:100, rate:4.7},
+  {id:20, cat:"clot", icon:"❤️‍🩹", name:"أسبرين 81 ملجم", desc:"مضاد لتجلط الدم بجرعة منخفضة — بوصفة طبية.", strip:12, pack:30, rate:4.8},
+  {id:21, cat:"doses", icon:"🩺", name:"جهاز قياس ضغط رقمي", desc:"قياس دقيق لضغط الدم ونبض القلب في المنزل.", strip:850, pack:850, rate:4.9},
+  {id:22, cat:"doses", icon:"😷", name:"كمامات طبية (50 قطعة)", desc:"كمامات ثلاثية الطبقات للحماية اليومية.", strip:90, pack:90, rate:4.6},
+  {id:23, cat:"supplements", icon:"💪", name:"مالتي فيتامين يومي", desc:"فيتامينات ومعادن متكاملة للنشاط اليومي.", strip:55, pack:145, rate:4.6},
+  {id:24, cat:"fever", icon:"🧊", name:"كمادات خافضة للحرارة للأطفال", desc:"كمادات جل آمنة لخفض حرارة الأطفال.", strip:35, pack:35, rate:4.7},
+  {id:25, cat:"fever", icon:"💊", name:"بانادول Panadol 500 ملجم — GSK", desc:"باراسيتامول مسكن للألم وخافض للحرارة. سعر استرشادي.", strip:25, pack:65, rate:4.9},
+  {id:26, cat:"fever", icon:"🌡️", name:"أدول Adol 500 ملجم — Julphar", desc:"باراسيتامول للألم والحرارة. سعر استرشادي.", strip:20, pack:50, rate:4.8},
+  {id:27, cat:"cough", icon:"🤧", name:"كونجستال Congestal — SIGMA", desc:"لأعراض البرد والاحتقان. سعر استرشادي.", strip:35, pack:90, rate:4.7},
+  {id:28, cat:"antibiotics", icon:"🦠", name:"أوجمنتين Augmentin 1 جم — GSK", desc:"مضاد حيوي — يصرف بوصفة طبية فقط. سعر استرشادي.", strip:95, pack:240, rate:4.9},
+  {id:29, cat:"supplements", icon:"🌿", name:"سنتروم Centrum مالتي فيتامين — Haleon", desc:"فيتامينات ومعادن يومية. سعر استرشادي.", strip:180, pack:450, rate:4.8},
+  {id:30, cat:"supplements", icon:"🐟", name:"أوميجا 3 Omega-3 — MEPACO", desc:"زيت سمك لدعم القلب والدماغ. سعر استرشادي.", strip:85, pack:220, rate:4.7},
+  {id:31, cat:"digestive", icon:"🫃", name:"كونترولوك Controloc 40 ملجم — Takeda", desc:"للحموضة وارتجاع المريء — بوصفة طبية. سعر استرشادي.", strip:90, pack:230, rate:4.8},
+  {id:32, cat:"allergy", icon:"🌸", name:"زيرتك Zyrtec 10 ملجم — UCB", desc:"مضاد للحساسية. سعر استرشادي.", strip:45, pack:120, rate:4.8},
+  {id:33, cat:"pressure", icon:"❤️", name:"كونكور Concor 5 ملجم — Merck", desc:"لضغط الدم والقلب — بوصفة طبية. سعر استرشادي.", strip:55, pack:140, rate:4.9},
+  {id:34, cat:"fats", icon:"🩸", name:"كريستور Crestor 10 ملجم — AstraZeneca", desc:"لخفض الكوليسترول — بوصفة طبية. سعر استرشادي.", strip:160, pack:420, rate:4.9},
+  {id:35, cat:"women", icon:"♀️", name:"فيروجلوبين Feroglobin — Vitabiotics", desc:"حديد وفيتامينات لدعم الطاقة. سعر استرشادي.", strip:120, pack:300, rate:4.8},
+  {id:36, cat:"cough", icon:"🍯", name:"برونشيكم Bronchicum شراب — Sanofi", desc:"شراب أعشاب للكحة. سعر استرشادي.", strip:95, pack:95, rate:4.7},
+  {id:37, cat:"digestive", icon:"🌿", name:"موتيليوم Motilium 10 ملجم — Janssen", desc:"للغثيان وعسر الهضم. سعر استرشادي.", strip:40, pack:105, rate:4.7},
+  {id:38, cat:"fever", icon:"💊", name:"بروفين Brufen 400 ملجم — Abbott", desc:"إيبوبروفين مسكن ومضاد التهاب. سعر استرشادي.", strip:30, pack:80, rate:4.8},
+  {id:39, cat:"supplements", icon:"☀️", name:"أوسوفورتين Ossofortin فيتامين د — EIPICO", desc:"فيتامين د لدعم العظام. سعر استرشادي.", strip:50, pack:130, rate:4.7},
+  {id:40, cat:"doses", icon:"🩺", name:"جهاز قياس سكر Accu-Chek — Roche", desc:"جهاز قياس سكر منزلي. سعر استرشادي.", strip:950, pack:950, rate:4.9}
+];
+
+let cfg = Object.assign({}, STORE_CONFIG, JSON.parse(localStorage.getItem("pharmacy_cfg") || "{}"));
+let cart = JSON.parse(localStorage.getItem("pharmacy_cart") || "[]");
+let orders = JSON.parse(localStorage.getItem("pharmacy_orders") || "[]");
+let activeCat = "all", searchTerm = "", detail = null, detailType = "strip", detailQty = 1, rxFileName = "";
+
+const $ = id => document.getElementById(id);
+const money = n => n.toLocaleString("ar-EG") + " " + cfg.currency;
+const catName = id => (CATEGORIES.find(c => c.id === id) || {}).name || "";
+
+function applyConfig(){
+  document.documentElement.style.setProperty("--blue", cfg.colorBlue);
+  document.documentElement.style.setProperty("--green", cfg.colorGreen);
+  $("storeName").textContent = cfg.name;
+  $("storeSlogan").textContent = cfg.slogan;
+  $("logoMark").textContent = cfg.logoMark;
+  $("footName").textContent = cfg.name;
+  document.title = cfg.name + " — " + cfg.slogan;
+  $("setName").value = cfg.name; $("setSlogan").value = cfg.slogan;
+  $("setMark").value = cfg.logoMark; $("setWa").value = cfg.whatsapp;
+  $("setBlue").value = cfg.colorBlue; $("setGreen").value = cfg.colorGreen;
+  $("setDelivery").value = cfg.deliveryFee;
+}
+function saveSettings(){
+  cfg.name = $("setName").value.trim() || cfg.name;
+  cfg.slogan = $("setSlogan").value.trim();
+  cfg.logoMark = $("setMark").value.trim() || "✚";
+  cfg.whatsapp = $("setWa").value.replace(/\D/g, "") || cfg.whatsapp;
+  cfg.colorBlue = $("setBlue").value; cfg.colorGreen = $("setGreen").value;
+  cfg.deliveryFee = Math.max(0, Number($("setDelivery").value) || 0);
+  localStorage.setItem("pharmacy_cfg", JSON.stringify(cfg));
+  applyConfig(); renderCart(); toast("تم حفظ الإعدادات ✅");
+}
+function resetSettings(){
+  localStorage.removeItem("pharmacy_cfg");
+  cfg = Object.assign({}, STORE_CONFIG);
+  applyConfig(); renderCart(); toast("تمت استعادة الإعدادات الافتراضية");
+}
+
+function renderCats(){
+  $("catGrid").innerHTML =
+    `<button class="cat ${activeCat==="all"?"active":""}" onclick="setCat('all')"><span class="ic">🏥</span>كل الأقسام</button>` +
+    CATEGORIES.map(c => `<button class="cat ${activeCat===c.id?"active":""}" onclick="setCat('${c.id}')"><span class="ic">${c.icon}</span>${c.name}</button>`).join("");
+}
+function setCat(id){ activeCat = id; renderCats(); renderProducts(); }
+
+function renderProducts(){
+  const list = PRODUCTS.filter(p =>
+    (activeCat === "all" || p.cat === activeCat) &&
+    (p.name.includes(searchTerm) || p.desc.includes(searchTerm)));
+  $("prodTitle").textContent = activeCat === "all" ? "كل المنتجات" : catName(activeCat);
+  $("noResults").classList.toggle("hidden", list.length > 0);
+  $("prodGrid").innerHTML = list.map(p => `
+    <div class="card">
+      <div class="pic">${p.icon}</div>
+      <span class="catname">${catName(p.cat)}</span>
+      <h3>${p.name}</h3>
+      <p class="desc">${p.desc}</p>
+      <p>⭐ ${p.rate}</p>
+      <div class="price">${money(p.strip)} <small>/ شريط</small></div>
+      <div class="row">
+        <button class="btn btn-green" onclick="quickAdd(${p.id})">🛒 أضف</button>
+        <button class="btn btn-ghost" onclick="openDetail(${p.id})">التفاصيل</button>
+      </div>
+    </div>`).join("");
+}
+
+function openDetail(id){
+  detail = PRODUCTS.find(p => p.id === id);
+  detailType = "strip"; detailQty = 1;
+  $("dPic").textContent = detail.icon;
+  $("dName").textContent = detail.name;
+  $("dDesc").textContent = detail.desc;
+  $("dRate").textContent = detail.rate;
+  $("stripPrice").textContent = money(detail.strip);
+  $("packPrice").textContent = money(detail.pack);
+  updateDetail();
+  $("detailOverlay").classList.add("open");
+}
+function setType(t){ detailType = t; updateDetail(); }
+function chgQty(d){ detailQty = Math.max(1, detailQty + d); updateDetail(); }
+function updateDetail(){
+  $("typeStrip").classList.toggle("sel", detailType === "strip");
+  $("typePack").classList.toggle("sel", detailType === "pack");
+  $("dQty").textContent = detailQty;
+  $("dTotal").textContent = money(detail[detailType] * detailQty);
+}
+function closeDetail(){ $("detailOverlay").classList.remove("open"); }
+
+function addToCart(product, type, qty){
+  const key = product.id + "-" + type;
+  const found = cart.find(i => i.key === key);
+  if (found) found.qty += qty;
+  else cart.push({key, id: product.id, name: product.name, icon: product.icon,
+                  type, typeName: type === "strip" ? "شريط" : "باكيت",
+                  price: product[type], qty});
+  localStorage.setItem("pharmacy_cart", JSON.stringify(cart));
+  renderCart();
+}
+function quickAdd(id){ addToCart(PRODUCTS.find(p => p.id === id), "strip", 1); toast("تمت الإضافة إلى السلة 🛒"); }
+function addFromDetail(){ addToCart(detail, detailType, detailQty); closeDetail(); openCart(); }
+
+function cartTotals(){
+  const sub = cart.reduce((s, i) => s + i.price * i.qty, 0);
+  const fee = sub > 0 ? cfg.deliveryFee : 0;
+  return {sub, fee, total: sub + fee, count: cart.reduce((s, i) => s + i.qty, 0)};
+}
+function renderCart(){
+  const t = cartTotals();
+  $("cartBadge").textContent = t.count;
+  $("cartItems").innerHTML = cart.length ? cart.map(i => `
+    <div class="citem">
+      <div class="pic">${i.icon}</div>
+      <div class="info"><b>${i.name}</b><br><small>${i.typeName} × ${i.qty} — ${money(i.price)}</small><br>
+        <button class="mini" onclick="cartQty('${i.key}',1)">+</button>
+        <button class="mini" onclick="cartQty('${i.key}',-1)">−</button>
+        <b style="margin-inline-start:8px">${money(i.price * i.qty)}</b>
+      </div>
+      <button class="del" onclick="cartRemove('${i.key}')" aria-label="حذف">🗑️</button>
+    </div>`).join("")
+    : `<div class="empty">سلتك فارغة 🛒<br>أضف منتجات من المتجر أولًا</div>`;
+  $("subTotal").textContent = money(t.sub);
+  $("deliveryFee").textContent = money(t.fee);
+  $("grandTotal").textContent = money(t.total);
+}
+function cartQty(key, d){
+  const i = cart.find(x => x.key === key);
+  if (i) i.qty += d;
+  cart = cart.filter(x => x.qty > 0);
+  localStorage.setItem("pharmacy_cart", JSON.stringify(cart));
+  renderCart();
+}
+function cartRemove(key){
+  cart = cart.filter(x => x.key !== key);
+  localStorage.setItem("pharmacy_cart", JSON.stringify(cart));
+  renderCart();
+}
+function openCart(){ renderCart(); $("cartDrawer").classList.add("open"); }
+function closeCart(){ $("cartDrawer").classList.remove("open"); }
+
+function placeOrder(){
+  if (!cart.length) return toast("السلة فارغة، أضف منتجات أولًا 🛒");
+  const name = $("coName").value.trim(), phone = $("coPhone").value.trim(), addr = $("coAddress").value.trim();
+  if (!name || !phone || !addr) return toast("من فضلك أكمل الاسم ورقم الهاتف والعنوان ✍️");
+  const t = cartTotals();
+  const order = {
+    id: 1000 + orders.length + 1, name, phone, addr,
+    notes: $("coNotes").value.trim(), rx: rxFileName,
+    items: cart.map(i => ({name: i.name, typeName: i.typeName, qty: i.qty, price: i.price})),
+    sub: t.sub, fee: t.fee, total: t.total,
+    date: new Date().toLocaleDateString("ar-EG"), status: "جديد"
+  };
+  orders.unshift(order);
+  localStorage.setItem("pharmacy_orders", JSON.stringify(orders));
+  const lines = [
+    `طلب جديد من موقع ${cfg.name} 💊`,
+    `رقم الطلب: #${order.id}`,
+    `الاسم: ${name}`,
+    `رقم الهاتف: ${phone}`,
+    `العنوان: ${addr}`,
+    `المنتجات:`,
+    ...order.items.map(i => `• ${i.name} (${i.typeName}) × ${i.qty} = ${money(i.price * i.qty)}`),
+    `المجموع الفرعي: ${money(t.sub)}`,
+    `رسوم التوصيل: ${money(t.fee)}`,
+    `المجموع الكلي: ${money(t.total)}`,
+    order.rx ? `الوصفة الطبية مرفقة: ${order.rx} (سأرسل صورتها هنا)` : "",
+    order.notes ? `ملاحظات: ${order.notes}` : ""
+  ].filter(Boolean).join("\n");
+  $("waLink").href = "https://wa.me/" + cfg.whatsapp + "?text=" + encodeURIComponent(lines);
+  $("confirmText").innerHTML =
+    `رقم طلبك <b>#${order.id}</b> بإجمالي <b>${money(t.total)}</b> (الدفع عند الاستلام).<br>` +
+    `سيتم التواصل معك عبر واتساب لتأكيد الطلب والاتفاق على موعد التوصيل 🚚`;
+  cart = []; localStorage.removeItem("pharmacy_cart"); renderCart();
+  closeCart(); showView("confirm");
+}
+
+function renderAdmin(){
+  const demoOrders = 124, demoSales = 86400, demoCustomers = 870;
+  $("stOrders").textContent = (demoOrders + orders.length).toLocaleString("ar-EG");
+  $("stSales").textContent = money(demoSales + orders.reduce((s, o) => s + o.total, 0));
+  $("stCustomers").textContent = (demoCustomers + new Set(orders.map(o => o.phone)).size).toLocaleString("ar-EG");
+  $("stProducts").textContent = PRODUCTS.length.toLocaleString("ar-EG");
+  const demo = [
+    {id:1003, name:"كريم حسن", items:"فيتامين د3 × 2", total:290, date:"اليوم", status:"تم الإرسال"},
+    {id:1002, name:"سارة علي", items:"شراب كحة × 1", total:85, date:"أمس", status:"قيد التأكيد"},
+    {id:1001, name:"أحمد محمد", items:"باراسيتامول (شريط) × 1", total:45, date:"أمس", status:"جديد"}
+  ];
+  const rows = orders.map(o => ({id:o.id, name:o.name,
+      items:o.items.map(i => `${i.name} (${i.typeName}) × ${i.qty}`).join("، "),
+      total:o.total, date:o.date, status:o.status})).concat(demo);
+  $("ordersBody").innerHTML = rows.map(o => `<tr>
+    <td>#${o.id}</td><td>${o.name}</td><td>${o.items}</td><td>${money(o.total)}</td><td>${o.date}</td>
+    <td><span class="pill ${o.status==="جديد"?"new":""}">${o.status}</span></td></tr>`).join("");
+}
+
+function showView(v){
+  ["home","confirm","admin"].forEach(x => $("view-" + x).classList.toggle("hidden", x !== v));
+  if (v === "admin") renderAdmin();
+  window.scrollTo({top: 0, behavior: "smooth"});
+}
+let toastTimer;
+function toast(msg){
+  const el = $("toast"); el.textContent = msg; el.style.display = "block";
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => el.style.display = "none", 2600);
+}
+
+$("search").addEventListener("input", e => { searchTerm = e.target.value.trim(); renderProducts(); });
+$("detailOverlay").addEventListener("click", e => { if (e.target.id === "detailOverlay") closeDetail(); });
+function onRx(input, labelId){
+  if (input.files && input.files[0]){
+    rxFileName = input.files[0].name;
+    $(labelId).textContent = "✅ تم اختيار الوصفة: " + rxFileName;
+    toast("تم إرفاق الوصفة 📋 أكمل طلبك من السلة");
+  }
+}
+$("rxFile").addEventListener("change", e => onRx(e.target, "rxName"));
+$("coRx").addEventListener("change", e => onRx(e.target, "coRxName"));
+
+applyConfig(); renderCats(); renderProducts(); renderCart();
+</script>
+</body>
+</html>
