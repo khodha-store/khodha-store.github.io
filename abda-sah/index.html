@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ابدأ صح | تحدي اختيار البزنس في 7 أيام</title>
+<meta name="description" content="أداة عربية تساعدك تختار نوع البزنس المناسب لميزانيتك ووقتك ومهاراتك، مع خطة أول 7 أيام وأول 30 يوم وأول تجربة اختبار.">
+<style>
+:root{--navy:#131921;--navy2:#1b2735;--orange:#f68b1e;--orange2:#ff8f2e;--bg:#f3f4f6;--card:#fff;--text:#17202b;--muted:#667085;--line:#e5e7eb;--green:#12805c;--radius:18px}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.75}
+a{color:inherit}.wrap{max-width:1080px;margin:auto;padding:0 18px}
+header{background:var(--navy);color:#fff;padding:18px 0;position:sticky;top:0;z-index:5}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:16px}.logo{font-weight:900;font-size:24px}.logo span{color:var(--orange)}
+.btn{display:inline-block;border:0;cursor:pointer;background:var(--orange);color:#fff;font-weight:800;padding:13px 24px;border-radius:999px;text-decoration:none;font-size:16px;transition:.2s}.btn:hover{background:var(--orange2);transform:translateY(-1px)}
+.btn.ghost{background:#fff;color:var(--navy);border:1px solid var(--line)}
+.hero{background:linear-gradient(160deg,var(--navy),var(--navy2));color:#fff;padding:64px 0 54px;text-align:center}
+.hero h1{font-size:clamp(30px,5vw,52px);line-height:1.35;margin:0 0 16px}.hero h1 span{color:var(--orange)}
+.hero p{max-width:760px;margin:0 auto 26px;color:#d7dee8;font-size:18px}
+.badges{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}.badge{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);padding:6px 14px;border-radius:999px;font-size:14px}
+section{padding:52px 0}h2{font-size:30px;margin:0 0 10px;text-align:center}.sub{text-align:center;color:var(--muted);max-width:720px;margin:0 auto 30px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:0 4px 18px rgba(16,24,40,.05)}
+.card h3{margin:0 0 8px;font-size:20px}.card p{margin:0;color:var(--muted)}.icon{font-size:34px;margin-bottom:10px}
+.price-card{max-width:520px;margin:auto;text-align:center;border:2px solid var(--orange)}
+.price{font-size:52px;font-weight:900;color:var(--navy)}.price small{font-size:18px;color:var(--muted)}
+ul.tick{list-style:none;padding:0;margin:18px 0;text-align:right}ul.tick li{padding:7px 0;border-bottom:1px dashed var(--line)}ul.tick li:before{content:"✓ ";color:var(--green);font-weight:900}
+.pay{background:#fff7ed;border:1px dashed var(--orange);border-radius:14px;padding:16px;margin:18px 0;word-break:break-all}
+.tool{background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px;box-shadow:0 8px 30px rgba(16,24,40,.07)}
+.q{margin-bottom:26px}.q h3{margin:0 0 12px;font-size:19px}
+.opts{display:flex;flex-wrap:wrap;gap:10px}.opt{border:1.5px solid var(--line);background:#fff;padding:10px 18px;border-radius:999px;cursor:pointer;font-size:15px;font-family:inherit;transition:.15s}
+.opt:hover{border-color:var(--orange)}.opt.sel{background:var(--navy);color:#fff;border-color:var(--navy)}
+select,input[type=text]{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;font-size:16px;font-family:inherit;background:#fff}
+.progress{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:24px}.progress i{display:block;height:100%;width:0;background:var(--orange);transition:.3s}
+#result{display:none;margin-top:30px}.verdict{background:linear-gradient(160deg,var(--navy),var(--navy2));color:#fff;border-radius:20px;padding:30px;text-align:center}
+.verdict .type{font-size:34px;font-weight:900;color:var(--orange);margin:6px 0}
+.scores{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:20px 0}
+.score{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;text-align:center}.score b{font-size:30px;display:block}
+.plan h3{color:var(--navy);border-right:5px solid var(--orange);padding-right:12px}
+.plan ol{padding-right:22px}.plan li{margin:8px 0}
+.test{background:#ecfdf3;border:1px solid #a6f4c5;border-radius:16px;padding:20px}
+.note{font-size:14px;color:var(--muted)}footer{background:var(--navy);color:#cbd5e1;padding:34px 0;text-align:center}
+@media(max-width:640px){.hero{padding:44px 0}.tool{padding:20px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><div class="logo">ابدأ <span>صح</span></div><a class="btn" href="#tool">جرّب الأداة</a></div></header>
+
+<div class="hero"><div class="wrap">
+<h1>معاك ميزانية صغيرة ووقت محدود؟<br>اختار البزنس اللي يناسبك <span>إنت</span>، مش اللي يعجب الناس</h1>
+<p>نفس المبلغ ممكن يكون بداية ممتازة لشخص ومش كفاية لشخص تاني. الفرق الحقيقي في مهاراتك ووقتك وطريقتك في التنفيذ. هنا هتطلع بنوع بزنس مرشح ليك، وخطة واضحة لأول 7 أيام وأول 30 يوم، وأول تجربة صغيرة تختبر بيها الفكرة قبل ما تصرف كتير.</p>
+<a class="btn" href="#tool">ابدأ الأسئلة دلوقتي</a>
+<div class="badges"><span class="badge">أسئلة قصيرة</span><span class="badge">ترشيح مبني على إجاباتك</span><span class="badge">خطة 7 + 30 يوم</span><span class="badge">تجربة اختبار عملية</span></div>
+</div></div>
+
+<section><div class="wrap">
+<h2>هتطلع بإيه؟</h2><p class="sub">مش كلام تحفيزي وخلاص. نتيجة عملية تقدر تبدأ بيها النهاردة.</p>
+<div class="grid">
+<div class="card"><div class="icon">🧭</div><h3>اختيار واضح</h3><p>ترشيح بين العمل الحر، المنتجات الرقمية، والتجارة الإلكترونية بناءً على ميزانيتك ووقتك ومهاراتك وسرعة احتياجك للدخل.</p></div>
+<div class="card"><div class="icon">🗓️</div><h3>خطة أول 7 أيام</h3><p>مهمة محددة كل يوم، عشان ما تقضيش أول أسبوع في التفكير والمقارنة من غير تنفيذ.</p></div>
+<div class="card"><div class="icon">🚀</div><h3>خطة أول 30 يوم</h3><p>مراحل أسبوعية: التأسيس، الإطلاق، التسويق، ثم التحسين بناءً على أرقام حقيقية.</p></div>
+<div class="card"><div class="icon">🧪</div><h3>أول تجربة اختبار</h3><p>تجربة صغيرة ورخيصة تقيس بيها اهتمام الناس قبل ما تستثمر وقت وفلوس أكبر.</p></div>
+</div></div></section>
+
+<section id="tool"><div class="wrap">
+<h2>أداة اختيار البزنس</h2><p class="sub">جاوب بصراحة. مفيش إجابة صح وغلط، فيه إجابة تناسب ظروفك.</p>
+<div class="tool">
+<div class="progress"><i id="bar"></i></div>
+<div id="questions"></div>
+<div class="q"><h3>إيه أقرب مهارة أو اهتمام عندك؟</h3>
+<select id="skill">
+<option value="">اختر الأقرب ليك…</option>
+<option value="design">تصميم / مونتاج / صناعة محتوى</option>
+<option value="writing">كتابة / ترجمة / شرح وتعليم</option>
+<option value="tech">تقنية / مواقع / أدوات ذكاء اصطناعي</option>
+<option value="sales">بيع / تسويق / علاقات مع الناس</option>
+<option value="products">اختيار منتجات / ذوق في الشراء</option>
+<option value="none">لسه مفيش مهارة واضحة</option>
+</select></div>
+<button class="btn" id="calc" style="width:100%">طلّع الترشيح والخطة</button>
+<p class="note" id="warn" style="color:#b42318"></p>
+
+<div id="result">
+<div class="verdict"><div>الترشيح الأنسب ليك دلوقتي</div><div class="type" id="vType"></div><div id="vWhy"></div></div>
+<div class="scores" id="scores"></div>
+<div class="card" style="margin-bottom:18px"><h3>فرص عملية تبدأ منها</h3><ul class="tick" id="opps"></ul></div>
+<div class="card plan" style="margin-bottom:18px"><h3>خطة أول 7 أيام</h3><ol id="plan7"></ol></div>
+<div class="card plan" style="margin-bottom:18px"><h3>خطة أول 30 يوم</h3><ol id="plan30"></ol></div>
+<div class="test"><h3 style="margin-top:0">🧪 أول تجربة اختبار</h3><p id="testBox" style="margin:0"></p></div>
+<p class="note">النتيجة ترشيح إرشادي مبني على إجاباتك، مش ضمان دخل. النجاح بيتوقف على التنفيذ والاستمرارية واختبار السوق الحقيقي.</p>
+<button class="btn ghost" onclick="window.print()">اطبع / احفظ النتيجة PDF</button>
+</div>
+</div></div></section>
+
+<section><div class="wrap">
+<h2>التحدي الكامل</h2><p class="sub">الأداة دي بداية الطريق. التحدي الكامل بياخدك خطوة بخطوة من الاختيار لأول نتيجة.</p>
+<div class="card price-card">
+<div class="price">50 <small>جنيه بس</small></div>
+<ul class="tick">
+<li>شرح مبسط لأنواع البزنس وطرق الكسب الحلال وازاي تبدأ كل نوع</li>
+<li>أداة اختيار الفرص وخطة أول 30 يوم مخصصة لإجاباتك</li>
+<li>متابعة وتشجيع مع مجموعة بتبدأ زيك</li>
+<li>مهام أسبوعية واضحة بدل التشتت</li>
+</ul>
+<div class="pay"><b>الدفع عبر InstaPay:</b><br><span dir="ltr">omarhussein100@instapay</span><br><span class="note">بعد التحويل ابعت صورة الإيصال لتأكيد الحجز واستلام التفاصيل.</span></div>
+<a class="btn" href="#tool">ابدأ بالأداة المجانية الأول</a>
+</div></div></section>
+
+<footer><div class="wrap">ابدأ صح — اختر على قد ظروفك، نفّذ بسرعة، واختبر قبل ما تكبّر.<br><span class="note">لا توجد وعود بدخل مضمون؛ النتائج تعتمد على جهدك والسوق.</span></div></footer>
+
+<script>
+const QS=[
+{id:'budget',t:'ميزانيتك للبداية تقريبًا كام؟',opts:[['أقل من 500 جنيه',0],['500 – 1,000 جنيه',1],['1,000 – 5,000 جنيه',2],['أكتر من 5,000 جنيه',3]]},
+{id:'time',t:'عندك وقت فاضي قد إيه كل يوم؟',opts:[['أقل من ساعة',0],['ساعة – ساعتين',1],['2 – 4 ساعات',2],['أكتر من 4 ساعات',3]]},
+{id:'speed',t:'محتاج أول دخل إمتى؟',opts:[['في أسرع وقت ممكن',0],['خلال شهر',1],['خلال 3 شهور',2],['مش مستعجل، ببني على مهلي',3]]},
+{id:'people',t:'تحب تتعامل مع عملاء مباشرة؟',opts:[['أيوه، بحب التعامل مع الناس',2],['عادي، على حسب',1],['لأ، أفضل شغل هادي لوحدي',0]]},
+{id:'risk',t:'موقفك من المخاطرة؟',opts:[['أقل مخاطرة ممكنة',0],['مخاطرة محسوبة صغيرة',1],['مستعد أجرب وأخاطر',2]]},
+{id:'content',t:'تقدر تنشر محتوى وتسوّق لنفسك؟',opts:[['أيوه، جاهز أنشر كل يوم',2],['ممكن أتعلم',1],['صعب عليّا دلوقتي',0]]}
+];
+const answers={};
+const qWrap=document.getElementById('questions');
+QS.forEach(q=>{
+ const d=document.createElement('div');d.className='q';
+ d.innerHTML='<h3>'+q.t+'</h3>';
+ const o=document.createElement('div');o.className='opts';
+ q.opts.forEach(([label,val])=>{
+  const b=document.createElement('button');b.type='button';b.className='opt';b.textContent=label;
+  b.onclick=()=>{answers[q.id]=val;[...o.children].forEach(x=>x.classList.remove('sel'));b.classList.add('sel');updateBar();};
+  o.appendChild(b);
+ });
+ d.appendChild(o);qWrap.appendChild(d);
+});
+function updateBar(){
+ const done=Object.keys(answers).length+(document.getElementById('skill').value?1:0);
+ document.getElementById('bar').style.width=(done/(QS.length+1)*100)+'%';
+}
+document.getElementById('skill').onchange=updateBar;
+
+const DATA={
+freelance:{name:'العمل الحر (Freelancing)',why:'لأنه بيبدأ بمهارتك ووقتك من غير مخزون ولا تكلفة كبيرة، وأسرع طريق لأول دخل لو عندك خدمة واضحة.',
+opps:['إدارة صفحات فيسبوك لمحل أو ورشة قريبة منك','تصميم بوستات وريلز قصيرة للمتاجر','كتابة وصف منتجات أو محتوى تسويقي','مونتاج فيديوهات قصيرة لصناع المحتوى','إنشاء متجر إلكتروني بسيط لعميل'],
+plan7:['اكتب 3 خدمات تقدر تقدمها، واختار واحدة بس تركز عليها.','جهز 3 نماذج شغل حتى لو تجريبية، وحطهم في ملف أو صفحة واحدة.','حدد سعر بداية واضح وباقة بسيطة بمخرجات محددة.','اعمل قائمة بـ20 عميل محتمل من معارفك والصفحات المحلية.','ابعت عرض قصير مخصص لأول 10 عملاء.','تابع اللي ما ردش برسالة مهذبة، وابعت لـ10 عملاء جداد.','راجع الردود: عدّل العرض أو السعر بناءً على الاعتراضات الحقيقية.'],
+plan30:['الأسبوع 1: خدمة واحدة + نماذج + قائمة عملاء + أول تواصل.','الأسبوع 2: تواصل يومي مع عملاء جداد ومتابعة منظمة في جدول بسيط.','الأسبوع 3: تنفيذ أول شغلانة بجودة عالية وطلب تقييم وإحالة.','الأسبوع 4: رفع السعر تدريجيًا وتحويل الشغل المتكرر لباقة شهرية.'],
+test:'اعرض خدمة واحدة محددة على 20 عميل محتمل خلال 7 أيام. لو جالك 3 ردود جادة أو عميل واحد دافع، الفكرة تستاهل تكمل. لو صفر، غيّر الخدمة أو الجمهور قبل ما تصرف أي فلوس.'},
+digital:{name:'المنتجات الرقمية (Digital Products)',why:'لأنك بتصنع المنتج مرة وتبيعه مرات كتير من غير مخزون ولا شحن، وده مناسب لوقت محدود وصبر على البناء.',
+opps:['أجندة أو مخطط قابل للطباعة لسنة جديدة','قوالب بوستات جاهزة لأصحاب المتاجر','كتاب نشاط أو تلوين للأطفال أو الكبار','قوالب تنظيم مصروفات ومهام','ملف جاهز لحسابات أو إدارة مشروع صغير'],
+plan7:['ادرس 10 منتجات رقمية بتتباع فعلًا وسجل أسعارها ومميزاتها.','اختار منتج واحد صغير تقدر تخلصه في أسبوع.','اعمل النسخة الأولى كاملة، مش مثالية.','جهز غلاف وصور عرض ووصف واضح بالفوائد.','انشر المنتج على منصة بيع رقمية بسعر بداية بسيط.','انشر 3 منشورات تعرّف بالمنتج والمشكلة اللي بيحلها.','اجمع أول ملاحظات وعدّل المنتج والوصف.'],
+plan30:['الأسبوع 1: بحث سوق + منتج أول + نشر.','الأسبوع 2: محتوى يومي قصير يعرض استخدامات المنتج.','الأسبوع 3: نسخة محسنة أو منتج مكمل بناءً على الأسئلة والملاحظات.','الأسبوع 4: باقة مجمعة بسعر أعلى وإعادة استهداف المهتمين.'],
+test:'انشر منتجًا واحدًا بسعر بسيط وروّج له 7 أيام بمحتوى مجاني. الهدف الأول مش الربح الكبير، الهدف أول عملية شراء أو 10 مهتمين يسألوا عنه بجدية.'},
+ecommerce:{name:'التجارة الإلكترونية (E-commerce)',why:'لأن عندك استعداد للتسويق والمخاطرة المحسوبة، والتجارة بتكبر مع اختيار منتج صح واختبار سريع قبل التوسع.',
+opps:['متجر دروبشيبينج بمنتجات من مورد محلي والدفع عند الاستلام','منتجات حل مشكلة يومية واضحة في البيت أو المطبخ','عناية شخصية وعطور من مورد موثوق','أدوات ومستلزمات ورش بسعر منافس','صفحة بيع لمنتج واحد بدل متجر كبير في البداية'],
+plan7:['اختار مجال واحد وادرس 20 منتج عند موردين محليين.','احسب هامش الربح والشحن ونسبة المرتجعات قبل أي اختيار.','اختار 3 منتجات للاختبار بصور ووصف واضح.','اعمل صفحة بيع أو متجر بسيط وفعّل الدفع عند الاستلام.','انشر محتوى عضوي يومي لكل منتج.','رد بسرعة على الاستفسارات وسجل الاعتراضات.','قرر: منتج يكمل، منتج يتعدل، منتج يتشال.'],
+plan30:['الأسبوع 1: اختيار منتجات الاختبار وإطلاق صفحة البيع.','الأسبوع 2: محتوى يومي وقياس الاستفسارات والطلبات لكل منتج.','الأسبوع 3: تركيز على المنتج الرابح وتحسين الصور والعرض.','الأسبوع 4: توسيع الكتالوج بحذر وإعادة استهداف المهتمين.'],
+test:'اختبر 3 منتجات بمحتوى عضوي 7 أيام من غير مخزون. المنتج اللي يجيب استفسارات وطلبات حقيقية هو اللي يستاهل ميزانية إعلان صغيرة بعد كده.'}
+};
+
+document.getElementById('calc').onclick=()=>{
+ const skill=document.getElementById('skill').value;
+ if(Object.keys(answers).length<QS.length||!skill){
+  document.getElementById('warn').textContent='جاوب على كل الأسئلة واختر أقرب مهارة عشان النتيجة تكون دقيقة.';
+  return;
+ }
+ document.getElementById('warn').textContent='';
+ let s={freelance:0,digital:0,ecommerce:0};
+ const a=answers;
+ // budget
+ if(a.budget===0){s.freelance+=3;s.digital+=3}
+ if(a.budget===1){s.freelance+=2;s.digital+=2;s.ecommerce+=1}
+ if(a.budget===2){s.ecommerce+=2;s.digital+=1;s.freelance+=1}
+ if(a.budget===3){s.ecommerce+=3;s.digital+=1}
+ // time
+ if(a.time===0){s.digital+=2}
+ if(a.time===1){s.digital+=2;s.freelance+=1}
+ if(a.time===2){s.freelance+=2;s.ecommerce+=1}
+ if(a.time===3){s.freelance+=2;s.ecommerce+=2}
+ // speed
+ if(a.speed===0){s.freelance+=3}
+ if(a.speed===1){s.freelance+=2;s.ecommerce+=1}
+ if(a.speed===2){s.digital+=1;s.ecommerce+=1}
+ if(a.speed===3){s.digital+=3}
+ // people
+ if(a.people===2){s.freelance+=2;s.ecommerce+=1}
+ if(a.people===0){s.digital+=2}
+ // risk
+ if(a.risk===0){s.freelance+=1;s.digital+=1}
+ if(a.risk===2){s.ecommerce+=2}
+ // content
+ if(a.content===2){s.ecommerce+=2;s.digital+=1;s.freelance+=1}
+ if(a.content===0){s.freelance+=1}
+ // skill
+ if(['design','writing','tech'].includes(skill)){s.freelance+=2;s.digital+=2}
+ if(skill==='sales'){s.freelance+=2;s.ecommerce+=2}
+ if(skill==='products'){s.ecommerce+=3}
+ if(skill==='none'){s.freelance+=1;s.digital+=1}
+
+ const best=Object.keys(s).sort((x,y)=>s[y]-s[x])[0];
+ const d=DATA[best];
+ document.getElementById('vType').textContent=d.name;
+ document.getElementById('vWhy').textContent=d.why;
+ const labels={freelance:'العمل الحر',digital:'منتجات رقمية',ecommerce:'تجارة إلكترونية'};
+ document.getElementById('scores').innerHTML=Object.keys(s).map(k=>'<div class="score"><b>'+s[k]+'</b>'+labels[k]+' نقطة</div>').join('');
+ document.getElementById('opps').innerHTML=d.opps.map(x=>'<li>'+x+'</li>').join('');
+ document.getElementById('plan7').innerHTML=d.plan7.map((x,i)=>'<li><b>اليوم '+(i+1)+':</b> '+x+'</li>').join('');
+ document.getElementById('plan30').innerHTML=d.plan30.map(x=>'<li>'+x+'</li>').join('');
+ document.getElementById('testBox').textContent=d.test;
+ const r=document.getElementById('result');r.style.display='block';
+ r.scrollIntoView({behavior:'smooth'});
+};
+</script>
+</body>
+</html>
