@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تطبيق الإدارة المالية — خدها ستور ومعمار</title>
+<meta name="description" content="تطبيق إدارة مالية عربي بسيط: حسابات ودخل ومصروف وميزانيات وديون، وبياناتك على جهازك بس.">
+<style>
+:root{--navy:#131921;--navy2:#1d2a3d;--orange:#f68b1e;--bg:#eef1f4;--card:#fff;--text:#17202b;--muted:#5b6675;--line:#e2e7ee;--green:#1faa55;--red:#d64545}
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;font-size:17px}
+.wrap{max-width:900px;margin:auto;padding:0 14px 90px}
+header{background:var(--navy);color:#fff;padding:20px 0 16px;margin-bottom:16px}
+header h1{margin:0;font-size:26px}header h1 span{color:var(--orange)}
+header p{margin:4px 0 0;color:#c9d3e2;font-size:15px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
+.card h2{margin:0 0 12px;font-size:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.stat{background:#f7f9fb;border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}
+.stat b{display:block;font-size:22px}.stat small{color:var(--muted);font-weight:700}
+.pos{color:var(--green)}.neg{color:var(--red)}
+label{display:block;font-weight:700;margin:10px 0 4px;font-size:15px}
+input,select,textarea{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:10px;font-size:17px;font-family:inherit;background:#fff}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button{font-family:inherit;font-size:17px;font-weight:800;border:0;border-radius:999px;padding:12px 22px;cursor:pointer}
+.btn{background:var(--orange);color:#fff;width:100%;margin-top:14px}
+.btn2{background:var(--navy2);color:#fff}.btn3{background:#eef1f4;color:var(--text)}
+.seg{display:flex;gap:8px;margin-top:6px}
+.seg button{flex:1;background:#eef1f4;color:var(--muted)}
+.seg button.on-in{background:var(--green);color:#fff}.seg button.on-out{background:var(--red);color:#fff}
+.item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:0}
+.item .amt{font-weight:900;white-space:nowrap}
+.item small{color:var(--muted);display:block;font-size:13px}
+.del{background:#fdecec;color:var(--red);padding:6px 12px;font-size:14px;border-radius:999px}
+.bar{height:12px;background:#eef1f4;border-radius:999px;overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;background:var(--green);border-radius:999px}
+.bar i.over{background:var(--red)}
+.warn{background:#fff1f1;border:1px solid #f3c2c2;color:#8c2b2b;border-radius:12px;padding:10px 14px;font-weight:700;margin-top:8px}
+.note{background:#fff7ec;border:1px solid #f3ddba;color:#6b5320;border-radius:12px;padding:10px 14px;font-size:15px}
+.empty{color:var(--muted);text-align:center;padding:14px 0}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px}
+.tabs button{white-space:nowrap;background:#fff;border:1.5px solid var(--line);color:var(--muted)}
+.tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<header><div class="wrap" style="padding-bottom:0">
+<h1>تطبيق <span>الإدارة المالية</span></h1>
+<p>حساباتك ودخلك ومصروفك في مكان واحد — وبياناتك محفوظة على جهازك بس، من غير حساب ولا سيرفر.</p>
+</div></header>
+<div class="wrap">
+
+<div class="card"><h2>الصورة كلها</h2>
+<div class="grid">
+<div class="stat"><small>صافي الثروة</small><b id="netWorth">٠ ج</b></div>
+<div class="stat"><small>دخل الشهر ده</small><b class="pos" id="monthIn">٠ ج</b></div>
+<div class="stat"><small>مصروف الشهر ده</small><b class="neg" id="monthOut">٠ ج</b></div>
+<div class="stat"><small>صافي الشهر</small><b id="monthNet">٠ ج</b></div>
+</div>
+<div id="budgetWarn"></div>
+</div>
+
+<div class="tabs" id="tabs">
+<button data-t="add" class="on">➕ عملية جديدة</button>
+<button data-t="tx">العمليات</button>
+<button data-t="acc">الحسابات</button>
+<button data-t="bud">الميزانيات</button>
+<button data-t="debt">الديون</button>
+<button data-t="sum">ملخص الشهر</button>
+<button data-t="bak">نسخة احتياطية</button>
+</div>
+
+<div class="card tabpane" id="pane-add"><h2>سجل عملية</h2>
+<div class="seg"><button id="segIn" class="on-in">دخل 💰</button><button id="segOut">مصروف 🧾</button></div>
+<label>المبلغ بالجنيه</label><input id="fAmount" type="number" inputmode="decimal" min="0" placeholder="مثال: 500">
+<div class="row"><div><label>التصنيف</label><select id="fCat"></select></div>
+<div><label>الشغل</label><select id="fProj"><option>خدها ستور</option><option>معمار للألومنيوم</option><option>شخصي</option></select></div></div>
+<div class="row"><div><label>الحساب</label><select id="fAcc"></select></div>
+<div><label>التاريخ</label><input id="fDate" type="date"></div></div>
+<label>ملحوظة (اختياري)</label><input id="fNote" placeholder="مثال: طلبية عميل">
+<button class="btn" id="addTx">حفظ العملية</button>
+</div>
+
+<div class="card tabpane hidden" id="pane-tx"><h2>آخر العمليات</h2><div id="txList"></div></div>
+
+<div class="card tabpane hidden" id="pane-acc"><h2>حساباتي</h2><div id="accList"></div>
+<label>اسم حساب جديد</label><input id="aName" placeholder="مثال: محفظة فودافون كاش">
+<label>الرصيد الحالي بالجنيه</label><input id="aBal" type="number" inputmode="decimal" placeholder="0">
+<button class="btn" id="addAcc">إضافة حساب</button>
+<p class="note">الرصيد بيتعدل لوحده مع كل عملية دخل أو مصروف تختار فيها الحساب ده.</p></div>
+
+<div class="card tabpane hidden" id="pane-bud"><h2>ميزانيات الشهر</h2><div id="budList"></div>
+<label>تصنيف الميزانية</label><select id="bCat"></select>
+<label>الحد الشهري بالجنيه</label><input id="bLimit" type="number" inputmode="decimal" placeholder="مثال: 2000">
+<button class="btn" id="addBud">حفظ الميزانية</button></div>
+
+<div class="card tabpane hidden" id="pane-debt"><h2>الديون</h2><div id="debtList"></div>
+<div class="seg"><button id="segMine" class="on-in">ليا عند حد</button><button id="segOwe">عليا لحد</button></div>
+<label>اسم الشخص</label><input id="dName" placeholder="مثال: عميل / مورد">
+<label>المبلغ بالجنيه</label><input id="dAmount" type="number" inputmode="decimal" placeholder="0">
+<button class="btn" id="addDebt">إضافة دين</button></div>
+
+<div class="card tabpane hidden" id="pane-sum"><h2>ملخص الشهر حسب الشغل</h2><div id="sumList"></div></div>
+
+<div class="card tabpane hidden" id="pane-bak"><h2>نسخة احتياطية</h2>
+<p class="note">بياناتك على الجهاز ده بس. نزل نسخة احتياطية كل فترة واحفظها عندك، عشان لو غيرت الموبايل ترجعها زي ما هي.</p>
+<button class="btn btn2" id="exportBtn">تنزيل نسخة احتياطية</button>
+<label>استرجاع نسخة احتياطية</label><input id="importFile" type="file" accept=".json,application/json">
+</div>
+
+<p class="note">التطبيق بيشتغل من غير نت بعد ما يفتح مرة، ومفيش أي بيانات بتتبعت لأي مكان.</p>
+</div>
+
+<script>
+"use strict";
+const KEY="omar-finance-v1";
+const CATS_IN=["مبيعات متجر","شغل معمار","خدمات ومنصات","منتجات رقمية","دخل تاني"];
+const CATS_OUT=["بضاعة وخامات","شحن وتوصيل","أكل وشرب","مواصلات","فواتير وشحن رصيد","تسويق","مصاريف بيت","مصروف تاني"];
+function defaultState(){return{accounts:[{id:1,name:"كاش",balance:0},{id:2,name:"بنك",balance:0},{id:3,name:"محفظة",balance:0},{id:4,name:"إنستاباي",balance:0}],tx:[],budgets:[],debts:[],seq:5};}
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY))||defaultState();}catch(e){S=defaultState();}
+let txType="in",debtDir="mine";
+function save(){localStorage.setItem(KEY,JSON.stringify(S));}
+function fmt(n){return (Math.round(n*100)/100).toLocaleString("ar-EG")+" ج";}
+function monthKey(d){return d.slice(0,7);}
+function curMonth(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0");}
+function totals(){let bal=0;S.accounts.forEach(a=>bal+=+a.balance||0);
+let mine=0,owe=0;S.debts.forEach(d=>{if(d.dir==="mine")mine+=+d.amount;else owe+=+d.amount;});
+const m=curMonth();let mi=0,mo=0;
+S.tx.forEach(t=>{if(monthKey(t.date)===m){if(t.type==="in")mi+=+t.amount;else mo+=+t.amount;}});
+return{netWorth:bal+mine-owe,monthIn:mi,monthOut:mo,monthNet:mi-mo};}
+function budgetStatus(){const m=curMonth();return S.budgets.map(b=>{
+let spent=0;S.tx.forEach(t=>{if(t.type==="out"&&t.cat===b.cat&&monthKey(t.date)===m)spent+=+t.amount;});
+return{cat:b.cat,limit:+b.limit,spent,over:spent>+b.limit,pct:b.limit>0?Math.min(100,spent/b.limit*100):0};});}
+function addTx(o){const acc=S.accounts.find(a=>a.id===o.accId);if(!acc||!(o.amount>0))return false;
+acc.balance+=(o.type==="in"?1:-1)*o.amount;
+S.tx.unshift({id:S.seq++,type:o.type,amount:o.amount,cat:o.cat,proj:o.proj,accId:o.accId,date:o.date,note:o.note||""});
+save();return true;}
+function delTx(id){const i=S.tx.findIndex(t=>t.id===id);if(i<0)return false;const t=S.tx[i];
+const acc=S.accounts.find(a=>a.id===t.accId);if(acc)acc.balance+=(t.type==="in"?-1:1)*t.amount;
+S.tx.splice(i,1);save();return true;}
+const $=id=>document.getElementById(id);
+function fillCats(){const cats=txType==="in"?CATS_IN:CATS_OUT;
+$("fCat").innerHTML=cats.map(c=>"<option>"+c+"</option>").join("");
+$("bCat").innerHTML=CATS_OUT.map(c=>"<option>"+c+"</option>").join("");}
+function render(){const t=totals();
+$("netWorth").textContent=fmt(t.netWorth);$("monthIn").textContent=fmt(t.monthIn);
+$("monthOut").textContent=fmt(t.monthOut);$("monthNet").textContent=fmt(t.monthNet);
+$("monthNet").className=t.monthNet>=0?"pos":"neg";
+const over=budgetStatus().filter(b=>b.over);
+$("budgetWarn").innerHTML=over.map(b=>'<div class="warn">⚠️ عدّيت ميزانية «'+b.cat+'»: صرفت '+fmt(b.spent)+' من '+fmt(b.limit)+'</div>').join("");
+$("fAcc").innerHTML=S.accounts.map(a=>'<option value="'+a.id+'">'+a.name+'</option>').join("");
+$("accList").innerHTML=S.accounts.length?S.accounts.map(a=>'<div class="item"><div><b>'+a.name+'</b></div><span class="amt">'+fmt(a.balance)+'</span></div>').join(""):'<div class="empty">مفيش حسابات لسه</div>';
+$("txList").innerHTML=S.tx.length?S.tx.slice(0,50).map(x=>{const a=S.accounts.find(v=>v.id===x.accId);
+return '<div class="item"><div><b>'+x.cat+'</b> — '+x.proj+'<small>'+x.date+' • '+(a?a.name:"")+(x.note?" • "+x.note:"")+'</small></div><span class="amt '+(x.type==="in"?"pos":"neg")+'">'+(x.type==="in"?"+":"−")+fmt(x.amount)+'</span><button class="del" onclick="delTxUI('+x.id+')">حذف</button></div>';}).join(""):'<div class="empty">لسه مفيش عمليات، سجل أول عملية من فوق</div>';
+$("budList").innerHTML=budgetStatus().length?budgetStatus().map(b=>'<div><div class="item"><div><b>'+b.cat+'</b><small>صرفت '+fmt(b.spent)+' من '+fmt(b.limit)+'</small></div>'+(b.over?'<span class="amt neg">عدّيت الحد ⚠️</span>':"")+'</div><div class="bar"><i class="'+(b.over?"over":"")+'" style="width:'+b.pct+'%"></i></div></div>').join(""):'<div class="empty">مفيش ميزانيات لسه</div>';
+$("debtList").innerHTML=S.debts.length?S.debts.map(d=>'<div class="item"><div><b>'+d.name+'</b><small>'+(d.dir==="mine"?"ليا عنده":"عليا له")+'</small></div><span class="amt '+(d.dir==="mine"?"pos":"neg")+'">'+fmt(d.amount)+'</span><button class="del" onclick="delDebtUI('+d.id+')">اتسدد</button></div>').join(""):'<div class="empty">مفيش ديون مسجلة</div>';
+const m=curMonth(),projs=["خدها ستور","معمار للألومنيوم","شخصي"];
+$("sumList").innerHTML=projs.map(p=>{let i=0,o=0;S.tx.forEach(x=>{if(x.proj===p&&monthKey(x.date)===m){if(x.type==="in")i+=+x.amount;else o+=+x.amount;}});
+return '<div class="item"><div><b>'+p+'</b><small>دخل '+fmt(i)+' • مصروف '+fmt(o)+'</small></div><span class="amt '+(i-o>=0?"pos":"neg")+'">'+fmt(i-o)+'</span></div>';}).join("");}
+function delTxUI(id){if(confirm("تحذف العملية دي؟ الرصيد هيرجع زي ما كان.")){delTx(id);render();}}
+function delDebtUI(id){S.debts=S.debts.filter(d=>d.id!==id);save();render();}
+$("segIn").onclick=()=>{txType="in";$("segIn").className="on-in";$("segOut").className="";fillCats();};
+$("segOut").onclick=()=>{txType="out";$("segOut").className="on-out";$("segIn").className="";fillCats();};
+$("segMine").onclick=()=>{debtDir="mine";$("segMine").className="on-in";$("segOwe").className="";};
+$("segOwe").onclick=()=>{debtDir="owe";$("segOwe").className="on-out";$("segMine").className="";};
+$("addTx").onclick=()=>{const amt=parseFloat($("fAmount").value);
+if(!(amt>0)){alert("اكتب مبلغ صح الأول");return;}
+addTx({type:txType,amount:amt,cat:$("fCat").value,proj:$("fProj").value,accId:+$("fAcc").value,date:$("fDate").value||new Date().toISOString().slice(0,10),note:$("fNote").value.trim()});
+$("fAmount").value="";$("fNote").value="";render();alert("اتحفظت ✅");};
+$("addAcc").onclick=()=>{const n=$("aName").value.trim();if(!n){alert("اكتب اسم الحساب");return;}
+S.accounts.push({id:S.seq++,name:n,balance:parseFloat($("aBal").value)||0});save();
+$("aName").value="";$("aBal").value="";render();};
+$("addBud").onclick=()=>{const lim=parseFloat($("bLimit").value);if(!(lim>0)){alert("اكتب حد صح");return;}
+const cat=$("bCat").value;const ex=S.budgets.find(b=>b.cat===cat);
+if(ex)ex.limit=lim;else S.budgets.push({cat,limit:lim});save();$("bLimit").value="";render();};
+$("addDebt").onclick=()=>{const n=$("dName").value.trim(),amt=parseFloat($("dAmount").value);
+if(!n||!(amt>0)){alert("اكتب الاسم والمبلغ");return;}
+S.debts.push({id:S.seq++,name:n,amount:amt,dir:debtDir});save();
+$("dName").value="";$("dAmount").value="";render();};
+$("exportBtn").onclick=()=>{const blob=new Blob([JSON.stringify(S,null,2)],{type:"application/json"});
+const a=document.createElement("a");a.href=URL.createObjectURL(blob);
+a.download="نسخة-مالية-"+new Date().toISOString().slice(0,10)+".json";a.click();};
+$("importFile").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();
+r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.accounts||!d.tx)throw 0;S=d;save();render();alert("رجعت النسخة ✅");}
+catch(_){alert("الملف ده مش نسخة صحيحة");}};r.readAsText(f);};
+document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{
+document.querySelectorAll("#tabs button").forEach(x=>x.classList.remove("on"));b.classList.add("on");
+document.querySelectorAll(".tabpane").forEach(p=>p.classList.add("hidden"));
+$("pane-"+b.dataset.t).classList.remove("hidden");});
+$("fDate").value=new Date().toISOString().slice(0,10);
+fillCats();render();
+</script>
+</body>
+</html>
