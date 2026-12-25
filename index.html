@@ -21,6 +21,9 @@
 <meta name="twitter:description" content="إلكترونيات وأدوات منزلية ومطبخ وملابس ومنتجات ترند، توصيل لحد باب البيت والدفع عند الاستلام. الشحن 70 جنيهًا منفصلًا عن سعر المنتجات." />
 <meta name="twitter:image" content="https://khodha-store.github.io/icon-512.png" />
 <link rel="canonical" href="https://khodha-store.github.io/" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"OnlineStore","name":"خدها ستور","alternateName":"Khodha Store","url":"https://khodha-store.github.io/","logo":"https://khodha-store.github.io/icon-512.png","email":"timor12123@gmail.com","telephone":"+201033745406","sameAs":["https://www.facebook.com/rwdkhdhastwr"],"areaServed":"EG","currenciesAccepted":"EGP","paymentAccepted":"Cash on delivery","contactPoint":{"@type":"ContactPoint","telephone":"+201033745406","contactType":"customer service","areaServed":"EG","availableLanguage":"ar","hoursAvailable":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"10:00","closes":"22:00"}}}
+</script>
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
 <link rel="shortcut icon" type="image/png" href="icon-192.png" />
 <link rel="apple-touch-icon" href="icon-192.png" />
@@ -448,6 +451,7 @@ src="https://www.facebook.com/tr?id=2353440588840274&ev=PageView&noscript=1"
   </section>
 </main>
 
+<section class="block" id="about" style="padding-top:0"><div class="wrap"><div class="sec-head"><h2>من نحن</h2><p>خدها ستور — تسوق أونلاين في مصر</p></div><div class="steps"><div class="step"><h3>إحنا مين؟</h3><p>خدها ستور متجر أونلاين مصري بيجمع منتجات متنوعة في أقسام كتير: إلكترونيات، بيت ومطبخ، ملابس، جمال وعناية، ألعاب، وإكسسوارات سيارات، بأسعار واضحة بالجنيه المصري.</p></div><div class="step"><h3>إزاي بنشتغل؟</h3><p>تختار منتجك وتطلب من الموقع من غير حساب، وبنأكد معاك الطلب وتوفر المنتج على واتساب قبل الشحن. التوصيل لباب البيت خلال 2–5 أيام بعد التأكيد، والشحن 70 جنيهًا منفصلًا عن سعر المنتجات.</p></div><div class="step"><h3>الدفع والتواصل</h3><p>الدفع كاش عند الاستلام فقط، من غير دفع أونلاين ومن غير بيانات بنكية. خدمة العملاء يوميًا من 10 صباحًا إلى 10 مساءً على <a href="https://wa.me/201033745406" target="_blank" rel="noopener">01033745406</a>.</p></div></div></div></section>
 <section class="block" id="contact" style="padding-top:0"><div class="wrap"><div class="sec-head"><h2>تواصل معنا</h2><p>للاستفسار عن منتج أو طلبك</p></div><div class="steps"><div class="step"><h3>واتساب واتصال</h3><p><a href="https://wa.me/201033745406" target="_blank" rel="noopener">01033745406</a><br>مواعيد خدمة العملاء: يوميًا من 10 صباحًا إلى 10 مساءً</p></div><div class="step"><h3>فيسبوك</h3><p><a href="https://www.facebook.com/rwdkhdhastwr" target="_blank" rel="noopener">عروض خدها ستور</a></p></div><div class="step"><h3>البريد الإلكتروني</h3><p><a href="mailto:timor12123@gmail.com">timor12123@gmail.com</a></p></div></div></div></section>
 <footer>
   <div class="wrap">
@@ -477,6 +481,7 @@ src="https://www.facebook.com/tr?id=2353440588840274&ev=PageView&noscript=1"
       <div>
         <h3>مساعدة</h3>
         <ul>
+          <li><a href="#about">من نحن</a></li>
           <li><a href="#how">إزاي أطلب؟</a></li>
           <li><a href="#shipping-policy">سياسة الشحن والتوصيل</a></li>
           <li><a href="#returns-policy">سياسة الاسترجاع والاستبدال</a></li><li><a href="#privacy-policy">سياسة الخصوصية</a></li><li><a href="#terms">الشروط والأحكام</a></li>
@@ -485,7 +490,7 @@ src="https://www.facebook.com/tr?id=2353440588840274&ev=PageView&noscript=1"
         </ul>
       </div>
     </div>
-    <div class="foot-bottom">© 2026 خدها ستور — جميع الحقوق محفوظة · تسوّق براحتك، وادفع لما يوصلك طلبك.</div>
+    <div class="foot-bottom">طرق الدفع: كاش عند الاستلام فقط — من غير دفع أونلاين ومن غير بيانات بنكية.<br>© 2026 خدها ستور — جميع الحقوق محفوظة · تسوّق براحتك، وادفع لما يوصلك طلبك.</div>
   </div>
 </footer>
 
@@ -805,7 +810,7 @@ src="https://www.facebook.com/tr?id=2353440588840274&ev=PageView&noscript=1"
       suggestEl.innerHTML = suggestItems.map(function(p, i){
         var img = (p.imgs && p.imgs.length && p.imgs[0].indexOf("fb:")!==0) ? p.imgs[0] : IMG_PH;
         return '<button type="button" class="suggest-item" role="option" id="suggest-'+i+'" data-suggest="'+p.id+'" aria-selected="false">'
-          + '<img src="'+esc(img)+'" alt="" loading="lazy" onerror="this.onerror=null;this.src=\''+IMG_PH+'\'" />'
+          + '<img src="'+esc(img)+'" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=\''+IMG_PH+'\'" />'
           + '<span><span class="sg-name">'+esc(p.name)+'</span><br /><span class="sg-meta">'+esc(p.cat)+' • '+shippingLabel(p)+'</span></span>'
           + '<span class="sg-price">'+fmt(p.price)+'</span></button>';
       }).join("");
@@ -953,7 +958,7 @@ src="https://www.facebook.com/tr?id=2353440588840274&ev=PageView&noscript=1"
     } else {
       body.innerHTML = ids.map(function(k){
         var p = byId(parseInt(k,10)); if(!p) return "";
-        var thumb = (p.imgs && p.imgs.length) ? '<img class="ci-img" data-lazy="'+p.id+'" src="'+IMG_PH+'" alt="" loading="lazy" />' : '<span class="ci-img" style="display:grid;place-items:center;color:var(--brand2)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m4 18 5.5-5.5 3 3L17 11l3 3"/></svg></span>';
+        var thumb = (p.imgs && p.imgs.length) ? '<img class="ci-img" data-lazy="'+p.id+'" src="'+IMG_PH+'" alt="" loading="lazy" decoding="async" />' : '<span class="ci-img" style="display:grid;place-items:center;color:var(--brand2)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m4 18 5.5-5.5 3 3L17 11l3 3"/></svg></span>';
         return '<div class="cart-item">'+thumb
           + '<div style="flex:1"><div class="ci-name">'+esc(p.name)+'</div><div class="ci-price">'+fmt(p.price)+'</div>'
           + '<div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px"><span class="qty"><button data-dec="'+p.id+'" aria-label="تقليل الكمية">−</button><span>'+cart[k]+'</span><button data-inc="'+p.id+'" aria-label="زيادة الكمية">+</button></span>'
@@ -970,7 +975,7 @@ src="https://www.facebook.com/tr?id=2353440588840274&ev=PageView&noscript=1"
           + complementary.map(function(x){
               var n = x.imgs ? x.imgs.length : 0;
               return '<div class="rel-card"><button type="button" class="rel-view" data-view="'+x.id+'">'
-                + (n?'<img data-lazy="'+x.id+'" src="'+IMG_PH+'" alt="" loading="lazy" />':"")
+                + (n?'<img data-lazy="'+x.id+'" src="'+IMG_PH+'" alt="" loading="lazy" decoding="async" />':"")
                 + '<span>'+esc(x.name)+'</span><b>'+fmt(x.price)+'</b><span>'+(productFreeShipping(x)?'شحن مجاني':'الشحن 70 جنيهًا للطلب كله')+'</span></button>'
                 + '<button type="button" class="rel-add" data-add="'+x.id+'">أضف للسلة</button></div>';
             }).join("") + '</div></div>';
@@ -1024,7 +1029,7 @@ src="https://www.facebook.com/tr?id=2353440588840274&ev=PageView&noscript=1"
     if(n > 1){
       h += '<div class="gal-thumbs" role="group" aria-label="صور المنتج">' + p.imgs.map(function(src, i){
         var thumbSrc = src.indexOf("fb:")===0 ? IMG_PH : src;
-        return '<button data-thumb="'+i+'" class="'+(i===0?"active":"")+'" aria-label="عرض الصورة '+(i+1)+'"><img data-thumb-img="'+i+'" src="'+esc(thumbSrc)+'" alt="" loading="lazy" /></button>';
+        return '<button data-thumb="'+i+'" class="'+(i===0?"active":"")+'" aria-label="عرض الصورة '+(i+1)+'"><img data-thumb-img="'+i+'" src="'+esc(thumbSrc)+'" alt="" loading="lazy" decoding="async" /></button>';
       }).join("") + '</div>';
     }
     return h;
@@ -1054,7 +1059,7 @@ src="https://www.facebook.com/tr?id=2353440588840274&ev=PageView&noscript=1"
     return '<div class="rel-head">منتجات مشابهة ومكملة</div><div class="rel-row">' + rel.map(function(x){
       var n = x.imgs ? x.imgs.length : 0;
       return '<div class="rel-card"><button type="button" class="rel-view" data-view="'+x.id+'">'
-        + (n?'<img data-lazy="'+x.id+'" src="'+IMG_PH+'" alt="" loading="lazy" />':"")
+        + (n?'<img data-lazy="'+x.id+'" src="'+IMG_PH+'" alt="" loading="lazy" decoding="async" />':"")
         + '<span>'+esc(x.name)+'</span><b>'+fmt(x.price)+'</b><span>'+shippingLabel(x)+'</span></button>'
         + '<button type="button" class="rel-add" data-add="'+x.id+'">أضف للسلة</button></div>';
     }).join("") + '</div>';
@@ -1111,7 +1116,7 @@ src="https://www.facebook.com/tr?id=2353440588840274&ev=PageView&noscript=1"
       var n = p.imgs ? p.imgs.length : 0, disc = discOf(p);
       return '<article class="card rail-card">'
         + '<button class="ph" data-view="'+p.id+'" aria-label="عرض تفاصيل '+esc(p.name)+'">'
-        + (n?'<img data-lazy="'+p.id+'" src="'+IMG_PH+'" alt="'+esc(p.name)+'" loading="lazy" />':IMG_ICON)
+        + (n?'<img data-lazy="'+p.id+'" src="'+IMG_PH+'" alt="'+esc(p.name)+'" loading="lazy" decoding="async" />':IMG_ICON)
         + '<span class="bdgs">'+(disc?'<span class="bdg bdg-disc">خصم '+disc+'٪</span>':"")+'<span class="bdg bdg-confirm">التوفر يُؤكَّد قبل الشحن</span></span></button>'
         + '<button class="fav-btn'+(isFav(p.id)?" on":"")+'" data-fav="'+p.id+'" aria-label="إضافة للمفضلة">'+(isFav(p.id)?"♥":"♡")+'</button>'
         + '<div class="body"><h3><button data-view="'+p.id+'">'+esc(p.name)+'</button></h3>'
@@ -1298,7 +1303,7 @@ src="https://www.facebook.com/tr?id=2353440588840274&ev=PageView&noscript=1"
     rail.innerHTML = deals.map(function(p){
       var n = p.imgs ? p.imgs.length : 0;
       return '<article class="card rail-card">'
-        + '<button class="ph" data-view="'+p.id+'">'+(n?'<img data-lazy="'+p.id+'" src="'+IMG_PH+'" alt="'+esc(p.name)+'" loading="lazy" />':IMG_ICON)+'<span class="bdgs">'+(discOf(p)?'<span class="bdg bdg-disc">خصم '+discOf(p)+'٪</span>':"")+'<span class="bdg bdg-confirm">التوفر يُؤكَّد قبل الشحن</span></span></button>'
+        + '<button class="ph" data-view="'+p.id+'">'+(n?'<img data-lazy="'+p.id+'" src="'+IMG_PH+'" alt="'+esc(p.name)+'" loading="lazy" decoding="async" />':IMG_ICON)+'<span class="bdgs">'+(discOf(p)?'<span class="bdg bdg-disc">خصم '+discOf(p)+'٪</span>':"")+'<span class="bdg bdg-confirm">التوفر يُؤكَّد قبل الشحن</span></span></button>'
         + '<button class="fav-btn'+(isFav(p.id)?" on":"")+'" data-fav="'+p.id+'" aria-label="إضافة للمفضلة">'+(isFav(p.id)?"♥":"♡")+'</button>'
         + '<div class="body"><h3><button data-view="'+p.id+'">'+esc(p.name)+'</button></h3>'
         + '<div class="price-row"><span class="price">'+fmt(p.price)+'</span>'+(discOf(p)?'<span class="old">'+fmt(p.old)+'</span>':"")+'</div>'
