@@ -7,13 +7,13 @@
     {
       "purpose": "any",
       "sizes": "any",
-      "src": "logo.svg?v=26",
+      "src": "logo.svg?v=27",
       "type": "image/svg+xml"
     },
     {
       "purpose": "maskable",
       "sizes": "any",
-      "src": "logo.svg?v=26",
+      "src": "logo.svg?v=27",
       "type": "image/svg+xml"
     }
   ],
