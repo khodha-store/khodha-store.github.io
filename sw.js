@@ -1,8 +1,7 @@
 /* خدها ستور — service worker
-   Cache-first app shell for the single-file store site, so the installed
-   PWA opens instantly and still shows the store shell when offline.
-   Bump CACHE when the site build changes meaningfully. */
-var CACHE = "khodha-store-v15";
+   Network-first for HTML so store fixes reach visitors immediately;
+   cache-first with background refresh for data and static assets. */
+var CACHE = "khodha-store-v16";
 var SHELL = [
   "./",
   "index.html",
@@ -20,7 +19,6 @@ var SHELL = [
 self.addEventListener("install", function (event) {
   event.waitUntil(
     caches.open(CACHE).then(function (cache) {
-      // add one by one so a single missing file never fails the whole install
       return Promise.all(SHELL.map(function (url) {
         return cache.add(url).catch(function () {});
       }));
@@ -42,7 +40,28 @@ self.addEventListener("fetch", function (event) {
   var req = event.request;
   if (req.method !== "GET") return;
   var url = new URL(req.url);
-  if (url.origin !== self.location.origin) return; // fonts / pixel / wa.me go straight to network
+  if (url.origin !== self.location.origin) return;
+
+  var isHtml = req.mode === "navigate" ||
+    url.pathname === "/" ||
+    /\.html$/i.test(url.pathname);
+
+  if (isHtml) {
+    event.respondWith(
+      fetch(req).then(function (res) {
+        if (res && res.ok) {
+          var copy = res.clone();
+          caches.open(CACHE).then(function (cache) { cache.put(req, copy); });
+        }
+        return res;
+      }).catch(function () {
+        return caches.match(req, { ignoreSearch: true }).then(function (cached) {
+          return cached || caches.match("./", { ignoreSearch: true });
+        });
+      })
+    );
+    return;
+  }
 
   event.respondWith(
     caches.match(req, { ignoreSearch: true }).then(function (cached) {
@@ -52,12 +71,7 @@ self.addEventListener("fetch", function (event) {
           caches.open(CACHE).then(function (cache) { cache.put(req, copy); });
         }
         return res;
-      }).catch(function () {
-        // offline: fall back to the cached shell for page navigations
-        if (req.mode === "navigate") return caches.match("./", { ignoreSearch: true });
-        return cached;
-      });
-      // cache-first for the shell, refreshed in the background
+      }).catch(function () { return cached; });
       return cached || network;
     })
   );

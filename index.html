@@ -212,7 +212,8 @@
   .gal-thumbs img{width:100%;height:100%;object-fit:cover;display:block}
   /* responsive */
   @media (max-width:640px){
-    .searchbox{order:5;flex-basis:100%}
+    header.site .search-wrap{order:5;flex:1 0 100%}
+    .searchbox{width:100%}
     .promo h1{font-size:1.12rem}
   }
   @media (min-width:641px){ #shop{scroll-margin-top:128px} }
@@ -261,9 +262,11 @@
 .field .error{font-size:.82rem;color:var(--danger);font-weight:700;margin-top:4px;display:none}
 .field input[aria-invalid="true"]{border-color:var(--danger);box-shadow:0 0 0 2px rgba(179,38,30,.18)}
 .confirm-note{background:var(--accent-soft);border:1px solid var(--accent);border-radius:8px;padding:10px 12px;font-size:.9rem;margin:0 0 14px}
+.loading-card{min-height:220px;display:grid;place-items:center;text-align:center;color:var(--ink2);font-weight:700;padding:18px}
+.loading-card a{color:var(--accent-dark)}
 .cart-suggest{margin-top:16px}
 .cart-suggest h4{margin:0 0 8px;font-size:.98rem}
-.rel-card .rel-add{width:100%;background:var(--accent);color:#fff;border:0;border-radius:6px;font-weight:700;min-height:38px}
+.rel-card .rel-add{width:100%;background:var(--accent);color:#fff;border:0;border-radius:6px;font-weight:700;min-height:44px;line-height:1.35;padding:6px 4px}
 .rel-view{background:none;border:0;padding:0;display:flex;flex-direction:column;gap:5px;align-items:flex-start;cursor:pointer;text-align:start;font:inherit;color:inherit;width:100%}
 #toTop{position:fixed;bottom:20px;inset-inline-end:20px;z-index:60;width:46px;height:46px;border-radius:50%;border:0;background:#f68b1e;color:#fff;font-size:1.3rem;place-items:center;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.3)}
 </style>
@@ -325,10 +328,14 @@ src="https://www.facebook.com/tr?id=2353440588840274&ev=PageView&noscript=1"
   </div>
 
   <!-- DEALS RAIL -->
-  <section class="block" id="dealsSection" style="padding-bottom:0;display:none">
+  <section class="block" id="dealsSection" style="padding-bottom:0">
     <div class="wrap">
       <div class="sec-head"><h2>🔥 عروض اليوم</h2><p>أقوى الخصومات المتاحة دلوقتي — بأقل الأسعار</p></div>
-      <div class="rail" id="dealsRail"></div>
+      <div class="rail" id="dealsRail" aria-live="polite">
+        <article class="card rail-card loading-card"><div>جارٍ تحميل عروض اليوم…<br /><a href="#shop">تصفح كل المنتجات</a></div></article>
+        <article class="card rail-card loading-card"><div>منتجات مختارة بأسعار واضحة<br />والدفع عند الاستلام</div></article>
+        <article class="card rail-card loading-card"><div>الشحن 70 جنيهًا منفصلًا<br />عن سعر المنتجات</div></article>
+      </div>
     </div>
   </section>
 
@@ -361,8 +368,8 @@ src="https://www.facebook.com/tr?id=2353440588840274&ev=PageView&noscript=1"
         <label class="chk"><input type="checkbox" id="availOnly"> الجديد فقط</label>
         <span class="count" id="resultCount"></span>
       </div>
-      <div class="grid" id="grid"></div>
-      <div class="empty" id="emptyState" style="display:none">مفيش منتجات مطابقة لبحثك — جرّب كلمة تانية أو قسم تاني.</div>
+      <div class="grid" id="grid"><div class="empty" style="grid-column:1/-1">جارٍ تحميل المنتجات…</div></div>
+      <div class="empty" id="emptyState" style="display:none" role="status"></div>
       <button class="loadmore" id="loadMore">عرض منتجات أكتر</button>
     </div>
   </section>
@@ -451,7 +458,17 @@ src="https://www.facebook.com/tr?id=2353440588840274&ev=PageView&noscript=1"
       </div>
       <div>
         <h3>أقسام المتجر</h3>
-        <ul id="footCats"><li><a href="#shop">تصفح كل الأقسام</a></li></ul>
+        <ul id="footCats">
+          <li><a href="/?cat=%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A%D8%A7%D8%AA#shop" data-footcat="إلكترونيات">إلكترونيات</a></li>
+          <li><a href="/?cat=%D8%A7%D9%84%D9%85%D9%86%D8%B2%D9%84%20%D9%88%D8%A7%D9%84%D9%85%D8%B7%D8%A8%D8%AE#shop" data-footcat="المنزل والمطبخ">المنزل والمطبخ</a></li>
+          <li><a href="/?cat=%D9%85%D9%84%D8%A7%D8%A8%D8%B3#shop" data-footcat="ملابس">ملابس</a></li>
+          <li><a href="/?cat=%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA%20%D8%AA%D8%B1%D9%81%D9%8A%D9%87%D9%8A%D8%A9#shop" data-footcat="منتجات ترفيهية">منتجات ترفيهية</a></li>
+          <li><a href="/?cat=%D8%A7%D9%84%D8%AC%D9%85%D8%A7%D9%84%20%D9%88%D8%A7%D9%84%D8%B9%D9%86%D8%A7%D9%8A%D8%A9#shop" data-footcat="الجمال والعناية">الجمال والعناية</a></li>
+          <li><a href="/?cat=%D8%B3%D9%83%D9%8A%D9%86%20%D9%83%D9%8A%D8%B1#shop" data-footcat="سكين كير">سكين كير</a></li>
+          <li><a href="/?cat=%D8%A3%D8%B2%D9%8A%D8%A7%D8%A1%20%D9%88%D8%A5%D9%83%D8%B3%D8%B3%D9%88%D8%A7%D8%B1%D8%A7%D8%AA#shop" data-footcat="أزياء وإكسسوارات">أزياء وإكسسوارات</a></li>
+          <li><a href="/?cat=%D8%B1%D9%8A%D8%A7%D8%B6%D8%A9%20%D9%88%D9%84%D9%8A%D8%A7%D9%82%D8%A9#shop" data-footcat="رياضة ولياقة">رياضة ولياقة</a></li>
+          <li><a href="#shop"><b>تصفح كل الأقسام</b></a></li>
+        </ul>
       </div>
       <div>
         <h3>مساعدة</h3>
@@ -475,9 +492,9 @@ src="https://www.facebook.com/tr?id=2353440588840274&ev=PageView&noscript=1"
   <div class="drawer-body" id="cartBody"></div>
   <div class="drawer-foot" id="cartFoot">
     <div class="total-row"><span>مجموع المنتجات</span><span id="cartTotal">0 ج.م</span></div>
-    <div class="total-row"><span>الشحن</span><span id="cartShip">70 ج.م عند الطلب</span></div>
+    <div class="total-row"><span>الشحن</span><span id="cartShip">0 ج.م</span></div>
     <div class="total-row" style="border-top:1px solid var(--line);margin-top:6px;padding-top:8px"><span>الإجمالي عند الاستلام</span><span id="cartGrand">0 ج.م</span></div>
-    <div class="ship-note">الشحن ثابت 70 جنيهًا داخل مصر وبيظهر منفصلًا عن سعر المنتجات. الدفع عند الاستلام.</div>
+    <div class="ship-note" id="shipNote">لسه مفيش شحن — الشحن 70 جنيهًا منفصلًا عن سعر المنتجات ويُضاف للإجمالي لما تضيف منتجات للسلة. الدفع عند الاستلام.</div>
     <button class="btn btn-brand" id="checkoutBtn" style="width:100%">إتمام الطلب</button>
   </div>
 </aside>
@@ -542,13 +559,16 @@ src="https://www.facebook.com/tr?id=2353440588840274&ev=PageView&noscript=1"
 
 
   var IMG_PH = "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400"><rect width="400" height="400" fill="#e9e9e9"/></svg>');
+  function loadLazyImage(im){
+    var p = byId(parseInt(im.getAttribute("data-lazy"),10));
+    im.onerror = function(){ imgErrorAdvance(im); };
+    resolveImg(p, function(src){ if(src) im.src = src; });
+  }
   var lazyIO = ("IntersectionObserver" in window) ? new IntersectionObserver(function(entries){
     entries.forEach(function(en){
       if(!en.isIntersecting) return;
       var im = en.target; lazyIO.unobserve(im);
-      var p = byId(parseInt(im.getAttribute("data-lazy"),10));
-      im.onerror = function(){ imgErrorAdvance(im); };
-      resolveImg(p, function(src){ if(src) im.src = src; });
+      loadLazyImage(im);
     });
   }, { rootMargin: "600px 0px" }) : null;
   /* HQ images: original supplier URLs; fb:<id> = 800px embedded fallback
@@ -573,6 +593,12 @@ src="https://www.facebook.com/tr?id=2353440588840274&ev=PageView&noscript=1"
     }
     fbLoading[chunk].then(function(){ cb((window.__FB && window.__FB[p.id]) || null); });
   }
+  function resolvePhoto(p, index, cb){
+    if(!p || !p.imgs || !p.imgs[index]){ cb(null); return; }
+    var src = p.imgs[index];
+    if(src.indexOf("fb:") !== 0){ cb(src); return; }
+    resolveImg(p, cb);
+  }
   function imgErrorAdvance(im){
     var p = byId(parseInt(im.getAttribute("data-lazy") || im.getAttribute("data-pid"), 10));
     if(p && p.imgs && p.imgs.length > 1){
@@ -584,8 +610,9 @@ src="https://www.facebook.com/tr?id=2353440588840274&ev=PageView&noscript=1"
   }
   function observeLazy(){
     document.querySelectorAll("img[data-lazy]").forEach(function(im){
-      if(lazyIO){ lazyIO.observe(im); }
-      else { var p = byId(parseInt(im.getAttribute("data-lazy"),10)); im.onerror = function(){ imgErrorAdvance(im); }; resolveImg(p, function(src){ if(src) im.src = src; }); }
+      if(im.closest(".drawer.show, .modal.show")) loadLazyImage(im);
+      else if(lazyIO){ lazyIO.observe(im); }
+      else loadLazyImage(im);
     });
   }
 
@@ -684,7 +711,7 @@ src="https://www.facebook.com/tr?id=2353440588840274&ev=PageView&noscript=1"
     return t;
   }
   function shippingCost(){
-    if(!cartQty()) return SHIP;
+    if(!cartQty()) return 0;
     return cartDocumentedProfit() >= SHIP ? 0 : SHIP;
   }
   function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
@@ -714,15 +741,32 @@ src="https://www.facebook.com/tr?id=2353440588840274&ev=PageView&noscript=1"
     var b = e.target.closest("[data-cat]"); if(!b) return;
     setCat(b.getAttribute("data-cat"));
   });
-  document.getElementById("footCats").innerHTML = catOrder.filter(function(c){return counts[c];}).map(function(c){
-    return '<li><a href="#shop" data-footcat="'+esc(c)+'">'+esc(c)+' ('+counts[c]+')</a></li>';
-  }).join("");
+  var topCats = catOrder.filter(function(c){ return counts[c]; }).sort(function(a,b){
+    return (counts[b]-counts[a]) || (catOrder.indexOf(a)-catOrder.indexOf(b));
+  }).slice(0,8);
+  if(topCats.length){
+    document.getElementById("footCats").innerHTML = topCats.map(function(c){
+      return '<li><a href="/?cat='+encodeURIComponent(c)+'#shop" data-footcat="'+esc(c)+'">'+esc(c)+' ('+counts[c].toLocaleString("en-US")+')</a></li>';
+    }).join("") + '<li><a href="#shop"><b>تصفح كل الأقسام</b></a></li>';
+  }
   document.getElementById("footCats").addEventListener("click", function(e){
     var a = e.target.closest("[data-footcat]"); if(!a) return;
+    e.preventDefault();
     setCat(a.getAttribute("data-footcat"));
+    document.getElementById("shop").scrollIntoView({ behavior:"smooth", block:"start" });
   });
   document.getElementById("statProducts").textContent = PRODUCTS.length.toLocaleString("en-US");
   document.getElementById("statCats").textContent = cats.length - 1;
+  try {
+    var requestedCat = new URLSearchParams(location.search).get("cat");
+    if(requestedCat && counts[requestedCat]){
+      state.cat = requestedCat;
+      catsEl.querySelectorAll(".cat-chip").forEach(function(x){
+        var on = x.getAttribute("data-cat")===state.cat;
+        x.classList.toggle("active", on); x.setAttribute("aria-pressed", on);
+      });
+    }
+  } catch(e) {}
 
 
   /* search + sort */
@@ -856,6 +900,7 @@ src="https://www.facebook.com/tr?id=2353440588840274&ev=PageView&noscript=1"
       observeLazy();
     }
     resultCount.textContent = "عرض " + renderedCount + " من " + curList.length + " منتج";
+    emptyState.textContent = curList.length ? "" : "مفيش منتجات مطابقة لبحثك — جرّب كلمة تانية أو قسم تاني.";
     emptyState.style.display = curList.length ? "none" : "block";
     loadMoreBtn.style.display = curList.length > renderedCount ? "block" : "none";
   }
@@ -925,8 +970,13 @@ src="https://www.facebook.com/tr?id=2353440588840274&ev=PageView&noscript=1"
       }
     }
     document.getElementById("cartTotal").textContent = fmt(cartTotal());
-    document.getElementById("cartShip").textContent = !ids.length ? "70 ج.م عند الطلب" : (shippingCost() === 0 ? "مجاني" : fmt(SHIP));
-    document.getElementById("cartGrand").textContent = ids.length ? fmt(cartTotal() + shippingCost()) : "—";
+    document.getElementById("cartShip").textContent = !ids.length ? fmt(0) : (shippingCost() === 0 ? "مجاني" : fmt(SHIP));
+    document.getElementById("cartGrand").textContent = fmt(cartTotal() + shippingCost());
+    document.getElementById("shipNote").textContent = !ids.length
+      ? "لسه مفيش شحن — الشحن 70 جنيهًا منفصلًا عن سعر المنتجات ويُضاف للإجمالي لما تضيف منتجات للسلة. الدفع عند الاستلام."
+      : (shippingCost() === 0
+          ? "الشحن مجاني لهذا الطلب. الدفع عند الاستلام."
+          : "الشحن ثابت 70 جنيهًا داخل مصر وبيظهر منفصلًا عن سعر المنتجات. الدفع عند الاستلام.");
     document.getElementById("checkoutBtn").disabled = !ids.length;
     document.getElementById("checkoutBtn").style.opacity = ids.length ? "1" : ".5";
     observeLazy();
@@ -945,7 +995,7 @@ src="https://www.facebook.com/tr?id=2353440588840274&ev=PageView&noscript=1"
 
   var overlay = document.getElementById("overlay");
   var drawer = document.getElementById("cartDrawer");
-  function openCart(){ drawer.classList.add("show"); overlay.classList.add("show"); }
+  function openCart(){ drawer.classList.add("show"); overlay.classList.add("show"); observeLazy(); }
   function closeCart(){ drawer.classList.remove("show"); overlay.classList.remove("show"); }
   document.getElementById("openCart").addEventListener("click", openCart);
   document.getElementById("closeCart").addEventListener("click", closeCart);
@@ -966,7 +1016,8 @@ src="https://www.facebook.com/tr?id=2353440588840274&ev=PageView&noscript=1"
       + '</div>';
     if(n > 1){
       h += '<div class="gal-thumbs" role="group" aria-label="صور المنتج">' + p.imgs.map(function(src, i){
-        return '<button data-thumb="'+i+'" class="'+(i===0?"active":"")+'" aria-label="عرض الصورة '+(i+1)+'"><img src="'+src+'" alt="" loading="lazy" /></button>';
+        var thumbSrc = src.indexOf("fb:")===0 ? IMG_PH : src;
+        return '<button data-thumb="'+i+'" class="'+(i===0?"active":"")+'" aria-label="عرض الصورة '+(i+1)+'"><img data-thumb-img="'+i+'" src="'+esc(thumbSrc)+'" alt="" loading="lazy" /></button>';
       }).join("") + '</div>';
     }
     return h;
@@ -976,7 +1027,13 @@ src="https://www.facebook.com/tr?id=2353440588840274&ev=PageView&noscript=1"
     var n = p.imgs.length;
     currentPhoto = ((i % n) + n) % n;
     var main = document.getElementById("galMain");
-    if(main){ main.src = p.imgs[currentPhoto]; main.alt = p.name + " — صورة " + (currentPhoto+1) + " من " + n; }
+    if(main){
+      main.alt = p.name + " — صورة " + (currentPhoto+1) + " من " + n;
+      var wantedPhoto = currentPhoto;
+      resolvePhoto(p, wantedPhoto, function(src){
+        if(src && currentProduct === p && currentPhoto === wantedPhoto) main.src = src;
+      });
+    }
     var cnt = document.getElementById("galCount");
     if(cnt) cnt.textContent = (currentPhoto+1) + " / " + n;
     pBody.querySelectorAll("[data-thumb]").forEach(function(b){
@@ -1017,6 +1074,11 @@ src="https://www.facebook.com/tr?id=2353440588840274&ev=PageView&noscript=1"
     var gm = document.getElementById("galMain");
     if(gm){ gm.onerror = function(){ imgErrorAdvance(gm); };
       resolveImg(p, function(src){ if(src && currentProduct === p) gm.src = src; }); }
+    pBody.querySelectorAll("[data-thumb-img]").forEach(function(im){
+      var idx = parseInt(im.getAttribute("data-thumb-img"),10);
+      im.onerror = function(){ im.onerror = null; im.src = IMG_PH; };
+      resolvePhoto(p, idx, function(src){ if(src && currentProduct === p) im.src = src; });
+    });
     observeLazy();
     pModal.classList.add("show");
   }
@@ -1217,8 +1279,14 @@ src="https://www.facebook.com/tr?id=2353440588840274&ev=PageView&noscript=1"
     var deals = PRODUCTS.filter(function(p){ return discOf(p)>0; }).sort(function(a,b){ return discOf(b)-discOf(a); }).slice(0,12);
     if(!deals.length) deals = PRODUCTS.filter(function(p){return p.nw;}).slice(0,12);
     if(!deals.length) deals = PRODUCTS.slice(0,12);
-    if(!deals.length) return;
     var rail = document.getElementById("dealsRail");
+    if(!deals.length){
+      rail.innerHTML = topCats.slice(0,4).map(function(c){
+        return '<article class="card rail-card loading-card"><div><a href="/?cat='+encodeURIComponent(c)+'#shop">'+esc(c)+'</a><br />تصفح منتجات القسم</div></article>';
+      }).join("") || '<article class="card rail-card loading-card"><div><a href="#shop">تصفح كل المنتجات</a></div></article>';
+      document.getElementById("dealsSection").style.display = "";
+      return;
+    }
     rail.innerHTML = deals.map(function(p){
       var n = p.imgs ? p.imgs.length : 0;
       return '<article class="card rail-card">'
@@ -1231,6 +1299,7 @@ src="https://www.facebook.com/tr?id=2353440588840274&ev=PageView&noscript=1"
         + '<button class="add-btn" data-add="'+p.id+'">أضف إلى السلة</button></div></article>';
     }).join("");
     document.getElementById("dealsSection").style.display = "";
+    observeLazy();
     rail.addEventListener("click", function(e){
       var fav = e.target.closest("[data-fav]");
       if(fav){ toggleFav(parseInt(fav.getAttribute("data-fav"),10)); return; }
@@ -1276,7 +1345,7 @@ src="https://www.facebook.com/tr?id=2353440588840274&ev=PageView&noscript=1"
 </script>
 <script>
 if ("serviceWorker" in navigator) {
-  window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js").catch(function(){}); });
+  window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js?v=16").catch(function(){}); });
 }
 </script>
 </body>
