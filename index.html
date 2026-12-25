@@ -22,7 +22,7 @@
 <meta name="twitter:image" content="https://khodha-store.github.io/icon-512.png" />
 <link rel="canonical" href="https://khodha-store.github.io/" />
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"OnlineStore","name":"خدها ستور","alternateName":"Khodha Store","url":"https://khodha-store.github.io/","logo":"https://khodha-store.github.io/icon-512.png","email":"timor12123@gmail.com","telephone":"+201033745406","sameAs":["https://www.facebook.com/rwdkhdhastwr"],"areaServed":"EG","currenciesAccepted":"EGP","paymentAccepted":"Cash on delivery","contactPoint":{"@type":"ContactPoint","telephone":"+201033745406","contactType":"customer service","areaServed":"EG","availableLanguage":"ar","hoursAvailable":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"10:00","closes":"22:00"}}}
+{"@context":"https://schema.org","@type":"OnlineStore","name":"خدها ستور","alternateName":"Khodha Store","url":"https://khodha-store.github.io/","logo":"https://khodha-store.github.io/icon-512.png","email":"timor12123@gmail.com","telephone":"+201033745406","sameAs":["https://www.facebook.com/rwdkhdhastwr"],"founder":{"@type":"Person","name":"عمر حسين"},"address":{"@type":"PostalAddress","addressLocality":"الخصوص","addressRegion":"القليوبية","addressCountry":"EG"},"areaServed":"EG","currenciesAccepted":"EGP","paymentAccepted":"Cash on delivery","contactPoint":{"@type":"ContactPoint","telephone":"+201033745406","contactType":"customer service","areaServed":"EG","availableLanguage":"ar","hoursAvailable":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"10:00","closes":"22:00"}}}
 </script>
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
 <link rel="shortcut icon" type="image/png" href="icon-192.png" />
@@ -271,6 +271,14 @@
 .cart-suggest h4{margin:0 0 8px;font-size:.98rem}
 .rel-card .rel-add{width:100%;background:var(--accent);color:#fff;border:0;border-radius:6px;font-weight:700;min-height:44px;line-height:1.35;padding:6px 4px}
 .rel-view{background:none;border:0;padding:0;display:flex;flex-direction:column;gap:5px;align-items:flex-start;cursor:pointer;text-align:start;font:inherit;color:inherit;width:100%}
+.track-steps{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:0 0 16px;padding:0;list-style:none}
+.track-steps li{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 8px;text-align:center;font-size:.84rem;font-weight:700;color:var(--ink2)}
+.track-steps b{display:grid;place-items:center;width:28px;height:28px;margin:0 auto 6px;border-radius:50%;background:var(--accent-soft);color:var(--accent-dark)}
+.track-note{color:var(--ink2);font-size:.9rem;margin:0 0 14px}
+.seller-note{margin-top:12px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 18px}
+.seller-note p{margin:4px 0;color:var(--ink2)}
+.load-retry{margin-top:14px}
+@media(max-width:720px){.track-steps{grid-template-columns:repeat(2,1fr)}.track-steps li:last-child{grid-column:1/-1}}
 #toTop{position:fixed;bottom:20px;inset-inline-end:20px;z-index:60;width:46px;height:46px;border-radius:50%;border:0;background:#f68b1e;color:#fff;font-size:1.3rem;place-items:center;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.3)}
 </style>
 <!-- Meta Pixel Code -->
@@ -333,7 +341,7 @@ src="https://www.facebook.com/tr?id=2353440588840274&ev=PageView&noscript=1"
   <!-- DEALS RAIL -->
   <section class="block" id="dealsSection" style="padding-bottom:0">
     <div class="wrap">
-      <div class="sec-head"><h2>🔥 عروض اليوم</h2><p>أقوى الخصومات المتاحة دلوقتي — بأقل الأسعار</p></div>
+      <div class="sec-head"><h2>🔥 عروض اليوم</h2><p id="dealsSub">منتجات مختارة بأسعار واضحة — والدفع عند الاستلام</p></div>
       <div class="rail" id="dealsRail" aria-live="polite">
         <article class="card rail-card loading-card"><div>جارٍ تحميل عروض اليوم…<br /><a href="#shop">تصفح كل المنتجات</a></div></article>
         <article class="card rail-card loading-card"><div>منتجات مختارة بأسعار واضحة<br />والدفع عند الاستلام</div></article>
@@ -346,6 +354,13 @@ src="https://www.facebook.com/tr?id=2353440588840274&ev=PageView&noscript=1"
     <div class="wrap">
       <div class="sec-head"><h2>تصفحت مؤخرًا</h2><p>منتجات شفتها على جهازك ده</p></div>
       <div class="rail" id="recentRail"></div>
+    </div>
+  </section>
+
+  <section class="block" id="recommendedSection" style="padding-bottom:0;display:none" hidden>
+    <div class="wrap">
+      <div class="sec-head"><h2 id="recommendedTitle">مقترحات ليك</h2><p id="recommendedSub">منتجات مختارة من أقسام المتجر</p></div>
+      <div class="rail" id="recommendedRail" aria-live="polite"></div>
     </div>
   </section>
 
@@ -417,11 +432,15 @@ src="https://www.facebook.com/tr?id=2353440588840274&ev=PageView&noscript=1"
   <!-- ORDER TRACKING -->
   <section class="block" id="track" style="padding-top:0">
     <div class="wrap">
-      <div class="sec-head"><h2>تتبع طلبك</h2><p>اكتب رقم طلبك ورقم موبايلك وهنوديك لبوت المتجر على واتساب — ابعت رقم الطلب للبوت وهيبعتلك حالة طلبك على طول</p></div>
+      <div class="sec-head"><h2>تتبع طلبك</h2><p>اكتب رقم طلبك ورقم موبايلك وهنجهّز لك رسالة متابعة على واتساب لخدمة العملاء</p></div>
+      <ol class="track-steps" aria-label="مراحل الطلب">
+        <li><b>1</b>تم استلام الطلب</li><li><b>2</b>تأكيد واتساب</li><li><b>3</b>التجهيز</li><li><b>4</b>خرج للشحن</li><li><b>5</b>تم التسليم</li>
+      </ol>
+      <p class="track-note">دي مراحل الطلب العامة. الحالة الفعلية لطلبك بتتأكد من خدمة العملاء برقم الطلب ورقم الموبايل، ومش هنعرض حالة غير مؤكدة هنا.</p>
       <form id="trackForm" class="track-form">
-        <div class="field"><label for="trackCode">رقم الطلب *</label><input id="trackCode" required placeholder="مثال: KH-2001" /></div>
+        <div class="field"><label for="trackCode">رقم الطلب *</label><input id="trackCode" required autocomplete="off" placeholder="مثال: KH-2001" aria-describedby="trackCodeHint trackCodeError" /><div class="hint" id="trackCodeHint">هتلاقيه في رسالة تأكيد الطلب. لو طلبت من الجهاز ده قبل كده، هنعبّيه لك تلقائيًا.</div><div class="error" id="trackCodeError" role="alert"></div></div>
         <div class="field"><label for="trackPhone">رقم الموبايل *</label><input id="trackPhone" required inputmode="tel" autocomplete="tel" maxlength="16" pattern="01[0125][0-9]{8}" title="اكتب رقم موبايل مصري صحيح من 11 رقم يبدأ بـ 010 أو 011 أو 012 أو 015" placeholder="01xxxxxxxxx" aria-describedby="trackPhoneError" /><div class="error" id="trackPhoneError" role="alert"></div></div>
-        <button type="submit" class="btn btn-brand">تتبع الطلب على واتساب</button>
+        <button type="submit" class="btn btn-brand">اسأل عن حالة الطلب على واتساب</button>
       </form>
     </div>
   </section>
@@ -451,7 +470,7 @@ src="https://www.facebook.com/tr?id=2353440588840274&ev=PageView&noscript=1"
   </section>
 </main>
 
-<section class="block" id="about" style="padding-top:0"><div class="wrap"><div class="sec-head"><h2>من نحن</h2><p>خدها ستور — تسوق أونلاين في مصر</p></div><div class="steps"><div class="step"><h3>إحنا مين؟</h3><p>خدها ستور متجر أونلاين مصري بيجمع منتجات متنوعة في أقسام كتير: إلكترونيات، بيت ومطبخ، ملابس، جمال وعناية، ألعاب، وإكسسوارات سيارات، بأسعار واضحة بالجنيه المصري.</p></div><div class="step"><h3>إزاي بنشتغل؟</h3><p>تختار منتجك وتطلب من الموقع من غير حساب، وبنأكد معاك الطلب وتوفر المنتج على واتساب قبل الشحن. التوصيل لباب البيت خلال 2–5 أيام بعد التأكيد، والشحن 70 جنيهًا منفصلًا عن سعر المنتجات.</p></div><div class="step"><h3>الدفع والتواصل</h3><p>الدفع كاش عند الاستلام فقط، من غير دفع أونلاين ومن غير بيانات بنكية. خدمة العملاء يوميًا من 10 صباحًا إلى 10 مساءً على <a href="https://wa.me/201033745406" target="_blank" rel="noopener">01033745406</a>.</p></div></div></div></section>
+<section class="block" id="about" style="padding-top:0"><div class="wrap"><div class="sec-head"><h2>من نحن</h2><p>خدها ستور — تسوق أونلاين في مصر</p></div><div class="steps"><div class="step"><h3>إحنا مين؟</h3><p>خدها ستور متجر أونلاين مصري بيجمع منتجات متنوعة في أقسام كتير: إلكترونيات، بيت ومطبخ، ملابس، جمال وعناية، ألعاب، وإكسسوارات سيارات، بأسعار واضحة بالجنيه المصري.</p></div><div class="step"><h3>إزاي بنشتغل؟</h3><p>تختار منتجك وتطلب من الموقع من غير حساب، وبنأكد معاك الطلب وتوفر المنتج على واتساب قبل الشحن. التوصيل لباب البيت خلال 2–5 أيام بعد التأكيد، والشحن 70 جنيهًا منفصلًا عن سعر المنتجات.</p></div><div class="step"><h3>الدفع والتواصل</h3><p>الدفع كاش عند الاستلام فقط، من غير دفع أونلاين ومن غير بيانات بنكية. خدمة العملاء يوميًا من 10 صباحًا إلى 10 مساءً على <a href="https://wa.me/201033745406" target="_blank" rel="noopener">01033745406</a>.</p></div></div><div class="seller-note"><h3 style="margin:0 0 6px">بيانات البائع والشكاوى</h3><p>خدها ستور يديره <b>عمر حسين</b> من الخصوص، القليوبية، مصر. للاستفسار أو الشكوى عن طلب: واتساب واتصال <a href="https://wa.me/201033745406" target="_blank" rel="noopener">01033745406</a> يوميًا من 10 صباحًا إلى 10 مساءً، أو البريد <a href="mailto:timor12123@gmail.com">timor12123@gmail.com</a>. ابعت رقم الطلب ورقم الموبايل المسجل عشان نراجع الحالة بسرعة.</p></div></div></section>
 <section class="block" id="contact" style="padding-top:0"><div class="wrap"><div class="sec-head"><h2>تواصل معنا</h2><p>للاستفسار عن منتج أو طلبك</p></div><div class="steps"><div class="step"><h3>واتساب واتصال</h3><p><a href="https://wa.me/201033745406" target="_blank" rel="noopener">01033745406</a><br>مواعيد خدمة العملاء: يوميًا من 10 صباحًا إلى 10 مساءً</p></div><div class="step"><h3>فيسبوك</h3><p><a href="https://www.facebook.com/rwdkhdhastwr" target="_blank" rel="noopener">عروض خدها ستور</a></p></div><div class="step"><h3>البريد الإلكتروني</h3><p><a href="mailto:timor12123@gmail.com">timor12123@gmail.com</a></p></div></div></div></section>
 <footer>
   <div class="wrap">
@@ -460,7 +479,7 @@ src="https://www.facebook.com/tr?id=2353440588840274&ev=PageView&noscript=1"
         <div class="foot-brand"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8h13l-1.1 11.1a2 2 0 0 1-2 1.9H8.6a2 2 0 0 1-2-1.9L5.5 8Z"/><path d="M8.8 10.4V6.6a3.2 3.2 0 0 1 6.4 0v3.8"/></svg></span><span class="brand-text"><span class="brand-name">خدها ستور</span><small class="brand-latin">KHODHA STORE</small></span></div>
         <p class="foot-tag">كل اللي تحتاجه يوصلك لحد البيت — الدفع عند الاستلام</p>
         <p>متجر عام أونلاين: إلكترونيات، أدوات للبيت والمطبخ، ملابس، أزياء، جمال وعناية، سكين كير، منتجات ترفيهية، رياضة، ألعاب، وإكسسوارات سيارات — بأسعار واضحة ودفع عند الاستلام.</p>
-        <p>خدمة العملاء: <a href="tel:+201033745406">01033745406</a><br>واتساب: <a href="https://wa.me/201033745406" target="_blank" rel="noopener">01033745406</a><br>مواعيد خدمة العملاء: يوميًا من 10 صباحًا إلى 10 مساءً<br>البريد: <a href="mailto:timor12123@gmail.com">timor12123@gmail.com</a></p><a class="fb-link" href="https://www.facebook.com/rwdkhdhastwr" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2.1-.1-2.1 0-3.6 1.3-3.6 3.7V11H8.2v3h2.5v7h2.8Z"/></svg>صفحتنا على فيسبوك — عروض خدها ستور</a>
+        <p>خدمة العملاء: <a href="tel:+201033745406">01033745406</a><br>واتساب: <a href="https://wa.me/201033745406" target="_blank" rel="noopener">01033745406</a><br>مواعيد خدمة العملاء: يوميًا من 10 صباحًا إلى 10 مساءً<br>يدير المتجر: عمر حسين — الخصوص، القليوبية<br>البريد: <a href="mailto:timor12123@gmail.com">timor12123@gmail.com</a></p><a class="fb-link" href="https://www.facebook.com/rwdkhdhastwr" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2.1-.1-2.1 0-3.6 1.3-3.6 3.7V11H8.2v3h2.5v7h2.8Z"/></svg>صفحتنا على فيسبوك — عروض خدها ستور</a>
       </div>
       <div>
         <h3>أقسام المتجر</h3>
@@ -482,7 +501,7 @@ src="https://www.facebook.com/tr?id=2353440588840274&ev=PageView&noscript=1"
         <h3>مساعدة</h3>
         <ul>
           <li><a href="#about">من نحن</a></li>
-          <li><a href="#how">إزاي أطلب؟</a></li>
+          <li><a href="#how">إزاي أطلب؟</a></li><li><a href="#track">تتبع الطلب</a></li><li><a href="#contact">الشكاوى وخدمة العملاء</a></li>
           <li><a href="#shipping-policy">سياسة الشحن والتوصيل</a></li>
           <li><a href="#returns-policy">سياسة الاسترجاع والاستبدال</a></li><li><a href="#privacy-policy">سياسة الخصوصية</a></li><li><a href="#terms">الشروط والأحكام</a></li>
           <li><a href="#shop">تصفح المنتجات</a></li>
@@ -626,7 +645,10 @@ src="https://www.facebook.com/tr?id=2353440588840274&ev=PageView&noscript=1"
   }
 
   var state = { cat:"الكل", q:"", sort:"new", shown:60, band:"all", dealsOnly:false, availOnly:false, favOnly:false };
-  var cart = {}; // id -> qty
+  var cart = {}; // id -> qty, saved on this device only
+  try { cart = JSON.parse(localStorage.getItem("khodhaCart") || "{}") || {}; } catch(e){ cart = {}; }
+  if(!cart || typeof cart !== "object" || Array.isArray(cart)) cart = {};
+  function saveCart(){ try { localStorage.setItem("khodhaCart", JSON.stringify(cart)); } catch(e){} }
   var currentProduct = null;
   var currentPhoto = 0;
   var lastOrderText = "";
@@ -912,7 +934,12 @@ src="https://www.facebook.com/tr?id=2353440588840274&ev=PageView&noscript=1"
       observeLazy();
     }
     resultCount.textContent = "عرض " + renderedCount + " من " + curList.length + " منتج";
-    emptyState.textContent = curList.length ? "" : "مفيش منتجات مطابقة لبحثك — جرّب كلمة تانية أو قسم تاني.";
+    if(curList.length){ emptyState.textContent = ""; }
+    else if(!PRODUCTS.length){
+      emptyState.innerHTML = "حصلت مشكلة في تحميل المنتجات. اتأكد من الإنترنت وجرّب تاني.<br /><button type=\"button\" class=\"btn btn-brand load-retry\" data-reload-store>إعادة تحميل المتجر</button>";
+    } else {
+      emptyState.textContent = "مفيش منتجات مطابقة لبحثك — جرّب كلمة تانية أو قسم تاني.";
+    }
     emptyState.style.display = curList.length ? "none" : "block";
     loadMoreBtn.style.display = curList.length > renderedCount ? "block" : "none";
   }
@@ -923,6 +950,7 @@ src="https://www.facebook.com/tr?id=2353440588840274&ev=PageView&noscript=1"
     appendBatch();
   }
   loadMoreBtn.addEventListener("click", appendBatch);
+  emptyState.addEventListener("click", function(e){ if(e.target.closest("[data-reload-store]")) location.reload(); });
   if("IntersectionObserver" in window){
     var moreIO = new IntersectionObserver(function(en){
       if(en[0].isIntersecting && curList.length > renderedCount) appendBatch();
@@ -950,6 +978,12 @@ src="https://www.facebook.com/tr?id=2353440588840274&ev=PageView&noscript=1"
     toast("اتضاف «" + (p?p.name:"") + "» للسلة");
   }
   function updateCartUI(){
+    Object.keys(cart).forEach(function(k){
+      var qty = parseInt(cart[k],10);
+      if(!byId(parseInt(k,10)) || !qty || qty < 1) delete cart[k];
+      else cart[k] = Math.min(qty, 99);
+    });
+    saveCart();
     document.getElementById("cartCount").textContent = cartQty();
     var body = document.getElementById("cartBody");
     var ids = Object.keys(cart);
@@ -1136,6 +1170,13 @@ src="https://www.facebook.com/tr?id=2353440588840274&ev=PageView&noscript=1"
     else if(view){ openProduct(parseInt(view.getAttribute("data-view"),10)); }
   });
 
+  function saveLastOrder(code, phone){
+    try { localStorage.setItem("khodhaLastOrder", JSON.stringify({ code:code, phone:phone })); } catch(e){}
+    var tc = document.getElementById("trackCode"), tp = document.getElementById("trackPhone");
+    if(tc) tc.value = code;
+    if(tp) tp.value = phone;
+  }
+
   /* checkout */
   var cModal = document.getElementById("checkoutModal");
   document.getElementById("checkoutBtn").addEventListener("click", function(){
@@ -1196,6 +1237,7 @@ src="https://www.facebook.com/tr?id=2353440588840274&ev=PageView&noscript=1"
     if(notes) lines.push("ملاحظات: " + notes);
     lines.push("الدفع: عند الاستلام");
     lastOrderText = lines.join("\n");
+    saveLastOrder(ref, phone);
     var waUrl = "https://wa.me/201033745406?text=" + encodeURIComponent(lastOrderText);
     var submitBtn = this.querySelector('button[type="submit"]');
     function restoreBtn(){ if(submitBtn){ submitBtn.disabled = false; submitBtn.textContent = "تأكيد الطلب"; } }
@@ -1226,6 +1268,7 @@ src="https://www.facebook.com/tr?id=2353440588840274&ev=PageView&noscript=1"
     /* success: the bot registered the order — the customer taps through to
        WhatsApp and confirms with the bot (free service-window design) */
     function showBotSuccess(data){
+      saveLastOrder(data.orderCode, phone);
       trackPixel("Lead", { content_ids:Object.keys(cart), content_type:"product", value:cartTotal()+shippingCost(), currency:"EGP", num_items:cartQty() }, data.orderCode);
       document.getElementById("checkoutBody").style.display = "none";
       var sb = document.getElementById("successBody");
@@ -1290,10 +1333,17 @@ src="https://www.facebook.com/tr?id=2353440588840274&ev=PageView&noscript=1"
   /* deals rail */
   (function buildRail(){
     var deals = PRODUCTS.filter(function(p){ return discOf(p)>0; }).sort(function(a,b){ return discOf(b)-discOf(a); }).slice(0,12);
-    if(!deals.length) deals = PRODUCTS.filter(function(p){return p.nw;}).slice(0,12);
-    if(!deals.length) deals = PRODUCTS.slice(0,12);
+    var dealsSub = document.getElementById("dealsSub");
+    if(deals.length && dealsSub) dealsSub.textContent = "أقوى الخصومات المتاحة دلوقتي — بأقل الأسعار";
+    if(!deals.length){ deals = PRODUCTS.filter(function(p){return p.nw;}).slice(0,12); if(deals.length && dealsSub) dealsSub.textContent = "منتجات جديدة مختارة بأسعار واضحة — والدفع عند الاستلام"; }
+    if(!deals.length){ deals = PRODUCTS.slice(0,12); if(deals.length && dealsSub) dealsSub.textContent = "منتجات مختارة بأسعار واضحة — والدفع عند الاستلام"; }
     var rail = document.getElementById("dealsRail");
     if(!deals.length){
+      if(!PRODUCTS.length){
+        rail.innerHTML = '<article class="card rail-card loading-card"><div>حصلت مشكلة في تحميل العروض.<br /><button type="button" class="btn btn-brand load-retry" data-reload-store>إعادة تحميل المتجر</button></div></article>';
+        rail.addEventListener("click", function(e){ if(e.target.closest("[data-reload-store]")) location.reload(); });
+        return;
+      }
       rail.innerHTML = topCats.slice(0,4).map(function(c){
         return '<article class="card rail-card loading-card"><div><a href="/?cat='+encodeURIComponent(c)+'#shop">'+esc(c)+'</a><br />تصفح منتجات القسم</div></article>';
       }).join("") || '<article class="card rail-card loading-card"><div><a href="#shop">تصفح كل المنتجات</a></div></article>';
@@ -1321,10 +1371,60 @@ src="https://www.facebook.com/tr?id=2353440588840274&ev=PageView&noscript=1"
       else if(view){ openProduct(parseInt(view.getAttribute("data-view"),10)); }
     });
   })();
-  /* order tracking via the store bot on WhatsApp */
+  /* honest recommendations: viewed/favourite categories, otherwise newest.
+     Never labelled best-selling and never based on invented ratings. */
+  (function buildRecommended(){
+    if(!PRODUCTS.length) return;
+    var signalCats = {}, seen = {};
+    recent.forEach(function(id){ var p = byId(id); if(p){ signalCats[p.cat] = (signalCats[p.cat]||0)+2; seen[id]=1; } });
+    Object.keys(favs).forEach(function(id){ var p = byId(parseInt(id,10)); if(p){ signalCats[p.cat] = (signalCats[p.cat]||0)+3; seen[id]=1; } });
+    var hasSignals = Object.keys(signalCats).length > 0;
+    var picks = PRODUCTS.filter(function(p){ return !seen[p.id] && (!hasSignals || signalCats[p.cat]); })
+      .sort(function(a,b){
+        var sa = hasSignals ? (signalCats[a.cat]||0) : 0;
+        var sb = hasSignals ? (signalCats[b.cat]||0) : 0;
+        return (sb-sa) || (discOf(b)-discOf(a)) || ((b.nw?1:0)-(a.nw?1:0)) || (b.id-a.id);
+      }).slice(0,12);
+    if(!picks.length) return;
+    document.getElementById("recommendedTitle").textContent = hasSignals ? "مقترحات ليك" : "وصل حديثًا ومقترحات";
+    document.getElementById("recommendedSub").textContent = hasSignals
+      ? "من أقسام شفتها أو حفظتها في المفضلة على جهازك"
+      : "منتجات جديدة ومختارة من أقسام المتجر";
+    var rail = document.getElementById("recommendedRail");
+    rail.innerHTML = picks.map(function(p){
+      var n = p.imgs ? p.imgs.length : 0;
+      return '<article class="card rail-card">'
+        + '<button class="ph" data-view="'+p.id+'">'+(n?'<img data-lazy="'+p.id+'" src="'+IMG_PH+'" alt="'+esc(p.name)+'" loading="lazy" decoding="async" />':IMG_ICON)+'<span class="bdgs">'+(discOf(p)?'<span class="bdg bdg-disc">خصم '+discOf(p)+'٪</span>':"")+(p.nw?'<span class="bdg bdg-new">جديد</span>':"")+'<span class="bdg bdg-confirm">التوفر يُؤكَّد قبل الشحن</span></span></button>'
+        + '<button class="fav-btn'+(isFav(p.id)?" on":"")+'" data-fav="'+p.id+'" aria-label="إضافة للمفضلة">'+(isFav(p.id)?"♥":"♡")+'</button>'
+        + '<div class="body"><span class="cat">'+esc(p.cat)+'</span><h3><button data-view="'+p.id+'">'+esc(p.name)+'</button></h3>'
+        + '<div class="price-row"><span class="price">'+fmt(p.price)+'</span>'+(discOf(p)?'<span class="old">'+fmt(p.old)+'</span>':"")+'</div>'
+        + '<div style="font-size:.78rem;color:var(--ink2)">'+shippingLabel(p)+'</div>'
+        + '<button class="add-btn" data-add="'+p.id+'">أضف إلى السلة</button></div></article>';
+    }).join("");
+    var section = document.getElementById("recommendedSection");
+    section.hidden = false;
+    section.style.display = "";
+    rail.addEventListener("click", function(e){
+      var fav = e.target.closest("[data-fav]");
+      if(fav){ toggleFav(parseInt(fav.getAttribute("data-fav"),10)); return; }
+      var add = e.target.closest("[data-add]"); var view = e.target.closest("[data-view]");
+      if(add){ addToCart(parseInt(add.getAttribute("data-add"),10), 1); }
+      else if(view){ openProduct(parseInt(view.getAttribute("data-view"),10)); }
+    });
+    observeLazy();
+  })();
+  /* order tracking through public customer service on WhatsApp */
   document.getElementById("trackForm").addEventListener("submit", function(e){
     e.preventDefault();
-    var code = document.getElementById("trackCode").value.trim();
+    var codeInput = document.getElementById("trackCode");
+    var code = codeInput.value.trim().toUpperCase().replace(/\s+/g,"");
+    codeInput.value = code;
+    if(!/^(KH|LS)-\d+$/.test(code)){
+      setFieldError(codeInput, document.getElementById("trackCodeError"), "اكتب رقم طلب صحيح مثل KH-2001.");
+      toast("رقم الطلب مش صحيح — اكتبه مثل KH-2001");
+      codeInput.focus(); return;
+    }
+    setFieldError(codeInput, document.getElementById("trackCodeError"), "");
     var trackPhoneInput = document.getElementById("trackPhone");
     var phone = normalizePhone(trackPhoneInput.value);
     if(!code || !phone){ toast("من فضلك اكتب رقم الطلب ورقم الموبايل"); return; }
@@ -1334,7 +1434,7 @@ src="https://www.facebook.com/tr?id=2353440588840274&ev=PageView&noscript=1"
     }
     trackPhoneInput.value = phone;
     var msg = "عاوز أتتبع طلبي رقم " + code + " — رقم موبايلي: " + phone;
-    window.open("https://wa.me/201150056922?text=" + encodeURIComponent(msg), "_blank");
+    window.open("https://wa.me/201033745406?text=" + encodeURIComponent(msg), "_blank");
   });
   /* back to top */
   var toTop = document.getElementById("toTop");
@@ -1345,6 +1445,11 @@ src="https://www.facebook.com/tr?id=2353440588840274&ev=PageView&noscript=1"
   document.getElementById("fAddr").addEventListener("input", function(){ checkAddrField(false); });
   document.getElementById("fAddr").addEventListener("blur", function(){ if(this.value.trim()) checkAddrField(true); });
   bindPhoneValidation("trackPhone", "trackPhoneError");
+  try {
+    var lastOrder = JSON.parse(localStorage.getItem("khodhaLastOrder") || "null");
+    if(lastOrder && lastOrder.code) document.getElementById("trackCode").value = lastOrder.code;
+    if(lastOrder && lastOrder.phone) document.getElementById("trackPhone").value = lastOrder.phone;
+  } catch(e){}
   updateFavUI();
   renderRecent();
 
@@ -1358,7 +1463,7 @@ src="https://www.facebook.com/tr?id=2353440588840274&ev=PageView&noscript=1"
 </script>
 <script>
 if ("serviceWorker" in navigator) {
-  window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js?v=18").catch(function(){}); });
+  window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js?v=20").catch(function(){}); });
 }
 </script>
 </body>
