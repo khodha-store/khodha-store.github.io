@@ -505,12 +505,13 @@ src="https://www.facebook.com/tr?id=2353440588840274&ev=PageView&noscript=1"
         <div class="field"><label for="fName">الاسم بالكامل *</label><input id="fName" required autocomplete="name" placeholder="مثال: أحمد محمد" /></div>
         <div class="field"><label for="fPhone">رقم الموبايل (واتساب) *</label><input id="fPhone" required inputmode="tel" autocomplete="tel" maxlength="16" pattern="01[0125][0-9]{8}" title="اكتب رقم موبايل مصري صحيح من 11 رقم يبدأ بـ 010 أو 011 أو 012 أو 015" placeholder="01xxxxxxxxx" aria-describedby="fPhoneHint fPhoneError" /><div class="hint" id="fPhoneHint">رقم مصري من 11 رقم يبدأ بـ 010 أو 011 أو 012 أو 015، ويكون عليه واتساب.</div><div class="error" id="fPhoneError" role="alert"></div></div>
         <div class="field"><label for="fGov">المحافظة *</label>
-          <select id="fGov" required>
+          <select id="fGov" required aria-describedby="fGovError">
             <option value="">اختر المحافظة…</option>
             <option>القاهرة</option><option>الجيزة</option><option>القليوبية</option><option>الإسكندرية</option><option>الدقهلية</option><option>الشرقية</option><option>الغربية</option><option>المنوفية</option><option>البحيرة</option><option>كفر الشيخ</option><option>دمياط</option><option>بورسعيد</option><option>الإسماعيلية</option><option>السويس</option><option>الفيوم</option><option>بني سويف</option><option>المنيا</option><option>أسيوط</option><option>سوهاج</option><option>قنا</option><option>الأقصر</option><option>أسوان</option><option>البحر الأحمر</option><option>مطروح</option><option>شمال سيناء</option><option>جنوب سيناء</option><option>الوادي الجديد</option>
           </select>
+          <div class="error" id="fGovError" role="alert"></div>
         </div>
-        <div class="field"><label for="fAddr">العنوان بالتفصيل *</label><textarea id="fAddr" required placeholder="الشارع، رقم العمارة، علامة مميزة…"></textarea></div>
+        <div class="field"><label for="fAddr">العنوان بالتفصيل *</label><textarea id="fAddr" required minlength="12" placeholder="الشارع، رقم العمارة، علامة مميزة…" aria-describedby="fAddrHint fAddrError"></textarea><div class="hint" id="fAddrHint">اكتب عنوانًا تفصيليًا: اسم الشارع ورقم العمارة أو علامة مميزة قريبة.</div><div class="error" id="fAddrError" role="alert"></div></div>
         <div class="field"><label for="fNotes">ملاحظات (اختياري)</label><input id="fNotes" placeholder="أي حاجة عايز تقولها عن الطلب" /></div>
         <div class="modal-actions">
           <button type="button" class="btn btn-ghost" id="closeCheckout">رجوع للسلة</button>
@@ -604,8 +605,8 @@ src="https://www.facebook.com/tr?id=2353440588840274&ev=PageView&noscript=1"
   function trackPixel(eventName, params, eventId){
     try {
       if(typeof window.fbq !== "function") return;
-      if(eventId) window.fbq("track", eventName, params || {}, { eventID: eventId });
-      else window.fbq("track", eventName, params || {});
+      var id = eventId || (eventName + "-" + Date.now() + "-" + Math.random().toString(36).slice(2,10));
+      window.fbq("track", eventName, params || {}, { eventID: id });
     } catch(e){}
   }
   function productParams(p, qty){
@@ -639,6 +640,26 @@ src="https://www.facebook.com/tr?id=2353440588840274&ev=PageView&noscript=1"
     });
   }
 
+  function setFieldError(input, errorEl, msg){
+    var ok = !msg;
+    input.setCustomValidity(msg || "");
+    input.setAttribute("aria-invalid", ok ? "false" : "true");
+    if(errorEl){ errorEl.textContent = msg || ""; errorEl.style.display = ok ? "none" : "block"; }
+    return ok;
+  }
+  function checkGovField(showError){
+    var sel = document.getElementById("fGov");
+    var valid = !!sel.value && Array.prototype.some.call(sel.options, function(o){ return o.value === sel.value && o.value !== ""; });
+    return setFieldError(sel, document.getElementById("fGovError"), (!valid && showError) ? "اختر المحافظة من القائمة." : "");
+  }
+  function checkAddrField(showError){
+    var input = document.getElementById("fAddr");
+    var v = input.value.trim().replace(/\s+/g," ");
+    var words = v ? v.split(" ").filter(Boolean).length : 0;
+    var valid = v.length >= 12 && words >= 3;
+    return setFieldError(input, document.getElementById("fAddrError"),
+      (!valid && showError) ? "اكتب العنوان بالتفصيل: الشارع ورقم العمارة أو علامة مميزة (12 حرفًا على الأقل)." : "");
+  }
   var grid = document.getElementById("grid");
   var catsEl = document.getElementById("cats");
   var resultCount = document.getElementById("resultCount");
@@ -1059,6 +1080,14 @@ src="https://www.facebook.com/tr?id=2353440588840274&ev=PageView&noscript=1"
       phoneInput.focus(); return;
     }
     phoneInput.value = phone;
+    if(!checkGovField(true)){
+      toast("اختر المحافظة من القائمة");
+      document.getElementById("fGov").focus(); return;
+    }
+    if(!checkAddrField(true)){
+      toast("اكتب العنوان بالتفصيل: الشارع ورقم العمارة أو علامة مميزة");
+      document.getElementById("fAddr").focus(); return;
+    }
     var ref = "LS-" + Date.now().toString().slice(-6);
     var lines = ["طلب جديد من خدها ستور", "رقم الطلب المرجعي: " + ref, "--------------------------"];
     Object.keys(cart).forEach(function(k){ var p = byId(parseInt(k,10)); lines.push("• " + p.name + " × " + cart[k] + " = " + fmt(p.price*cart[k])); });
@@ -1089,7 +1118,7 @@ src="https://www.facebook.com/tr?id=2353440588840274&ev=PageView&noscript=1"
         + '<div class="modal-actions" style="margin-top:10px"><button class="btn btn-ghost" id="copyOrder">نسخ تفاصيل الطلب</button><button class="btn btn-ghost" id="doneBtn">متابعة التسوق</button></div></div>';
       var waBtn = sb.querySelector('a[href="'+waUrl+'"]');
       if(waBtn) waBtn.addEventListener("click", function(){
-        trackPixel("Purchase", { content_ids:Object.keys(cart), content_type:"product", value:cartTotal()+SHIP, currency:"EGP", num_items:cartQty() }, ref);
+        trackPixel("Lead", { content_ids:Object.keys(cart), content_type:"product", value:cartTotal()+SHIP, currency:"EGP", num_items:cartQty() }, ref);
       }, { once:true });
       document.getElementById("copyOrder").addEventListener("click", function(){
         if(navigator.clipboard && navigator.clipboard.writeText){
@@ -1103,7 +1132,7 @@ src="https://www.facebook.com/tr?id=2353440588840274&ev=PageView&noscript=1"
     /* success: the bot registered the order — the customer taps through to
        WhatsApp and confirms with the bot (free service-window design) */
     function showBotSuccess(data){
-      trackPixel("Purchase", { content_ids:Object.keys(cart), content_type:"product", value:cartTotal()+SHIP, currency:"EGP", num_items:cartQty() }, data.orderCode);
+      trackPixel("Lead", { content_ids:Object.keys(cart), content_type:"product", value:cartTotal()+SHIP, currency:"EGP", num_items:cartQty() }, data.orderCode);
       document.getElementById("checkoutBody").style.display = "none";
       var sb = document.getElementById("successBody");
       sb.style.display = "block";
@@ -1211,6 +1240,9 @@ src="https://www.facebook.com/tr?id=2353440588840274&ev=PageView&noscript=1"
   window.addEventListener("scroll", function(){ toTop.style.display = window.scrollY > 700 ? "grid" : "none"; }, { passive:true });
   toTop.addEventListener("click", function(){ window.scrollTo({ top:0, behavior:"smooth" }); });
   bindPhoneValidation("fPhone", "fPhoneError");
+  document.getElementById("fGov").addEventListener("change", function(){ checkGovField(false); });
+  document.getElementById("fAddr").addEventListener("input", function(){ checkAddrField(false); });
+  document.getElementById("fAddr").addEventListener("blur", function(){ if(this.value.trim()) checkAddrField(true); });
   bindPhoneValidation("trackPhone", "trackPhoneError");
   updateFavUI();
   renderRecent();
