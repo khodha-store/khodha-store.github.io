@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<meta name="theme-color" content="#131921" />
+<meta name="theme-color" content="#101d3a" />
 <meta name="description" content="خدها ستور — متجرك أونلاين. إلكترونيات وأدوات منزلية ومطبخ ومنتجات ترند، والدفع عند الاستلام." />
 <meta property="og:site_name" content="خدها ستور" />
 <meta property="og:type" content="website" />
@@ -31,7 +31,7 @@
 <title>خدها ستور | Khodha Store — تسوق أونلاين في مصر، الدفع عند الاستلام</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
 <style>
   :root{
     --bg:#f1f1f1; --surface:#ffffff; --surface2:#e9e9e9; --ink:#212121; --ink2:#666666;
@@ -279,7 +279,78 @@
 .seller-note p{margin:4px 0;color:var(--ink2)}
 .load-retry{margin-top:14px}
 @media(max-width:720px){.track-steps{grid-template-columns:repeat(2,1fr)}.track-steps li:last-child{grid-column:1/-1}}
-#toTop{position:fixed;bottom:20px;inset-inline-end:20px;z-index:60;width:46px;height:46px;border-radius:50%;border:0;background:#f68b1e;color:#fff;font-size:1.3rem;place-items:center;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+#toTop{position:fixed;bottom:20px;inset-inline-end:20px;z-index:60;width:46px;height:46px;border-radius:50%;border:0;background:#f47a35;color:#fff;font-size:1.3rem;place-items:center;cursor:pointer;box-shadow:0 4px 14px rgba(16,29,58,.3)}
+/* ===== New design (approved preview) — visual layer only ===== */
+:root{--bg:#f7f8fb;--surface:#ffffff;--surface2:#f3f5f8;--ink:#17213a;--ink2:#748096;--line:#e9edf3;--navy:#101d3a;--navy2:#1b2d52;--accent:#f47a35;--accent-dark:#d95f1e;--accent-soft:#fff0e7;--radius:16px;--shadow:0 14px 35px rgba(21,35,68,.10)}
+body{font-family:"Cairo",Tahoma,system-ui,sans-serif;background:#fff}
+h1,h2,h3{font-family:"Cairo",Tahoma,sans-serif}
+.wrap{max-width:1180px;padding:0 22px}
+.topbar{background:var(--navy);color:#fff;text-align:center;padding:8px 12px;font-size:12px;letter-spacing:.2px}
+header.site{background:#fff;color:var(--ink);box-shadow:0 1px 0 var(--line),0 8px 24px rgba(16,29,58,.06)}
+.header-in{gap:10px 26px;padding:14px 0;min-height:82px}
+.brand{color:var(--navy)}
+.brand-mark{width:42px;height:42px;border-radius:13px;background:var(--accent);transform:skew(-5deg);box-shadow:none}
+.brand-name{color:var(--navy);font-weight:900;font-size:1.3rem;letter-spacing:.2px}
+.brand-latin{color:var(--ink2);letter-spacing:.34em}
+.searchbox{background:#f3f5f8;border:1px solid #edf0f5;border-radius:12px;height:45px}
+.searchbox:focus-within{box-shadow:0 0 0 3px rgba(244,122,53,.35)}
+.searchbox input{background:transparent;color:var(--ink);font-size:.92rem}
+.search-go{background:var(--accent);padding:0 22px;font-weight:700}
+.search-go:hover{background:#e56a26}
+.cart-btn{color:var(--navy);border-radius:10px}
+.cart-btn:hover{background:#fff8f3}
+.cart-count{border-color:#fff}
+.catstrip{background:#fff;border-top:1px solid var(--line)}
+.strip-in{gap:8px;padding:10px 0}
+.cat-chip{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:13px;padding:8px 16px;font-weight:700;font-size:.88rem;transition:.2s}
+.cat-chip:hover{border-color:var(--accent);background:#fff8f3;color:var(--navy);transform:translateY(-2px)}
+.cat-chip.active{background:#fff8f3;border-color:var(--accent);color:var(--navy);text-decoration:none}
+.promo{margin-top:18px;padding:55px 7%;min-height:365px;background:linear-gradient(110deg,#101d3a,#1c3159);border-radius:24px;color:#fff;display:grid;grid-template-columns:1fr 1fr;align-items:center;overflow:hidden;position:relative}
+.hero-copy{position:relative;z-index:2}
+.eyebrow{color:#ff9a5e;font-size:12px;font-weight:800;letter-spacing:.6px}
+.promo h1{font-size:clamp(34px,5vw,55px);line-height:1.25;margin:12px 0;font-weight:900}
+.promo h1 em{font-style:normal;color:#ff9a5e}
+.promo p{color:#c7d0e0;max-width:460px;font-size:14px;line-height:2;margin:0}
+.promo p b{color:#fff}
+.primary-link{display:inline-flex;gap:18px;align-items:center;background:var(--accent);color:#fff;text-decoration:none;border-radius:10px;padding:11px 20px;margin-top:16px;font-weight:800;font-size:13px;min-height:44px}
+.primary-link:hover{background:#e56a26;color:#fff}
+.hero-art{height:260px;position:relative;display:grid;place-items:center}
+.orbit{position:absolute;border:1px solid rgba(255,255,255,.14);border-radius:50%;width:300px;height:300px}
+.orbit-two{width:225px;height:225px;border-style:dashed}
+.sale-card{width:205px;height:190px;border-radius:25px;background:linear-gradient(145deg,#ffad75,#f47732);box-shadow:0 25px 60px rgba(0,0,0,.35);transform:rotate(-7deg);padding:22px;color:#fff;display:flex;flex-direction:column;justify-content:space-between}
+.sale-card small{font-weight:700}
+.sale-card strong{font-size:31px;line-height:1.25}
+.sale-card b{font-size:10px;letter-spacing:2px;direction:ltr;text-align:start}
+.spark{position:absolute;color:#ffae7b;font-size:40px}
+.spark-a{top:12px;inset-inline-end:18%}
+.spark-b{bottom:15px;inset-inline-start:16%;font-size:55px}
+section.block{padding:34px 0}
+.sec-head h2{font-size:25px;color:var(--navy);font-weight:900}
+.card{border-radius:16px;transition:.2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 14px 35px rgba(21,35,68,.10)}
+.card .body{padding:14px}
+.card h3{font-size:.9rem}
+.price{color:var(--navy);font-weight:900}
+.add-btn{background:var(--navy);border-radius:9px;box-shadow:none}
+.add-btn:hover{background:var(--accent)}
+.bdg{border-radius:7px}
+.bdg-disc{background:var(--accent)}
+.loadmore{border-radius:10px}
+.step,.route,.feat,details.faq-item,.seller-note{border-radius:16px}
+.step .num{background:var(--accent)}
+.feat .ic{border-radius:12px;background:#fff0e7;color:var(--accent)}
+.note-box,.confirm-note{border-radius:14px}
+select.sort{border-radius:10px}
+.btn{border-radius:10px}
+.btn-brand{background:var(--accent)}
+.btn-brand:hover{background:#e56a26}
+.modal-box{border-radius:20px}
+.drawer{box-shadow:10px 0 40px rgba(16,29,58,.16)}
+footer{background:var(--navy)}
+footer a:hover{color:#ff9a5e}
+@media(max-width:850px){.promo{margin-top:12px;padding:38px 7%;min-height:330px}.header-in{gap:12px;min-height:auto}}
+@media(max-width:640px){.topbar{font-size:10px}.wrap{padding:0 14px}.promo{grid-template-columns:1fr;margin-top:8px;padding:32px 24px 12px;border-radius:18px;min-height:0}.promo h1{font-size:38px}.promo p{font-size:12px}.hero-art{height:205px}.sale-card{width:165px;height:155px}.sale-card strong{font-size:25px}.orbit{width:235px;height:235px}.orbit-two{width:180px;height:180px}.sec-head h2{font-size:21px}.brand-name{font-size:1.12rem}}
+@media (prefers-color-scheme: dark){:root{--bg:#0d1526;--surface:#16213c;--surface2:#1c2a4a;--ink:#f2f5fb;--ink2:#a9b4c8;--line:#263453;--accent-soft:#3a2413}body{background:#0d1526}header.site{background:#101d3a;color:#fff}.brand-name{color:#fff}.brand-latin{color:#a9b4c8}.cart-btn{color:#fff}.catstrip{background:#101d3a}.cat-chip{background:#16213c;color:#f2f5fb}.cat-chip:hover,.cat-chip.active{background:#2a1c10;color:#fff}.searchbox{background:#1c2a4a;border-color:#263453}.searchbox input{color:#fff}.sec-head h2{color:#fff}.price{color:#ffb27d}.add-btn{background:var(--accent)}}
 </style>
 <!-- Meta Pixel Code -->
 <script>
@@ -300,7 +371,7 @@ src="https://www.facebook.com/tr?id=2353440588840274&ev=PageView&noscript=1"
 <!-- End Meta Pixel Code -->
 </head>
 <body>
-
+<div class="topbar">عروض مميزة كل يوم — الدفع عند الاستلام وتوصيل لكل المحافظات</div>
 <header class="site">
   <div class="wrap">
     <div class="header-in">
@@ -333,8 +404,17 @@ src="https://www.facebook.com/tr?id=2353440588840274&ev=PageView&noscript=1"
   <!-- PROMO BANNER -->
   <div class="wrap">
     <section class="promo">
-      <h1>عروض وخصومات كل يوم</h1>
-      <p>كل اللي محتاجه في مكان واحد — توصيل لحد باب البيت والدفع عند الاستلام · توصيل سريع · أسعار منافسة · <b id="statProducts">13,091</b> منتج في <b id="statCats">38</b> قسم</p>
+      <div class="hero-copy">
+        <span class="eyebrow">اختيارات تستاهل</span>
+        <h1>كل اللي تحتاجه<br /><em>في مكان واحد</em></h1>
+        <p>عروض وخصومات كل يوم — توصيل لحد باب البيت والدفع عند الاستلام · توصيل خلال 2–5 أيام بعد التأكيد · أسعار منافسة · <b id="statProducts">13,091</b> منتج في <b id="statCats">38</b> قسم</p>
+        <a class="primary-link" href="#shop">تسوّق الآن <span aria-hidden="true">←</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="sale-card"><small>عروض كل يوم</small><strong>اختار<br />اللي يعجبك</strong><b>KHODHA STORE</b></div>
+        <span class="spark spark-a">✦</span><span class="spark spark-b">✧</span>
+      </div>
     </section>
   </div>
 
@@ -1463,7 +1543,7 @@ src="https://www.facebook.com/tr?id=2353440588840274&ev=PageView&noscript=1"
 </script>
 <script>
 if ("serviceWorker" in navigator) {
-  window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js?v=20").catch(function(){}); });
+  window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js?v=21").catch(function(){}); });
 }
 </script>
 </body>
