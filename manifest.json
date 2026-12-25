@@ -1,27 +1,40 @@
 {
-  "background_color": "#ffffff",
+  "background_color": "#06231f",
   "description": "خدها ستور — متجرك أونلاين. إلكترونيات وأدوات منزلية ومطبخ ومنتجات ترند، والدفع عند الاستلام.",
   "dir": "rtl",
   "display": "standalone",
+  "id": "./",
+  "lang": "ar",
+  "name": "خدها ستور",
+  "orientation": "portrait",
+  "scope": "./",
+  "short_name": "خدها ستور",
+  "start_url": "./",
+  "theme_color": "#06231f",
   "icons": [
     {
       "purpose": "any",
-      "sizes": "any",
-      "src": "logo.svg?v=28",
+      "sizes": "192x192",
+      "src": "icon-192.svg?v=29",
+      "type": "image/svg+xml"
+    },
+    {
+      "purpose": "any",
+      "sizes": "512x512",
+      "src": "icon-512.svg?v=29",
       "type": "image/svg+xml"
     },
     {
       "purpose": "maskable",
+      "sizes": "512x512",
+      "src": "icon-512.svg?v=29",
+      "type": "image/svg+xml"
+    },
+    {
+      "purpose": "any",
       "sizes": "any",
-      "src": "logo.svg?v=28",
+      "src": "logo.svg?v=29",
       "type": "image/svg+xml"
     }
-  ],
-  "lang": "ar",
-  "name": "خدها ستور",
-  "orientation": "portrait",
-  "scope": ".",
-  "short_name": "خدها ستور",
-  "start_url": ".",
-  "theme_color": "#06231f"
+  ]
 }
