@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<meta name="theme-color" content="#101d3a" />
+<meta name="theme-color" content="#0b3b36" />
 <meta name="description" content="خدها ستور — متجرك أونلاين. إلكترونيات وأدوات منزلية ومطبخ ومنتجات ترند، والدفع عند الاستلام." />
 <meta property="og:site_name" content="خدها ستور" />
 <meta property="og:type" content="website" />
@@ -351,6 +351,97 @@ footer a:hover{color:#ff9a5e}
 @media(max-width:850px){.promo{margin-top:12px;padding:38px 7%;min-height:330px}.header-in{gap:12px;min-height:auto}}
 @media(max-width:640px){.topbar{font-size:10px}.wrap{padding:0 14px}.promo{grid-template-columns:1fr;margin-top:8px;padding:32px 24px 12px;border-radius:18px;min-height:0}.promo h1{font-size:38px}.promo p{font-size:12px}.hero-art{height:205px}.sale-card{width:165px;height:155px}.sale-card strong{font-size:25px}.orbit{width:235px;height:235px}.orbit-two{width:180px;height:180px}.sec-head h2{font-size:21px}.brand-name{font-size:1.12rem}}
 @media (prefers-color-scheme: dark){:root{--bg:#0d1526;--surface:#16213c;--surface2:#1c2a4a;--ink:#f2f5fb;--ink2:#a9b4c8;--line:#263453;--accent-soft:#3a2413}body{background:#0d1526}header.site{background:#101d3a;color:#fff}.brand-name{color:#fff}.brand-latin{color:#a9b4c8}.cart-btn{color:#fff}.catstrip{background:#101d3a}.cat-chip{background:#16213c;color:#f2f5fb}.cat-chip:hover,.cat-chip.active{background:#2a1c10;color:#fff}.searchbox{background:#1c2a4a;border-color:#263453}.searchbox input{color:#fff}.sec-head h2{color:#fff}.price{color:#ffb27d}.add-btn{background:var(--accent)}}
+
+/* ===== بوابة خدها — unique design layer (visual only) ===== */
+:root{--bg:#fff6e8;--surface:#fffdf8;--surface2:#f3eee2;--ink:#14231f;--ink2:#68766f;--line:rgba(20,35,31,.14);--navy:#0b3b36;--navy2:#062a27;--accent:#ff6b4a;--accent-dark:#d94f30;--accent-soft:#ffe9e1;--radius:24px;--shadow:0 24px 60px rgba(6,42,39,.16)}
+body{background:radial-gradient(circle at 8% 4%,rgba(233,180,76,.35),transparent 28rem),radial-gradient(circle at 92% 18%,rgba(191,232,210,.75),transparent 30rem),linear-gradient(180deg,#fff9ed,#f7ecd7 52%,#eef7ef)}
+.topbar{background:#062a27;color:#eafff3;font-size:13px;padding:9px 12px}
+.topbar b{color:#e9b44c}
+header.site{top:12px;margin:12px auto 0;width:min(1240px,calc(100% - 24px));background:rgba(255,253,248,.92);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.85);border-radius:28px;box-shadow:0 18px 45px rgba(6,42,39,.13)}
+header.site .wrap{max-width:none;padding:0 16px}
+.brand-mark{width:52px;height:52px;border-radius:18px 18px 18px 5px;background:linear-gradient(145deg,#0b3b36,#11695d);transform:rotate(-3deg);box-shadow:inset 0 0 0 2px rgba(255,255,255,.18)}
+.brand-mark svg{width:36px;height:36px}
+.brand-name{color:#14231f}
+.searchbox{background:#f3eee2;border:1px solid var(--line);border-radius:18px;height:50px}
+.search-go{background:#ff6b4a}
+.search-go:hover{background:#e85a3c}
+.cart-btn{color:#14231f;border:1px solid var(--line);background:#fff;border-radius:16px;width:50px;height:50px}
+.cart-count{background:#ff6b4a}
+.catstrip{background:transparent;border-top:0}
+.strip-in{gap:10px;padding:4px 2px 14px}
+.cat-chip{border:1px solid var(--line);background:rgba(255,255,255,.85);color:#14231f;border-radius:999px;padding:9px 17px;font-weight:800}
+.cat-chip:hover{border-color:#0b3b36;background:#fff;transform:translateY(-2px)}
+.cat-chip.active{background:#0b3b36;border-color:#0b3b36;color:#fff}
+.promo{background:transparent;color:#14231f;padding:44px 0 30px;min-height:0;overflow:visible;grid-template-columns:1.02fr .98fr;gap:34px}
+.eyebrow{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 13px;color:#14231f;font-size:13px}
+.promo h1{font-size:clamp(42px,6.4vw,76px);line-height:1.1;letter-spacing:-1.5px;color:#14231f}
+.promo h1 .stroke{color:transparent;-webkit-text-stroke:2px #0b3b36}
+.promo h1 em{color:#ff6b4a}
+.promo p{color:#43534d;font-size:17px;line-height:1.9;max-width:600px}
+.promo p b{color:#0b3b36}
+.primary-link{background:#0b3b36;border-radius:18px;padding:14px 22px;font-size:15px;box-shadow:0 16px 32px rgba(11,59,54,.25)}
+.primary-link:hover{background:#11695d}
+.gate-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:600px;margin-top:22px}
+.gate-stat{background:rgba(255,255,255,.72);border:1px dashed rgba(11,59,54,.35);border-radius:18px;padding:13px}
+.gate-stat b{font-size:21px;display:block;color:#0b3b36}
+.gate-stat span{font-size:13px;color:#68766f}
+.hero-art{height:560px}
+.gate-arch{position:absolute;inset:0 6% 0 0;background:linear-gradient(160deg,#0d4a43,#062a27 68%);border-radius:260px 260px 34px 34px;overflow:hidden;box-shadow:var(--shadow)}
+.gate-arch:before{content:"";position:absolute;inset:22px;border:1px solid rgba(255,255,255,.22);border-radius:230px 230px 24px 24px}
+.gate-arch:after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(233,180,76,.55),transparent 68%);left:-120px;bottom:-130px}
+.gate-wing{position:absolute;top:52px;right:50%;transform:translateX(50%);width:190px;color:#e9b44c}
+.gate-title{position:absolute;top:212px;width:100%;text-align:center;color:#fff;z-index:2}
+.gate-title small{color:#bfe8d2;font-weight:800}
+.gate-title strong{display:block;font-size:34px;margin-top:6px}
+.hero-art .orbit{width:330px;height:330px;border:1px dashed rgba(255,255,255,.35);bottom:54px;top:auto}
+.hero-art .orbit-two{display:none}
+.gate-tile{position:absolute;z-index:3;width:118px;height:118px;border-radius:30px;background:#fff;padding:14px;box-shadow:0 18px 35px rgba(0,0,0,.2);text-align:center;color:#14231f}
+.gate-tile svg{width:48px;height:48px}
+.gate-tile b{display:block;font-size:13px;margin-top:5px}
+.gate-tile.a{top:8px;right:14px;transform:rotate(5deg)}
+.gate-tile.b{top:96px;left:-6px;transform:rotate(-6deg)}
+.gate-tile.c{bottom:26px;right:-8px;transform:rotate(-4deg)}
+.gate-tile.d{bottom:-4px;left:44px;transform:rotate(6deg)}
+.gate-chip{position:absolute;z-index:4;left:0;top:64px;background:#ff6b4a;color:#fff;border-radius:18px;padding:12px 16px;transform:rotate(-5deg);box-shadow:var(--shadow);font-size:13px}
+.gate-chip b{font-size:23px;display:block;line-height:1.2}
+#dealsSection .sec-head{background:#0b3b36;color:#fff;border-radius:28px;padding:24px 26px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+#dealsSection .sec-head:after{content:"";position:absolute;inset-inline-end:-70px;top:-70px;width:200px;height:200px;border-radius:50%;background:rgba(233,180,76,.35)}
+#dealsSection .sec-head h2{color:#fff;font-size:30px}
+#dealsSection .sec-head p{color:#cdeadd}
+.sec-head h2{color:#14231f;font-size:clamp(26px,3.4vw,40px)}
+.card{border-radius:28px;border-color:rgba(20,35,31,.1);background:#fffdf8}
+.card:hover{transform:translateY(-6px) rotate(-.4deg);box-shadow:var(--shadow)}
+.card .ph{background:linear-gradient(135deg,#fff3d9,#ffe1d3)}
+.bdg{border-radius:999px}
+.bdg-disc{background:#ff6b4a}
+.bdg-new{background:#0b3b36}
+.bdg-confirm{background:#11695d}
+.fav-btn{color:#ff6b4a}
+.fav-btn.on{background:#ff6b4a;border-color:#ff6b4a}
+.card .cat{color:#0d6b5d;font-weight:800}
+.price{color:#14231f}
+.add-btn{background:#14231f;border-radius:15px;font-weight:800}
+.add-btn:hover{background:#ff6b4a}
+.loadmore{border-radius:18px;background:#fff}
+select.sort{border-radius:14px;background:#fff}
+.step,.route,.feat,details.faq-item,.seller-note{border-radius:26px;background:rgba(255,253,248,.9)}
+.step .num{width:56px;height:56px;border-radius:20px;background:#f2dfbd;color:#0b3b36;font-size:22px;font-weight:900}
+.feat{background:#062a27;color:#eafff3;border:0}
+.feat h3{color:#fff}.feat p{color:#b9d8ca}
+.feat .ic{background:rgba(255,255,255,.12);color:#e9b44c;border-radius:16px}
+.note-box,.confirm-note{background:#fff3d9;border-color:#e9b44c;border-radius:20px}
+.track-steps li{border-radius:20px;background:rgba(255,253,248,.9)}
+.track-steps b{background:#f2dfbd;color:#0b3b36}
+.btn{border-radius:16px}
+.btn-brand{background:#ff6b4a}
+.btn-brand:hover{background:#e85a3c}
+.modal-box{border-radius:30px}
+footer{background:#10201c;border-radius:38px 38px 0 0;margin-top:30px}
+footer a:hover{color:#e9b44c}
+#toTop{background:#ff6b4a}
+@media(max-width:900px){.promo{grid-template-columns:1fr;padding-top:30px}.hero-art{height:500px}}
+@media(max-width:640px){header.site{width:calc(100% - 16px);top:8px;border-radius:22px}.promo{padding:26px 0 16px}.promo h1{font-size:44px}.hero-art{height:470px}.gate-arch{inset:0}.gate-tile{width:96px;height:96px;padding:10px}.gate-tile.b{left:0}.gate-tile.c{right:0}.gate-chip{top:44px}.gate-stat{padding:9px}.gate-stat b{font-size:16px}#dealsSection .sec-head h2{font-size:24px}}
+@media (prefers-color-scheme: dark){:root{--bg:#0a2421;--surface:#12312c;--surface2:#17403a;--ink:#f2fbf6;--ink2:#b9d8ca;--line:rgba(255,255,255,.16);--accent-soft:#3a2a12}body{background:linear-gradient(180deg,#08201d,#0a2c28)}header.site{background:rgba(10,44,40,.94);border-color:rgba(255,255,255,.14)}.brand-name{color:#fff}.searchbox{background:#17403a}.searchbox input{color:#fff}.cart-btn{background:#17403a;color:#fff}.cat-chip{background:#12312c;color:#f2fbf6}.cat-chip.active{background:#e9b44c;color:#332305;border-color:#e9b44c}.promo{color:#f2fbf6}.promo h1{color:#f2fbf6}.promo h1 .stroke{-webkit-text-stroke-color:#bfe8d2}.promo p{color:#cdeadd}.eyebrow{background:#12312c;color:#f2fbf6}.gate-stat{background:rgba(18,49,44,.8);border-color:rgba(191,232,210,.4)}.gate-stat b{color:#e9b44c}.sec-head h2{color:#fff}.card{background:#12312c}.price{color:#fff}.add-btn{background:#ff6b4a}.step,.route,details.faq-item,.seller-note,.track-steps li{background:#12312c}.loadmore,select.sort{background:#12312c;color:#fff}}
 </style>
 <!-- Meta Pixel Code -->
 <script>
@@ -371,11 +462,11 @@ src="https://www.facebook.com/tr?id=2353440588840274&ev=PageView&noscript=1"
 <!-- End Meta Pixel Code -->
 </head>
 <body>
-<div class="topbar">عروض مميزة كل يوم — الدفع عند الاستلام وتوصيل لكل المحافظات</div>
+<div class="topbar">الدفع <b>عند الاستلام</b> · توصيل خلال <b>2–5 أيام</b> بعد التأكيد · الشحن <b>70 جنيهًا منفصلًا</b> عن سعر المنتج · خدمة العملاء يوميًا <b>10 صباحًا – 10 مساءً</b></div>
 <header class="site">
   <div class="wrap">
     <div class="header-in">
-      <a class="brand" href="#top" aria-label="خدها ستور — Khodha Store"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8h13l-1.1 11.1a2 2 0 0 1-2 1.9H8.6a2 2 0 0 1-2-1.9L5.5 8Z"/><path d="M8.8 10.4V6.6a3.2 3.2 0 0 1 6.4 0v3.8"/></svg></span><span class="brand-text"><span class="brand-name">خدها ستور</span><small class="brand-latin">KHODHA STORE</small></span></a>
+      <a class="brand" href="#top" aria-label="خدها ستور — Khodha Store"><span class="brand-mark"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M8 39c14-3 24-13 31-29 1 13-3 24-12 31 9-5 18-6 29-3-10 11-25 16-40 12L8 39Z" fill="#e9b44c"/><path d="M14 50c12 3 25-1 34-10" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg></span><span class="brand-text"><span class="brand-name">خدها ستور</span><small class="brand-latin">KHODHA STORE</small></span></a>
       <div class="search-wrap">
       <div class="searchbox">
         <input id="searchInput" type="search" placeholder="ابحث عن منتج…" aria-label="ابحث عن منتج" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="searchSuggest" aria-autocomplete="list" />
@@ -405,15 +496,27 @@ src="https://www.facebook.com/tr?id=2353440588840274&ev=PageView&noscript=1"
   <div class="wrap">
     <section class="promo">
       <div class="hero-copy">
-        <span class="eyebrow">اختيارات تستاهل</span>
-        <h1>كل اللي تحتاجه<br /><em>في مكان واحد</em></h1>
+        <span class="eyebrow">بوابة السوق — خدها ستور</span>
+        <h1>كل اللي تحتاجه<br /><span class="stroke">يعدّي من هنا</span><br />ويوصلك <em>لحد بابك</em></h1>
         <p>عروض وخصومات كل يوم — توصيل لحد باب البيت والدفع عند الاستلام · توصيل خلال 2–5 أيام بعد التأكيد · أسعار منافسة · <b id="statProducts">13,091</b> منتج في <b id="statCats">38</b> قسم</p>
-        <a class="primary-link" href="#shop">تسوّق الآن <span aria-hidden="true">←</span></a>
+        <a class="primary-link" href="#shop">ابدأ التسوق <span aria-hidden="true">←</span></a>
+        <div class="gate-stats" aria-hidden="true">
+          <div class="gate-stat"><b>الدفع</b><span>كاش عند الاستلام</span></div>
+          <div class="gate-stat"><b>2–5 أيام</b><span>بعد التأكيد</span></div>
+          <div class="gate-stat"><b>70 جنيه</b><span>شحن منفصل</span></div>
+        </div>
       </div>
       <div class="hero-art" aria-hidden="true">
-        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
-        <div class="sale-card"><small>عروض كل يوم</small><strong>اختار<br />اللي يعجبك</strong><b>KHODHA STORE</b></div>
-        <span class="spark spark-a">✦</span><span class="spark spark-b">✧</span>
+        <div class="gate-chip"><small>الشحن ثابت</small><b>70 جنيه</b><small>منفصل عن سعر المنتج</small></div>
+        <div class="gate-arch">
+          <svg class="gate-wing" viewBox="0 0 220 120" fill="none"><path d="M12 92C62 82 101 50 126 8c4 43-11 79-42 103 34-19 68-24 112-13C165 132 105 143 48 128L12 92Z" fill="currentColor"/><circle cx="126" cy="24" r="7" fill="#fff6e8"/></svg>
+          <div class="gate-title"><small>أهلًا بيك في</small><strong>بوابة خدها</strong></div>
+          <div class="orbit orbit-one"></div>
+        </div>
+        <div class="gate-tile a"><svg viewBox="0 0 64 64"><rect x="15" y="8" width="34" height="48" rx="7" fill="#0b3b36"/><rect x="21" y="16" width="22" height="29" rx="3" fill="#bfe8d2"/><circle cx="32" cy="51" r="3" fill="#e9b44c"/></svg><b>إلكترونيات</b></div>
+        <div class="gate-tile b"><svg viewBox="0 0 64 64"><path d="M12 30 32 12l20 18v24H39V39H25v15H12V30Z" fill="#ff6b4a"/><path d="M8 32 32 10l24 22" stroke="#0b3b36" stroke-width="5" fill="none" stroke-linecap="round"/></svg><b>البيت</b></div>
+        <div class="gate-tile c"><svg viewBox="0 0 64 64"><path d="M22 10h20l5 12 10 5-6 11-7-3v19H20V35l-7 3-6-11 10-5 5-12Z" fill="#7c5cff"/><path d="M25 10c2 6 12 6 14 0" stroke="#fff" stroke-width="4" fill="none"/></svg><b>ملابس</b></div>
+        <div class="gate-tile d"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="23" fill="#e9b44c"/><path d="M14 25c12 7 24 7 36 0M14 40c12-7 24-7 36 0M32 9v46" stroke="#0b3b36" stroke-width="4" fill="none"/></svg><b>رياضة</b></div>
       </div>
     </section>
   </div>
@@ -1543,7 +1646,7 @@ src="https://www.facebook.com/tr?id=2353440588840274&ev=PageView&noscript=1"
 </script>
 <script>
 if ("serviceWorker" in navigator) {
-  window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js?v=21").catch(function(){}); });
+  window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js?v=22").catch(function(){}); });
 }
 </script>
 </body>
