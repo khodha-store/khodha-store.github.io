@@ -670,6 +670,23 @@ src="https://www.facebook.com/tr?id=2353440588840274&ev=PageView&noscript=1"
 
   function fmt(n){ var v = Number.isInteger(n) ? n.toLocaleString("en-US") : n.toFixed(2); return v + " ج.م"; }
   var SHIP = 70; /* flat shipping, always shown separately from the product price */
+  /* Free shipping ONLY when documented product profit covers the 70 EGP
+     shipping. No reliable profit data = never displayed, regardless of
+     product price. Profit data is never shown to the customer. */
+  function documentedProfit(p){
+    return (p && typeof p.profit === "number" && isFinite(p.profit) && p.profit > 0) ? p.profit : 0;
+  }
+  function productFreeShipping(p){ return documentedProfit(p) >= SHIP; }
+  function shippingLabel(p){ return productFreeShipping(p) ? "شحن مجاني" : "+ 70 جنيه شحن"; }
+  function cartDocumentedProfit(){
+    var t = 0;
+    for(var k in cart){ var p = byId(parseInt(k,10)); if(p) t += documentedProfit(p) * cart[k]; }
+    return t;
+  }
+  function shippingCost(){
+    if(!cartQty()) return SHIP;
+    return cartDocumentedProfit() >= SHIP ? 0 : SHIP;
+  }
   function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
   function norm(s){ return String(s).toLowerCase().replace(/[ً-ٰٟ]/g,"").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/إ|أ|آ/g,"ا").replace(/\s+/g," ").trim(); }
   function discOf(p){ return (p.old && p.old > p.price) ? Math.round((1 - p.price/p.old)*100) : 0; }
@@ -738,7 +755,7 @@ src="https://www.facebook.com/tr?id=2353440588840274&ev=PageView&noscript=1"
         var img = (p.imgs && p.imgs.length && p.imgs[0].indexOf("fb:")!==0) ? p.imgs[0] : IMG_PH;
         return '<button type="button" class="suggest-item" role="option" id="suggest-'+i+'" data-suggest="'+p.id+'" aria-selected="false">'
           + '<img src="'+esc(img)+'" alt="" loading="lazy" onerror="this.onerror=null;this.src=\''+IMG_PH+'\'" />'
-          + '<span><span class="sg-name">'+esc(p.name)+'</span><br /><span class="sg-meta">'+esc(p.cat)+' • + 70 جنيه شحن</span></span>'
+          + '<span><span class="sg-name">'+esc(p.name)+'</span><br /><span class="sg-meta">'+esc(p.cat)+' • '+shippingLabel(p)+'</span></span>'
           + '<span class="sg-price">'+fmt(p.price)+'</span></button>';
       }).join("");
     }
@@ -821,7 +838,7 @@ src="https://www.facebook.com/tr?id=2353440588840274&ev=PageView&noscript=1"
       + '<div class="body"><span class="cat">'+esc(p.cat)+'</span>'
       + '<h3><button data-view="'+p.id+'">'+esc(p.name)+'</button></h3>'
       + '<div class="price-row"><span class="price">'+fmt(p.price)+'</span>'+(disc?'<span class="old">'+fmt(p.old)+'</span>':"")+'</div>'
-      + '<div style="font-size:.78rem;color:var(--ink2)">+ 70 جنيه شحن</div>'
+      + '<div style="font-size:.78rem;color:var(--ink2)">'+shippingLabel(p)+'</div>'
       + '<div class="avail-note">التوفر يُؤكَّد على واتساب قبل الشحن</div>'
       + (disc?'<div class="saved-line">وفّرت '+fmt(p.old-p.price)+'</div>':"")
       + '<button class="add-btn" data-add="'+p.id+'" aria-label="أضف '+esc(p.name)+' إلى السلة">أضف إلى السلة</button>'
@@ -902,14 +919,14 @@ src="https://www.facebook.com/tr?id=2353440588840274&ev=PageView&noscript=1"
               var n = x.imgs ? x.imgs.length : 0;
               return '<div class="rel-card"><button type="button" class="rel-view" data-view="'+x.id+'">'
                 + (n?'<img data-lazy="'+x.id+'" src="'+IMG_PH+'" alt="" loading="lazy" />':"")
-                + '<span>'+esc(x.name)+'</span><b>'+fmt(x.price)+'</b><span>+ 70 جنيه شحن للطلب كله</span></button>'
+                + '<span>'+esc(x.name)+'</span><b>'+fmt(x.price)+'</b><span>'+(productFreeShipping(x)?'شحن مجاني':'الشحن 70 جنيهًا للطلب كله')+'</span></button>'
                 + '<button type="button" class="rel-add" data-add="'+x.id+'">أضف للسلة</button></div>';
             }).join("") + '</div></div>';
       }
     }
     document.getElementById("cartTotal").textContent = fmt(cartTotal());
-    document.getElementById("cartShip").textContent = ids.length ? fmt(SHIP) : "70 ج.م عند الطلب";
-    document.getElementById("cartGrand").textContent = ids.length ? fmt(cartTotal() + SHIP) : "—";
+    document.getElementById("cartShip").textContent = !ids.length ? "70 ج.م عند الطلب" : (shippingCost() === 0 ? "مجاني" : fmt(SHIP));
+    document.getElementById("cartGrand").textContent = ids.length ? fmt(cartTotal() + shippingCost()) : "—";
     document.getElementById("checkoutBtn").disabled = !ids.length;
     document.getElementById("checkoutBtn").style.opacity = ids.length ? "1" : ".5";
     observeLazy();
@@ -974,7 +991,7 @@ src="https://www.facebook.com/tr?id=2353440588840274&ev=PageView&noscript=1"
       var n = x.imgs ? x.imgs.length : 0;
       return '<div class="rel-card"><button type="button" class="rel-view" data-view="'+x.id+'">'
         + (n?'<img data-lazy="'+x.id+'" src="'+IMG_PH+'" alt="" loading="lazy" />':"")
-        + '<span>'+esc(x.name)+'</span><b>'+fmt(x.price)+'</b><span>+ 70 جنيه شحن</span></button>'
+        + '<span>'+esc(x.name)+'</span><b>'+fmt(x.price)+'</b><span>'+shippingLabel(x)+'</span></button>'
         + '<button type="button" class="rel-add" data-add="'+x.id+'">أضف للسلة</button></div>';
     }).join("") + '</div>';
   }
@@ -989,7 +1006,9 @@ src="https://www.facebook.com/tr?id=2353440588840274&ev=PageView&noscript=1"
       + '<h3 style="margin-top:4px">'+esc(p.name)+'</h3>'
       + (p.desc ? '<p style="color:var(--ink2);margin:6px 0">'+esc(p.desc)+'</p>' : '<p style="color:var(--ink2);margin:6px 0">منتج من تشكيلة خدها ستور — والدفع عند الاستلام.</p>')
       + '<div class="price-row"><span class="price" style="font-size:1.4rem">'+fmt(p.price)+'</span>'+(disc?'<span class="old">'+fmt(p.old)+'</span><span class="bdg bdg-disc" style="position:static">وفّر '+disc+'٪</span>':"")+'</div>'
-      + '<p style="font-size:.95rem;margin:8px 0 0">السعر '+fmt(p.price)+' + 70 جنيه شحن — <b>الإجمالي عند الطلب '+fmt(p.price + SHIP)+'</b></p>'
+      + (productFreeShipping(p)
+          ? '<p style="font-size:.95rem;margin:8px 0 0">السعر '+fmt(p.price)+' — <b>شحن مجاني لهذا المنتج</b> — <b>الإجمالي عند الطلب '+fmt(p.price)+'</b></p>'
+          : '<p style="font-size:.95rem;margin:8px 0 0">السعر '+fmt(p.price)+' + 70 جنيه شحن — <b>الإجمالي عند الطلب '+fmt(p.price + SHIP)+'</b></p>')
       + '<p style="font-size:.88rem;color:var(--ink2);margin:8px 0 0">الدفع عند الاستلام • التوصيل لباب البيت • تأكيد الطلب على واتساب</p>'
       + '<p style="font-size:.9rem;margin:8px 0 0">حالة التوفر: <b>يُؤكَّد على واتساب قبل الشحن</b> — لو المنتج غير متاح هنبلغك قبل أي تنفيذ ومش هتدفع حاجة.</p>'
       + '<div style="margin-top:14px"><h4 style="margin:0 0 6px">تفاصيل المنتج</h4><p style="color:var(--ink2);margin:0">القسم: '+esc(p.cat)+' • كود المنتج: '+p.id+' • عدد الصور: '+(p.imgs?p.imgs.length:0)+'</p>'+(p.desc?'<p style="color:var(--ink2)">'+esc(p.desc)+'</p>':'')+'</div>'
@@ -1028,7 +1047,7 @@ src="https://www.facebook.com/tr?id=2353440588840274&ev=PageView&noscript=1"
         + '<button class="fav-btn'+(isFav(p.id)?" on":"")+'" data-fav="'+p.id+'" aria-label="إضافة للمفضلة">'+(isFav(p.id)?"♥":"♡")+'</button>'
         + '<div class="body"><h3><button data-view="'+p.id+'">'+esc(p.name)+'</button></h3>'
         + '<div class="price-row"><span class="price">'+fmt(p.price)+'</span>'+(disc?'<span class="old">'+fmt(p.old)+'</span>':"")+'</div>'
-        + '<div style="font-size:.78rem;color:var(--ink2)">+ 70 جنيه شحن</div>'
+        + '<div style="font-size:.78rem;color:var(--ink2)">'+shippingLabel(p)+'</div>'
         + '<button class="add-btn" data-add="'+p.id+'">أضف إلى السلة</button></div></article>';
     }).join("");
     section.style.display = "";
@@ -1056,9 +1075,9 @@ src="https://www.facebook.com/tr?id=2353440588840274&ev=PageView&noscript=1"
       var p = byId(parseInt(k,10));
       return '<div class="sr"><span>'+esc(p.name)+' × '+cart[k]+'</span><b>'+fmt(p.price*cart[k])+'</b></div>';
     }).join("") + '<div class="sr" style="border-top:1px solid var(--line);margin-top:6px;padding-top:8px"><span>مجموع المنتجات</span><b>'+fmt(cartTotal())+'</b></div>'
-      + '<div class="sr"><span>الشحن</span><b>'+fmt(SHIP)+'</b></div>'
-      + '<div class="sr" style="border-top:1px solid var(--line);margin-top:6px;padding-top:8px"><span><b>الإجمالي عند الاستلام</b></span><b>'+fmt(cartTotal() + SHIP)+'</b></div>'
-      + '<div style="font-size:.8rem;color:var(--ink2)">الشحن ثابت 70 جنيهًا وبيظهر منفصلًا عن سعر المنتجات — الدفع عند الاستلام</div>';
+      + '<div class="sr"><span>الشحن</span><b>'+(shippingCost()===0?"مجاني":fmt(SHIP))+'</b></div>'
+      + '<div class="sr" style="border-top:1px solid var(--line);margin-top:6px;padding-top:8px"><span><b>الإجمالي عند الاستلام</b></span><b>'+fmt(cartTotal() + shippingCost())+'</b></div>'
+      + '<div style="font-size:.8rem;color:var(--ink2)">'+(shippingCost()===0?"الشحن مجاني لهذا الطلب — الدفع عند الاستلام":"الشحن ثابت 70 جنيهًا وبيظهر منفصلًا عن سعر المنتجات — الدفع عند الاستلام")+'</div>';
     document.getElementById("checkoutBody").style.display = "block";
     document.getElementById("successBody").style.display = "none";
     cModal.classList.add("show");
@@ -1093,8 +1112,8 @@ src="https://www.facebook.com/tr?id=2353440588840274&ev=PageView&noscript=1"
     Object.keys(cart).forEach(function(k){ var p = byId(parseInt(k,10)); lines.push("• " + p.name + " × " + cart[k] + " = " + fmt(p.price*cart[k])); });
     lines.push("--------------------------");
     lines.push("مجموع المنتجات: " + fmt(cartTotal()));
-    lines.push("الشحن: " + fmt(SHIP));
-    lines.push("الإجمالي عند الاستلام: " + fmt(cartTotal() + SHIP));
+    lines.push("الشحن: " + (shippingCost() === 0 ? "مجاني" : fmt(SHIP)));
+    lines.push("الإجمالي عند الاستلام: " + fmt(cartTotal() + shippingCost()));
     lines.push("الاسم: " + name);
     lines.push("الموبايل: " + phone);
     lines.push("المحافظة: " + gov);
@@ -1118,7 +1137,7 @@ src="https://www.facebook.com/tr?id=2353440588840274&ev=PageView&noscript=1"
         + '<div class="modal-actions" style="margin-top:10px"><button class="btn btn-ghost" id="copyOrder">نسخ تفاصيل الطلب</button><button class="btn btn-ghost" id="doneBtn">متابعة التسوق</button></div></div>';
       var waBtn = sb.querySelector('a[href="'+waUrl+'"]');
       if(waBtn) waBtn.addEventListener("click", function(){
-        trackPixel("Lead", { content_ids:Object.keys(cart), content_type:"product", value:cartTotal()+SHIP, currency:"EGP", num_items:cartQty() }, ref);
+        trackPixel("Lead", { content_ids:Object.keys(cart), content_type:"product", value:cartTotal()+shippingCost(), currency:"EGP", num_items:cartQty() }, ref);
       }, { once:true });
       document.getElementById("copyOrder").addEventListener("click", function(){
         if(navigator.clipboard && navigator.clipboard.writeText){
@@ -1132,7 +1151,7 @@ src="https://www.facebook.com/tr?id=2353440588840274&ev=PageView&noscript=1"
     /* success: the bot registered the order — the customer taps through to
        WhatsApp and confirms with the bot (free service-window design) */
     function showBotSuccess(data){
-      trackPixel("Lead", { content_ids:Object.keys(cart), content_type:"product", value:cartTotal()+SHIP, currency:"EGP", num_items:cartQty() }, data.orderCode);
+      trackPixel("Lead", { content_ids:Object.keys(cart), content_type:"product", value:cartTotal()+shippingCost(), currency:"EGP", num_items:cartQty() }, data.orderCode);
       document.getElementById("checkoutBody").style.display = "none";
       var sb = document.getElementById("successBody");
       sb.style.display = "block";
@@ -1150,8 +1169,8 @@ src="https://www.facebook.com/tr?id=2353440588840274&ev=PageView&noscript=1"
       address: gov + " — " + addr + (notes ? " — ملاحظات: " + notes : ""),
       items: Object.keys(cart).map(function(k){ var p = byId(parseInt(k,10)); return { name: p.name, qty: cart[k], price: p.price }; }),
       subtotal: cartTotal(),
-      shipping: SHIP,
-      total: cartTotal() + SHIP
+      shipping: shippingCost(),
+      total: cartTotal() + shippingCost()
     };
     if(submitBtn){ submitBtn.disabled = true; submitBtn.textContent = "جاري إرسال الطلب…"; }
     fetch("https://khodha-store-bot.timor12123.workers.dev/order-public", {
@@ -1207,7 +1226,7 @@ src="https://www.facebook.com/tr?id=2353440588840274&ev=PageView&noscript=1"
         + '<button class="fav-btn'+(isFav(p.id)?" on":"")+'" data-fav="'+p.id+'" aria-label="إضافة للمفضلة">'+(isFav(p.id)?"♥":"♡")+'</button>'
         + '<div class="body"><h3><button data-view="'+p.id+'">'+esc(p.name)+'</button></h3>'
         + '<div class="price-row"><span class="price">'+fmt(p.price)+'</span>'+(discOf(p)?'<span class="old">'+fmt(p.old)+'</span>':"")+'</div>'
-        + '<div style="font-size:.78rem;color:var(--ink2)">+ 70 جنيه شحن</div>'
+        + '<div style="font-size:.78rem;color:var(--ink2)">'+shippingLabel(p)+'</div>'
         + (discOf(p)?'<div class="saved-line">وفّرت '+fmt(p.old-p.price)+'</div>':"")
         + '<button class="add-btn" data-add="'+p.id+'">أضف إلى السلة</button></div></article>';
     }).join("");
