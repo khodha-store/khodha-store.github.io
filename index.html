@@ -789,7 +789,19 @@ src="https://www.facebook.com/tr?id=2353440588840274&ev=PageView&noscript=1"
 <script src="data-4.js?v=15"></script>
 <script src="data-5.js?v=15"></script>
 <script src="data-6.js?v=15"></script>
-<script>var HIDDEN_UNAVAILABLE={209:1,264:1,277:1,8847:1,9356:1,9437:1,8912:1,8913:1,8992:1,9013:1,9039:1,9056:1,9053:1,9076:1,8930:1,8953:1,9139:1,9161:1,9182:1,9183:1,9220:1,9246:1,9259:1,9303:1,9310:1,9364:1,9372:1};var PRODUCTS=(window.__P||[]).filter(function(p){return !HIDDEN_UNAVAILABLE[p.id];});</script>
+<script src="https://khodha-admin.timor12123.workers.dev/overrides.js"></script>
+<script>var HIDDEN_UNAVAILABLE={209:1,264:1,277:1,8847:1,9356:1,9437:1,8912:1,8913:1,8992:1,9013:1,9039:1,9056:1,9053:1,9076:1,8930:1,8953:1,9139:1,9161:1,9182:1,9183:1,9220:1,9246:1,9259:1,9303:1,9310:1,9364:1,9372:1};
+/* Live admin overrides (price/hidden) from the dashboard Worker.
+   Applied before first render so display, cart and order all agree.
+   If the Worker is unreachable, __KHODHA_OVERRIDES__ is undefined and
+   the store falls back to catalog prices/visibility. */
+var ADMIN_OVERRIDES=(window.__KHODHA_OVERRIDES__&&typeof window.__KHODHA_OVERRIDES__==="object")?window.__KHODHA_OVERRIDES__:{};
+var PRODUCTS=(window.__P||[]).filter(function(p){
+  var o=ADMIN_OVERRIDES[p.id];
+  if(o&&typeof o.price==="number"&&isFinite(o.price)&&o.price>=0)p.price=o.price;
+  if(o&&o.hidden!==undefined)return !o.hidden;
+  return !HIDDEN_UNAVAILABLE[p.id];
+});</script>
 <script>
 (function(){
   "use strict";
