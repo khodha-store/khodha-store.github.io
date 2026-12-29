@@ -467,6 +467,22 @@ button.gate-tile:hover{transform:translateY(-4px) rotate(0deg)}
 .cat-link-btn{background:none;border:0;padding:0;color:#0d6b5d;font-weight:800;cursor:pointer;min-height:0}
 :focus-visible{outline:3px solid #e9b44c;outline-offset:2px}
 @media (prefers-color-scheme: dark){.clear-filters{background:#12312c;color:#f2fbf6}.shop-head h2{color:#fff}}
+/* ===== v34 approved design: categories first screen, order-from-site, sticky bar ===== */
+.cat-grid-sec{padding:14px 0 2px}
+.cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.cat-tile{background:#fffdf8;border:1px solid rgba(20,35,31,.12);border-radius:18px;padding:16px 6px;text-align:center;font:inherit;font-weight:800;color:#0b3b36;cursor:pointer;min-height:84px;box-shadow:0 4px 14px rgba(11,59,54,.06)}
+.cat-tile span{display:block;font-size:26px;line-height:1.2;margin-bottom:4px}
+.cat-tile:hover,.cat-tile:focus-visible{border-color:#ff6b4a;transform:translateY(-2px)}
+@media(min-width:641px){.cat-grid{grid-template-columns:repeat(8,1fr)}}
+.order-btn{width:100%;background:#e4572e;color:#fff;border:0;border-radius:12px;font-weight:800;margin-top:8px;min-height:46px;cursor:pointer}
+.order-btn:hover{background:#c94a26}
+.price-top{background:#f6f1e7;border:1px solid #e5dcc8;border-radius:16px;padding:12px 14px;margin:10px 0}
+.sticky-cart-bar{display:none}
+@media(max-width:640px){
+  body{padding-bottom:64px}
+  .sticky-cart-bar{display:flex;position:fixed;bottom:0;inset-inline:0;z-index:55;background:#0d3b2e;color:#fff;border:0;width:100%;padding:14px 12px;font:inherit;font-weight:800;align-items:center;justify-content:center;gap:8px;cursor:pointer;box-shadow:0 -4px 18px rgba(0,0,0,.25)}
+}
+@media (prefers-color-scheme: dark){.cat-tile{background:#12312c;color:#f2fbf6}.price-top{background:#12312c;border-color:rgba(255,255,255,.16)}}
 </style>
 <!-- Meta Pixel Code -->
 <script>
@@ -485,24 +501,7 @@ fbq('track', 'PageView');
 src="https://www.facebook.com/tr?id=2353440588840274&ev=PageView&noscript=1"
 /></noscript>
 <!-- End Meta Pixel Code -->
-<noscript><style>.splash{display:none!important}
-/* ===== v34 approved design: categories first screen, order-from-site, sticky bar ===== */
-.cat-grid-sec{padding:14px 0 2px}
-.cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.cat-tile{background:#fffdf8;border:1px solid rgba(20,35,31,.12);border-radius:18px;padding:16px 6px;text-align:center;font:inherit;font-weight:800;color:#0b3b36;cursor:pointer;min-height:84px;box-shadow:0 4px 14px rgba(11,59,54,.06)}
-.cat-tile span{display:block;font-size:26px;line-height:1.2;margin-bottom:4px}
-.cat-tile:hover,.cat-tile:focus-visible{border-color:#ff6b4a;transform:translateY(-2px)}
-@media(min-width:641px){.cat-grid{grid-template-columns:repeat(8,1fr)}}
-.order-btn{width:100%;background:#e4572e;color:#fff;border:0;border-radius:12px;font-weight:800;margin-top:8px;min-height:46px;cursor:pointer}
-.order-btn:hover{background:#c94a26}
-.price-top{background:#f6f1e7;border:1px solid #e5dcc8;border-radius:16px;padding:12px 14px;margin:10px 0}
-.sticky-cart-bar{display:none}
-@media(max-width:640px){
-  body{padding-bottom:64px}
-  .sticky-cart-bar{display:flex;position:fixed;bottom:0;inset-inline:0;z-index:55;background:#0d3b2e;color:#fff;border:0;width:100%;padding:14px 12px;font:inherit;font-weight:800;align-items:center;justify-content:center;gap:8px;cursor:pointer;box-shadow:0 -4px 18px rgba(0,0,0,.25)}
-}
-@media (prefers-color-scheme: dark){.cat-tile{background:#12312c;color:#f2fbf6}.price-top{background:#12312c;border-color:rgba(255,255,255,.16)}}
-</style></noscript>
+<noscript><style>.splash{display:none!important}</style></noscript>
 </head>
 <body>
 <div class="splash" id="splash" aria-hidden="true"><div class="splash-in"><img src="logo.svg?v=29" alt="" /><p>خدها ستور</p><small>KHODHA STORE</small></div></div>
