@@ -485,7 +485,24 @@ fbq('track', 'PageView');
 src="https://www.facebook.com/tr?id=2353440588840274&ev=PageView&noscript=1"
 /></noscript>
 <!-- End Meta Pixel Code -->
-<noscript><style>.splash{display:none!important}</style></noscript>
+<noscript><style>.splash{display:none!important}
+/* ===== v34 approved design: categories first screen, order-from-site, sticky bar ===== */
+.cat-grid-sec{padding:14px 0 2px}
+.cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.cat-tile{background:#fffdf8;border:1px solid rgba(20,35,31,.12);border-radius:18px;padding:16px 6px;text-align:center;font:inherit;font-weight:800;color:#0b3b36;cursor:pointer;min-height:84px;box-shadow:0 4px 14px rgba(11,59,54,.06)}
+.cat-tile span{display:block;font-size:26px;line-height:1.2;margin-bottom:4px}
+.cat-tile:hover,.cat-tile:focus-visible{border-color:#ff6b4a;transform:translateY(-2px)}
+@media(min-width:641px){.cat-grid{grid-template-columns:repeat(8,1fr)}}
+.order-btn{width:100%;background:#e4572e;color:#fff;border:0;border-radius:12px;font-weight:800;margin-top:8px;min-height:46px;cursor:pointer}
+.order-btn:hover{background:#c94a26}
+.price-top{background:#f6f1e7;border:1px solid #e5dcc8;border-radius:16px;padding:12px 14px;margin:10px 0}
+.sticky-cart-bar{display:none}
+@media(max-width:640px){
+  body{padding-bottom:64px}
+  .sticky-cart-bar{display:flex;position:fixed;bottom:0;inset-inline:0;z-index:55;background:#0d3b2e;color:#fff;border:0;width:100%;padding:14px 12px;font:inherit;font-weight:800;align-items:center;justify-content:center;gap:8px;cursor:pointer;box-shadow:0 -4px 18px rgba(0,0,0,.25)}
+}
+@media (prefers-color-scheme: dark){.cat-tile{background:#12312c;color:#f2fbf6}.price-top{background:#12312c;border-color:rgba(255,255,255,.16)}}
+</style></noscript>
 </head>
 <body>
 <div class="splash" id="splash" aria-hidden="true"><div class="splash-in"><img src="logo.svg?v=29" alt="" /><p>خدها ستور</p><small>KHODHA STORE</small></div></div>
@@ -519,6 +536,21 @@ src="https://www.facebook.com/tr?id=2353440588840274&ev=PageView&noscript=1"
 </header>
 
 <main id="top">
+  <!-- CATEGORIES FIRST SCREEN (v34) -->
+  <section class="cat-grid-sec" aria-label="أقسام المتجر">
+    <div class="wrap">
+      <div class="cat-grid">
+        <button type="button" class="cat-tile" data-cat-link="المنزل والمطبخ"><span aria-hidden="true">🏠</span>المنزل</button>
+        <button type="button" class="cat-tile" data-cat-link="مكياج وأظافر"><span aria-hidden="true">💄</span>مكياج وأظافر</button>
+        <button type="button" class="cat-tile" data-cat-link="ملابس"><span aria-hidden="true">👕</span>ملابس</button>
+        <button type="button" class="cat-tile" data-cat-link="إلكترونيات"><span aria-hidden="true">🔌</span>إلكترونيات</button>
+        <button type="button" class="cat-tile" data-cat-link="ألعاب وأطفال"><span aria-hidden="true">🧸</span>أطفال</button>
+        <button type="button" class="cat-tile" data-cat-link="رياضة ولياقة"><span aria-hidden="true">🏋️</span>رياضة</button>
+        <button type="button" class="cat-tile" data-cat-link="أدوات المطبخ"><span aria-hidden="true">🍳</span>مطبخ</button>
+        <button type="button" class="cat-tile" data-cat-link="الجمال والعناية"><span aria-hidden="true">✨</span>العناية</button>
+      </div>
+    </div>
+  </section>
   <!-- PROMO BANNER -->
   <div class="wrap">
     <section class="promo">
@@ -744,7 +776,7 @@ src="https://www.facebook.com/tr?id=2353440588840274&ev=PageView&noscript=1"
     <div id="productModalBody"></div>
     <div class="modal-actions" style="margin-top:14px">
       <button class="btn btn-ghost" id="closeProduct">رجوع</button>
-      <button class="btn btn-brand" id="modalAdd">أضف للسلة</button>
+      <button class="btn btn-brand" id="modalAdd">اطلب من الموقع</button>
     </div>
   </div>
 </div>
@@ -781,6 +813,7 @@ src="https://www.facebook.com/tr?id=2353440588840274&ev=PageView&noscript=1"
 
 <button id="toTop" aria-label="الرجوع للأعلى" style="display:none">↑</button>
 
+<button type="button" class="sticky-cart-bar" id="stickyCartBar">السلة · الشحن 70 جنيه منفصلًا · اطلب من الموقع</button>
 <div class="toast" id="toast"></div>
 
 <script src="data-1.js?v=15"></script>
@@ -961,7 +994,7 @@ var PRODUCTS=(window.__P||[]).filter(function(p){
     return (p && typeof p.profit === "number" && isFinite(p.profit) && p.profit > 0) ? p.profit : 0;
   }
   function productFreeShipping(p){ return documentedProfit(p) >= SHIP; }
-  function shippingLabel(p){ return productFreeShipping(p) ? "شحن مجاني" : "+ 70 جنيه شحن"; }
+  function shippingLabel(p){ return productFreeShipping(p) ? "شحن مجاني" : "+ 70 جنيه شحن منفصلًا · الدفع عند الاستلام"; }
   function cartDocumentedProfit(){
     var t = 0;
     for(var k in cart){ var p = byId(parseInt(k,10)); if(p) t += documentedProfit(p) * cart[k]; }
@@ -1219,7 +1252,7 @@ var PRODUCTS=(window.__P||[]).filter(function(p){
     if(disc) badges += '<span class="bdg bdg-disc">خصم '+disc+'٪</span>';
     if(p.nw && SHOW_NEW) badges += '<span class="bdg bdg-new">جديد</span>';
     badges += '<span class="bdg bdg-confirm">التوفر يُؤكَّد قبل الشحن</span>';
-    var ph = (n ? '<img data-lazy="'+p.id+'" src="'+IMG_PH+'" alt="'+esc(p.name)+'" />' : IMG_ICON)
+    var ph = (n ? '<img data-lazy="'+p.id+'" src="'+IMG_PH+'" alt="'+esc(p.name)+'" loading="lazy" decoding="async" />' : IMG_ICON)
       + (badges ? '<span class="bdgs">'+badges+'</span>' : "")
       + (n > 1 ? '<span class="pcount">'+CAM_ICON+' '+n+' صور</span>' : "");
     return '<article class="card">'
@@ -1231,11 +1264,11 @@ var PRODUCTS=(window.__P||[]).filter(function(p){
       + '<div style="font-size:.78rem;color:var(--ink2)">'+shippingLabel(p)+'</div>'
       + '<div class="avail-note">التوفر يُؤكَّد على واتساب قبل الشحن</div>'
       + (disc?'<div class="saved-line">وفّرت '+fmt(p.old-p.price)+'</div>':"")
-      + '<button class="add-btn" data-add="'+p.id+'" aria-label="أضف '+esc(p.name)+' إلى السلة">أضف إلى السلة</button>'
+      + '<button class="order-btn" data-order="'+p.id+'" aria-label="اطلب '+esc(p.name)+' من الموقع">اطلب من الموقع</button>'
       + '</div></article>';
   }
 
-  var BATCH = 60;
+  var BATCH = 24;
   var curList = [];
   var renderedCount = 0;
   function appendBatch(){
@@ -1374,6 +1407,12 @@ var PRODUCTS=(window.__P||[]).filter(function(p){
   function openCart(){ drawer.classList.add("show"); overlay.classList.add("show"); syncScrollLock(); observeLazy(); }
   function closeCart(){ drawer.classList.remove("show"); overlay.classList.remove("show"); syncScrollLock(); }
   document.getElementById("openCart").addEventListener("click", openCart);
+  document.addEventListener("click", function(e){
+    var ob = e.target.closest("[data-order]");
+    if(ob){ addToCart(parseInt(ob.getAttribute("data-order"),10), 1); openCart(); }
+  });
+  var stickyBar = document.getElementById("stickyCartBar");
+  if(stickyBar) stickyBar.addEventListener("click", openCart);
   document.getElementById("closeCart").addEventListener("click", closeCart);
   overlay.addEventListener("click", closeCart);
 
@@ -1437,12 +1476,12 @@ var PRODUCTS=(window.__P||[]).filter(function(p){
     pBody.innerHTML = galleryHTML(p)
       + '<button type="button" class="cat-link-btn" data-cat-link="'+esc(p.cat)+'">'+esc(p.cat)+'</button>'
       + '<h3 style="margin-top:4px">'+esc(p.name)+'</h3>'
-      + (p.desc ? '<p style="color:var(--ink2);margin:6px 0">'+esc(p.desc)+'</p>' : '<p style="color:var(--ink2);margin:6px 0">منتج من تشكيلة خدها ستور — والدفع عند الاستلام.</p>')
-      + '<div class="price-row"><span class="price" style="font-size:1.4rem">'+fmt(p.price)+'</span>'+(disc?'<span class="old">'+fmt(p.old)+'</span><span class="bdg bdg-disc" style="position:static">وفّر '+disc+'٪</span>':"")+'</div>'
+      + '<div class="price-top"><div class="price-row"><span class="price" style="font-size:1.4rem">'+fmt(p.price)+'</span>'+(disc?'<span class="old">'+fmt(p.old)+'</span><span class="bdg bdg-disc" style="position:static">وفّر '+disc+'٪</span>':"")+'</div>'
       + (productFreeShipping(p)
           ? '<p style="font-size:.95rem;margin:8px 0 0">السعر '+fmt(p.price)+' — <b>شحن مجاني لهذا المنتج</b> — <b>الإجمالي عند الطلب '+fmt(p.price)+'</b></p>'
-          : '<p style="font-size:.95rem;margin:8px 0 0">السعر '+fmt(p.price)+' + 70 جنيه شحن — <b>الإجمالي عند الطلب '+fmt(p.price + SHIP)+'</b></p>')
-      + '<p style="font-size:.88rem;color:var(--ink2);margin:8px 0 0">الدفع عند الاستلام • التوصيل لباب البيت • تأكيد الطلب على واتساب</p>'
+          : '<p style="font-size:.95rem;margin:8px 0 0">السعر '+fmt(p.price)+' + 70 جنيه شحن منفصلًا — <b>الإجمالي عند الطلب '+fmt(p.price + SHIP)+'</b></p>')
+      + '<p style="font-size:.88rem;color:var(--ink2);margin:8px 0 0">الدفع عند الاستلام • التوصيل لباب البيت خلال 2–5 أيام بعد التأكيد • الطلب من الموقع</p></div>'
+      + (p.desc ? '<p style="color:var(--ink2);margin:6px 0">'+esc(p.desc)+'</p>' : '<p style="color:var(--ink2);margin:6px 0">منتج من تشكيلة خدها ستور — والدفع عند الاستلام.</p>')
       + '<p style="font-size:.9rem;margin:8px 0 0">حالة التوفر: <b>يُؤكَّد على واتساب قبل الشحن</b> — لو المنتج غير متاح هنبلغك قبل أي تنفيذ ومش هتدفع حاجة.</p>'
       + '<div style="margin-top:14px"><h4 style="margin:0 0 6px">تفاصيل المنتج</h4><p style="color:var(--ink2);margin:0">القسم: '+esc(p.cat)+' • كود المنتج: '+p.id+' • عدد الصور: '+(p.imgs?p.imgs.length:0)+'</p>'+(p.desc?'<p style="color:var(--ink2)">'+esc(p.desc)+'</p>':'')+'</div>'
       + '<div style="margin-top:14px"><h4 style="margin:0 0 6px">تقييمات العملاء</h4><p style="color:var(--ink2);margin:0">'+(p.rating?('التقييم: '+esc(p.rating)):'لا توجد تقييمات منشورة لهذا المنتج بعد.')+'</p></div>'
@@ -1489,7 +1528,7 @@ var PRODUCTS=(window.__P||[]).filter(function(p){
         + '<div class="body"><h3><button data-view="'+p.id+'">'+esc(p.name)+'</button></h3>'
         + '<div class="price-row"><span class="price">'+fmt(p.price)+'</span>'+(disc?'<span class="old">'+fmt(p.old)+'</span>':"")+'</div>'
         + '<div style="font-size:.78rem;color:var(--ink2)">'+shippingLabel(p)+'</div>'
-        + '<button class="add-btn" data-add="'+p.id+'">أضف إلى السلة</button></div></article>';
+        + '<button class="order-btn" data-order="'+p.id+'">اطلب من الموقع</button></div></article>';
     }).join("");
     section.hidden = false;
     section.style.display = "";
@@ -1692,7 +1731,7 @@ var PRODUCTS=(window.__P||[]).filter(function(p){
         + '<div class="price-row"><span class="price">'+fmt(p.price)+'</span>'+(discOf(p)?'<span class="old">'+fmt(p.old)+'</span>':"")+'</div>'
         + '<div style="font-size:.78rem;color:var(--ink2)">'+shippingLabel(p)+'</div>'
         + (discOf(p)?'<div class="saved-line">وفّرت '+fmt(p.old-p.price)+'</div>':"")
-        + '<button class="add-btn" data-add="'+p.id+'">أضف إلى السلة</button></div></article>';
+        + '<button class="order-btn" data-order="'+p.id+'">اطلب من الموقع</button></div></article>';
     }).join("");
     document.getElementById("dealsSection").style.display = "";
     observeLazy();
@@ -1732,7 +1771,7 @@ var PRODUCTS=(window.__P||[]).filter(function(p){
         + '<div class="body"><span class="cat">'+esc(p.cat)+'</span><h3><button data-view="'+p.id+'">'+esc(p.name)+'</button></h3>'
         + '<div class="price-row"><span class="price">'+fmt(p.price)+'</span>'+(discOf(p)?'<span class="old">'+fmt(p.old)+'</span>':"")+'</div>'
         + '<div style="font-size:.78rem;color:var(--ink2)">'+shippingLabel(p)+'</div>'
-        + '<button class="add-btn" data-add="'+p.id+'">أضف إلى السلة</button></div></article>';
+        + '<button class="order-btn" data-order="'+p.id+'">اطلب من الموقع</button></div></article>';
     }).join("");
     var section = document.getElementById("recommendedSection");
     section.hidden = false;
