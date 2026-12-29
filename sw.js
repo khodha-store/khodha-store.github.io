@@ -1,7 +1,7 @@
 /* خدها ستور — service worker
    Network-first for HTML so store fixes reach visitors immediately;
    cache-first with background refresh for data and static assets. */
-var CACHE = "khodha-store-v32";
+var CACHE = "khodha-store-v33";
 var SHELL = [
   "./",
   "index.html",
