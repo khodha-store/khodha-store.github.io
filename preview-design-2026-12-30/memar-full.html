@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>معمار للألمونيوم — معاينة تصميم شاملة</title>
+<meta name="description" content="معاينة تصميم لموقع معمار للألمونيوم: واجهات زجاجية، كلادينج، شبابيك وأبواب ألومنيوم، ديكورات وتشطيبات وأعمال إعلانات.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#082f45;--navy2:#0b425f;--sky:#1593c7;--sky2:#e8f5fb;--amber:#f59e0b;--ink:#102a38;--muted:#5b7482;--bg:#f7fafc;--card:#fff;--line:#dbe9f0;--green:#128c4a;--radius:20px;--shadow:0 14px 36px rgba(8,47,69,.12)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Tajawal,system-ui,Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.75}
+h1,h2,h3,.logo{font-family:Cairo,Tajawal,sans-serif;line-height:1.3}a{color:inherit;text-decoration:none}img{max-width:100%}
+.preview{background:var(--amber);color:#231600;text-align:center;font-weight:800;padding:10px 14px;font-size:15px}
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{max-width:1180px;margin:auto;padding:10px 16px;display:flex;align-items:center;gap:14px;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px}.brand img{width:48px;height:48px;object-fit:cover;border-radius:12px;border:1px solid var(--line)}
+.logo{font-weight:900;font-size:21px;color:var(--navy)}.logo small{display:block;font-family:Tajawal;font-weight:700;font-size:12px;color:var(--muted)}
+.links{display:none;gap:20px;font-weight:700;color:var(--navy2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;font-family:Cairo;font-weight:800;border-radius:999px;padding:13px 24px;font-size:16px;transition:.2s}
+.btn:active{transform:scale(.98)}.btn-amber{background:var(--amber);color:#231600;box-shadow:0 8px 20px rgba(245,158,11,.35)}
+.btn-navy{background:var(--navy);color:#fff}.btn-wa{background:var(--green);color:#fff}.btn-ghost{background:#fff;color:var(--navy);border:2px solid var(--line)}
+.wrap{max-width:1180px;margin:auto;padding:0 16px}
+.hero{background:linear-gradient(160deg,#fff 0%,var(--sky2) 100%);overflow:hidden;position:relative}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(21,147,199,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(21,147,199,.07) 1px,transparent 1px);background-size:36px 36px;pointer-events:none}
+.hero-in{position:relative;display:grid;gap:28px;padding:36px 16px 44px;max-width:1180px;margin:auto}
+.eyebrow{display:inline-block;background:#fff;border:1px solid var(--line);color:var(--navy2);font-weight:800;border-radius:999px;padding:6px 14px;font-size:14px}
+h1{font-size:clamp(36px,9vw,64px);font-weight:900;color:var(--navy);margin:16px 0 12px}h1 .hl{color:var(--sky);position:relative;white-space:nowrap}
+.lead{font-size:clamp(17px,4.5vw,21px);color:#33586b;max-width:620px;margin:0 0 22px}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px}.hero-meta{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:18px;color:var(--muted);font-weight:700;font-size:15px}
+.collage{display:grid;grid-template-columns:1.35fr 1fr;grid-template-rows:1fr 1fr;gap:10px;min-height:340px}
+.collage figure{margin:0;border-radius:18px;overflow:hidden;position:relative;box-shadow:var(--shadow)}
+.collage figure:first-child{grid-row:span 2}.collage img{width:100%;height:100%;object-fit:cover;display:block}
+.collage figcaption{position:absolute;inset-inline:0;bottom:0;background:linear-gradient(transparent,rgba(4,32,47,.88));color:#fff;font-weight:800;padding:26px 14px 10px;font-size:15px}
+.stats{background:var(--navy);color:#fff}.stats-in{max-width:1180px;margin:auto;display:grid;grid-template-columns:repeat(2,1fr)}
+.stat{padding:22px 12px;text-align:center;border-inline-start:1px solid rgba(255,255,255,.12)}.stat b{display:block;font-family:Cairo;font-size:clamp(28px,7vw,42px);color:#ffc95c;line-height:1.2}.stat span{color:#cfe6f2;font-weight:700}
+section{padding:52px 0}.sec-head{max-width:720px;margin-bottom:26px}.kicker{color:var(--sky);font-weight:900}
+h2{font-size:clamp(28px,6.5vw,42px);font-weight:900;color:var(--navy);margin:4px 0 8px}.sec-head p{color:var(--muted);margin:0;font-size:17px}
+.svc-grid{display:grid;gap:16px}.svc{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:0 6px 20px rgba(8,47,69,.06)}
+.svc img{width:100%;height:170px;object-fit:cover;display:block}.svc-body{padding:18px}.svc h3{margin:0 0 6px;font-size:21px;color:var(--navy)}.svc p{margin:0;color:var(--muted)}
+.svc a{display:inline-block;margin-top:12px;font-weight:900;color:var(--sky)}
+.why{background:#fff;border-block:1px solid var(--line)}.steps{display:grid;gap:14px}
+.step{display:flex;gap:14px;background:var(--sky2);border-radius:16px;padding:18px}.step .n{flex:0 0 46px;height:46px;border-radius:50%;background:var(--navy);color:#ffc95c;font-family:Cairo;font-weight:900;font-size:20px;display:grid;place-items:center}
+.step h3{margin:2px 0 4px;color:var(--navy);font-size:19px}.step p{margin:0;color:#3d5f72}
+.feat-grid{display:grid;gap:16px}.feat{border-radius:var(--radius);overflow:hidden;position:relative;min-height:250px;box-shadow:var(--shadow)}
+.feat img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.feat div{position:absolute;inset-inline:0;bottom:0;padding:44px 18px 16px;background:linear-gradient(transparent,rgba(4,32,47,.92));color:#fff}
+.feat h3{margin:0;font-size:20px}.feat p{margin:2px 0 0;color:#cfe6f2;font-weight:700}
+.searchbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.searchbar input{flex:1;min-width:220px;padding:14px 18px;border:2px solid var(--line);border-radius:999px;font-family:inherit;font-size:16px;background:#fff}
+.searchbar input:focus{outline:2px solid var(--sky);border-color:transparent}
+.proj-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.proj-btn{width:100%;padding:0;border:1px solid var(--line);background:#fff;border-radius:16px;overflow:hidden;cursor:pointer;text-align:right;font-family:inherit;box-shadow:0 4px 14px rgba(8,47,69,.05)}
+.proj-btn img{width:100%;height:130px;object-fit:cover;display:block}
+.proj-info{display:block;padding:10px 12px}.proj-info b{display:block;color:var(--navy);font-size:15px;line-height:1.5;min-height:44px}.proj-info small{color:var(--sky);font-weight:800}
+.more-wrap{text-align:center;margin-top:22px}
+.quote-sec{background:linear-gradient(150deg,var(--navy),var(--navy2));color:#fff}
+.quote-sec h2{color:#fff}.quote-sec .sec-head p{color:#cfe6f2}
+.quote-grid{display:grid;gap:20px}.qcard{background:#fff;color:var(--ink);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+.qcard label{display:block;font-weight:800;color:var(--navy);margin:14px 0 6px}
+.qcard select,.qcard input,.qcard textarea{width:100%;padding:13px 14px;border:2px solid var(--line);border-radius:12px;font-family:inherit;font-size:16px;background:#fff}
+.qcard .btn{width:100%;margin-top:18px}
+.qside{display:grid;gap:14px;align-content:start}.qside .box{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:18px}
+.qside h3{margin:0 0 6px;color:#ffc95c}.qside p{margin:0;color:#e3f1f8}
+.expat{background:#fff3d6;border:1px solid #f3d488;border-radius:var(--radius);padding:26px;display:grid;gap:14px}
+.expat h2{font-size:clamp(24px,6vw,34px)}.expat p{margin:0;color:#5c4a12;font-size:17px}
+.contact-grid{display:grid;gap:14px}.contact{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px}
+.contact h3{margin:0 0 6px;color:var(--navy)}.contact p{margin:0;color:var(--muted)}.contact a{font-weight:900;color:var(--sky);word-break:break-all}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:10px}
+.faq summary{font-family:Cairo;font-weight:800;color:var(--navy);cursor:pointer;font-size:17px}.faq p{color:var(--muted);margin:8px 0 0}
+footer{background:#05202f;color:#b9d4e2;padding:34px 0 110px}footer .logo{color:#fff}footer a{color:#ffc95c;font-weight:800}
+.bottombar{position:fixed;bottom:0;inset-inline:0;z-index:60;background:rgba(255,255,255,.97);border-top:1px solid var(--line);padding:10px 14px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+dialog{border:0;border-radius:20px;padding:0;max-width:min(92vw,640px);width:100%;box-shadow:var(--shadow)}
+dialog::backdrop{background:rgba(4,32,47,.7)}dialog img{width:100%;max-height:55vh;object-fit:cover;display:block}
+.dlg-body{padding:20px}.dlg-body h3{margin:0 0 6px;color:var(--navy);font-size:22px}.dlg-body p{color:var(--muted);margin:0 0 16px}
+.dlg-actions{display:flex;gap:10px;flex-wrap:wrap}
+@media(min-width:760px){
+.links{display:flex}.hero-in{grid-template-columns:1.05fr .95fr;align-items:center;padding-top:56px;padding-bottom:64px}
+.stats-in{grid-template-columns:repeat(4,1fr)}.svc-grid{grid-template-columns:repeat(3,1fr)}.steps{grid-template-columns:repeat(4,1fr)}
+.feat-grid{grid-template-columns:repeat(3,1fr)}.proj-grid{grid-template-columns:repeat(4,1fr)}.proj-btn img{height:160px}
+.quote-grid{grid-template-columns:1.1fr .9fr}.contact-grid{grid-template-columns:repeat(3,1fr)}.expat{grid-template-columns:1fr auto;align-items:center}
+.bottombar{display:none}footer{padding-bottom:34px}}
+</style></head><body>
+<div class="preview">معاينة تصميم فقط — لم تُطبق على الموقع الحي</div>
+<header><nav class="nav">
+<a class="brand" href="#top"><img src="https://memaraluminum.github.io/logo.jpg" alt="شعار معمار للألمونيوم"><span class="logo">معمار للألمونيوم<small>ديكور وتشطيبات · واجهات · كلادينج</small></span></a>
+<div class="links"><a href="#services">خدماتنا</a><a href="#projects">مشاريعنا</a><a href="#quote">عرض سعر</a><a href="#contact">تواصل</a></div>
+<a class="btn btn-amber" href="#quote">اطلب عرض سعر</a>
+</nav></header>
+
+<main id="top">
+<div class="hero"><div class="hero-in">
+<div>
+<span class="eyebrow">الخصوص — محافظة القليوبية · السبت–الخميس ٩ صباحًا–٦ مساءً</span>
+<h1>واجهة مشروعك<br>تستاهل <span class="hl">شغل معمار</span></h1>
+<p class="lead">ورشة متخصصة في أعمال الألومنيوم والديكور والتشطيبات: واجهات زجاجية، كلادينج، شبابيك وأبواب ألومنيوم، وأعمال إعلانات — تنفيذ دقيق وتشطيب نظيف من أول مقاس لحد التسليم.</p>
+<div class="hero-ctas">
+<a class="btn btn-amber" href="#quote">اطلب عرض سعر</a>
+<a class="btn btn-wa" href="https://wa.me/201124988697">واتساب 01124988697</a>
+<a class="btn btn-ghost" href="#projects">شوف مشاريعنا</a>
+</div>
+<div class="hero-meta"><span>✓ رفع مقاسات دقيق قبل التصنيع</span><span>✓ خامات معتمدة</span><span>✓ تركيب وتشطيب نظيف</span></div>
+</div>
+<div class="collage">
+<figure><img src="https://memaraluminum.github.io/assets/projects/p01/001.webp" alt="بوابة مطار العاصمة الدولي"><figcaption>بوابة مطار العاصمة الدولي</figcaption></figure>
+<figure><img src="https://memaraluminum.github.io/assets/projects/p02/001.webp" alt="مول سكاي دجلة بالعاشر من رمضان"><figcaption>مول سكاي دجلة</figcaption></figure>
+<figure><img src="https://memaraluminum.github.io/assets/projects/p11/001.webp" alt="كاسكادا بلازا بالتجمع"><figcaption>كاسكادا بلازا بالتجمع</figcaption></figure>
+</div>
+</div></div>
+
+<div class="stats"><div class="stats-in">
+<div class="stat"><b>٧٢</b><span>مشروعًا منفذًا</span></div>
+<div class="stat"><b>١٠٦٩</b><span>صورة من شغلنا الحقيقي</span></div>
+<div class="stat"><b>٦</b><span>خدمات أساسية</span></div>
+<div class="stat"><b>٩–٦</b><span>السبت–الخميس · الجمعة إجازة</span></div>
+</div></div>
+
+<section id="services"><div class="wrap">
+<div class="sec-head"><span class="kicker">خدماتنا</span><h2>كل اللي مشروعك محتاجه… في مكان واحد</h2><p>ست خدمات أساسية بننفذها بخامات معتمدة وفريق فاهم شغله — للبيوت والمحلات والشركات.</p></div>
+<div class="svc-grid">
+<article class="svc"><img loading="lazy" src="https://memaraluminum.github.io/assets/projects/p56/001.webp" alt="توريد وتركيب أعمال الأبواب والشبابيك الألومنيوم"><div class="svc-body"><h3>شبابيك وأبواب ألومنيوم</h3><p>تصنيع وتركيب بقطاعات قوية وعزل جيد للصوت والتراب، بمقاسات مضبوطة على مكانك بالظبط.</p><a href="#quote">اطلب عرض سعر ←</a></div></article>
+<article class="svc"><img loading="lazy" src="https://memaraluminum.github.io/assets/projects/p57/001.webp" alt="عمارة سكنية بالتجمع الخامس"><div class="svc-body"><h3>أبواب وشبابيك داخلية</h3><p>أبواب وشبابيك ألومنيوم داخلية بقطاعاتها، بمقاسات مضبوطة وتشطيب نظيف يناسب البيت والمكتب.</p><a href="#quote">اطلب عرض سعر ←</a></div></article>
+<article class="svc"><img loading="lazy" src="https://memaraluminum.github.io/assets/projects/p11/001.webp" alt="كاسكادا بلازا بالتجمع"><div class="svc-body"><h3>واجهات زجاجية</h3><p>للمحلات والمباني الإدارية بإطارات ألومنيوم متينة وزجاج آمن، بشكل عصري يليق بنشاطك.</p><a href="#quote">اطلب عرض سعر ←</a></div></article>
+<article class="svc"><img loading="lazy" src="https://memaraluminum.github.io/assets/projects/p07/001.webp" alt="واجهة كلادينج إماراتي بشارع الجمهورية برمسيس"><div class="svc-body"><h3>كلادينج</h3><p>تكسية واجهات بألواح كلادينج بألوان وتشطيبات متعددة، حماية من عوامل الجو ومظهر ثابت لسنين.</p><a href="#quote">اطلب عرض سعر ←</a></div></article>
+<article class="svc"><img loading="lazy" src="https://memaraluminum.github.io/assets/projects/p17/001.webp" alt="كافيه كوكب الشرق بحدائق القبة"><div class="svc-body"><h3>ديكورات وتشطيبات</h3><p>أعمال ديكور وتشطيبات داخلية وخارجية تكمل شكل المكان، من الفكرة والتنفيذ لحد آخر لمسة.</p><a href="#quote">اطلب عرض سعر ←</a></div></article>
+<article class="svc"><img loading="lazy" src="https://memaraluminum.github.io/assets/projects/p29/001.webp" alt="يافطة كلادينج إماراتي برمسيس"><div class="svc-body"><h3>أعمال إعلانات</h3><p>لافتات وواجهات إعلانية للمحلات والأنشطة التجارية بخامات تتحمل الشمس والمطر وتفضل واضحة.</p><a href="#quote">اطلب عرض سعر ←</a></div></article>
+</div></div></section>
+
+<section class="why"><div class="wrap">
+<div class="sec-head"><span class="kicker">طريقة شغلنا</span><h2>شغل ورشة… بمعايير مصنع</h2><p>سواء شغلانة بيت صغيرة أو واجهة محل كاملة، التعامل واحد: مقاس صح، خامة واضحة، وتنفيذ يلتزم بالاتفاق.</p></div>
+<div class="steps">
+<div class="step"><span class="n">١</span><div><h3>رفع المقاسات</h3><p>مقاسات دقيقة قبل التصنيع عشان الشغل يطلع مضبوط على مكانك.</p></div></div>
+<div class="step"><span class="n">٢</span><div><h3>خامة واضحة</h3><p>قطاعات وخامات معتمدة تتحمل الاستخدام اليومي، ومتفق عليها من الأول.</p></div></div>
+<div class="step"><span class="n">٣</span><div><h3>تصنيع وتركيب</h3><p>تنفيذ وتركيب نظيف بفريق فاهم شغله، من أول قطعة لحد آخر لمسة.</p></div></div>
+<div class="step"><span class="n">٤</span><div><h3>تسليم بالاتفاق</h3><p>التزام بمواعيد التسليم وتشطيب نظيف يليق بمشروعك.</p></div></div>
+</div></div></section>
+
+<section><div class="wrap">
+<div class="sec-head"><span class="kicker">مشاريع مميزة</span><h2>من أكبر شغلنا على الطبيعة</h2><p>صور حقيقية من تنفيذنا الفعلي — مش صور جاهزة من الإنترنت.</p></div>
+<div class="feat-grid"><article class="feat"><img loading="lazy" src="https://memaraluminum.github.io/assets/projects/p01/001.webp" alt="بوابة مطار العاصمة الدولي"><div><h3>بوابة مطار العاصمة الدولي</h3><p>75 صورة موثقة من شغلنا</p></div></article>
+<article class="feat"><img loading="lazy" src="https://memaraluminum.github.io/assets/projects/p02/001.webp" alt="مول سكاي دجلة بالعاشر من رمضان"><div><h3>مول سكاي دجلة بالعاشر من رمضان</h3><p>47 صورة موثقة من شغلنا</p></div></article>
+<article class="feat"><img loading="lazy" src="https://memaraluminum.github.io/assets/projects/p07/001.webp" alt="واجهة كلادينج إماراتي بشارع الجمهورية برمسيس أمام توكيل APT"><div><h3>واجهة كلادينج إماراتي بشارع الجمهورية برمسيس أمام توكيل APT</h3><p>56 صورة موثقة من شغلنا</p></div></article>
+<article class="feat"><img loading="lazy" src="https://memaraluminum.github.io/assets/projects/p11/001.webp" alt="كاسكادا بلازا بالتجمع"><div><h3>كاسكادا بلازا بالتجمع</h3><p>14 صورة موثقة من شغلنا</p></div></article>
+<article class="feat"><img loading="lazy" src="https://memaraluminum.github.io/assets/projects/p17/001.webp" alt="كافيه كوكب الشرق بحدائق القبة"><div><h3>كافيه كوكب الشرق بحدائق القبة</h3><p>22 صورة موثقة من شغلنا</p></div></article>
+<article class="feat"><img loading="lazy" src="https://memaraluminum.github.io/assets/projects/p29/001.webp" alt="يافطة كلادينج إماراتي برمسيس - شركة خدمات أمن صناعي"><div><h3>يافطة كلادينج إماراتي برمسيس - شركة خدمات أمن صناعي</h3><p>37 صورة موثقة من شغلنا</p></div></article>
+</div>
+</div></section>
+
+<section id="projects" style="padding-top:0"><div class="wrap">
+<div class="sec-head"><span class="kicker">من مشاريعنا</span><h2>٧٢ مشروعًا… و١٠٦٩ صورة بتتكلم عننا</h2><p>ابحث باسم المشروع أو المكان، واضغط أي مشروع عشان تشوف صورته وتطلب شغل زيه.</p></div>
+<div class="searchbar"><input id="proj-search" type="search" placeholder="ابحث عن مشروع أو مكان… مثال: التجمع، رمسيس، مول" aria-label="بحث المشاريع"></div>
+<div class="proj-grid" id="proj-grid"><article class="proj" data-title="بوابة مطار العاصمة الدولي"><button type="button" class="proj-btn" data-name="بوابة مطار العاصمة الدولي" data-count="75" data-img="https://memaraluminum.github.io/assets/projects/p01/001.webp"><img loading="lazy" src="https://memaraluminum.github.io/assets/projects/p01/001.webp" alt="بوابة مطار العاصمة الدولي"><span class="proj-info"><b>بوابة مطار العاصمة الدولي</b><small>75 صورة من التنفيذ</small></span></button></article>
+<article class="proj" data-title="مول سكاي دجلة بالعاشر من رمضان"><button type="button" class="proj-btn" data-name="مول سكاي دجلة بالعاشر من رمضان" data-count="47" data-img="https://memaraluminum.github.io/assets/projects/p02/001.webp"><img loading="lazy" src="https://memaraluminum.github.io/assets/projects/p02/001.webp" alt="مول سكاي دجلة بالعاشر من رمضان"><span class="proj-info"><b>مول سكاي دجلة بالعاشر من رمضان</b><small>47 صورة من التنفيذ</small></span></button></article>
+<article class="proj" data-title="مديرية أمن أسيوط بمحافظة أسيوط"><button type="button" class="proj-btn" data-name="مديرية أمن أسيوط بمحافظة أسيوط" data-count="45" data-img="https://memaraluminum.github.io/assets/projects/p03/001.webp"><img loading="lazy" src="https://memaraluminum.github.io/assets/projects/p03/001.webp" alt="مديرية أمن أسيوط بمحافظة أسيوط"><span class="proj-info"><b>مديرية أمن أسيوط بمحافظة أسيوط</b><small>45 صورة من التنفيذ</small></span></button></article>
+<article class="proj" data-title="مطعم كفر عبده"><button type="button" class="proj-btn" data-name="مطعم كفر عبده" data-count="53" data-img="https://memaraluminum.github.io/assets/projects/p04/001.webp"><img loading="lazy" src="https://memaraluminum.github.io/assets/projects/p04/001.webp" alt="مطعم كفر عبده"><span class="proj-info"><b>مطعم كفر عبده</b><small>53 صورة من التنفيذ</small></span></button></article>
+<article class="proj" data-title="المطبعة بالحي الحادي عشر بمدينة 6 أكتوبر"><button type="button" class="proj-btn" data-name="المطبعة بالحي الحادي عشر بمدينة 6 أكتوبر" data-count="39" data-img="https://memaraluminum.github.io/assets/projects/p05/001.webp"><img loading="lazy" src="https://memaraluminum.github.io/assets/projects/p05/001.webp" alt="المطبعة بالحي الحادي عشر بمدينة 6 أكتوبر"><span class="proj-info"><b>المطبعة بالحي الحادي عشر بمدينة 6 أكتوبر</b><small>39 صورة من التنفيذ</small></span></button></article>
+<article class="proj" data-title="واجهة مبنى حمامات السباحة بالنادي الأهلي بمدينة نصر"><button type="button" class="proj-btn" data-name="واجهة مبنى حمامات السباحة بالنادي الأهلي بمدينة نصر" data-count="26" data-img="https://memaraluminum.github.io/assets/projects/p06/001.webp"><img loading="lazy" src="https://memaraluminum.github.io/assets/projects/p06/001.webp" alt="واجهة مبنى حمامات السباحة بالنادي الأهلي بمدينة نصر"><span class="proj-info"><b>واجهة مبنى حمامات السباحة بالنادي الأهلي بمدينة نصر</b><small>26 صورة من التنفيذ</small></span></button></article>
+<article class="proj" data-title="واجهة كلادينج إماراتي بشارع الجمهورية برمسيس أمام توكيل APT"><button type="button" class="proj-btn" data-name="واجهة كلادينج إماراتي بشارع الجمهورية برمسيس أمام توكيل APT" data-count="56" data-img="https://memaraluminum.github.io/assets/projects/p07/001.webp"><img loading="lazy" src="https://memaraluminum.github.io/assets/projects/p07/001.webp" alt="واجهة كلادينج إماراتي بشارع الجمهورية برمسيس أمام توكيل APT"><span class="proj-info"><b>واجهة كلادينج إماراتي بشارع الجمهورية برمسيس أمام توكيل APT</b><small>56 صورة من التنفيذ</small></span></button></article>
+<article class="proj" data-title="كابينة صراف بنك التعمير والإسكان بمدينة العبور الحي الثاني"><button type="button" class="proj-btn" data-name="كابينة صراف بنك التعمير والإسكان بمدينة العبور الحي الثاني" data-count="33" data-img="https://memaraluminum.github.io/assets/projects/p08/001.webp"><img loading="lazy" src="https://memaraluminum.github.io/assets/projects/p08/001.webp" alt="كابينة صراف بنك التعمير والإسكان بمدينة العبور الحي الثاني"><span class="proj-info"><b>كابينة صراف بنك التعمير والإسكان بمدينة العبور الحي الثاني</b><small>33 صورة من التنفيذ</small></span></button></article>
+<article class="proj" data-title="سنتر الأستاذ داخل جامعة الأزهر"><button type="button" class="proj-btn" data-name="سنتر الأستاذ داخل جامعة الأزهر" data-count="22" data-img="https://memaraluminum.github.io/assets/projects/p09/001.webp"><img loading="lazy" src="https://memaraluminum.github.io/assets/projects/p09/001.webp" alt="سنتر الأستاذ داخل جامعة الأزهر"><span class="proj-info"><b>سنتر الأستاذ داخل جامعة الأزهر</b><small>22 صورة من التنفيذ</small></span></button></article>
+<article class="proj" data-title="مول تجاري بمحافظة المنيا الجديدة"><button type="button" class="proj-btn" data-name="مول تجاري بمحافظة المنيا الجديدة" data-count="15" data-img="https://memaraluminum.github.io/assets/projects/p10/001.webp"><img loading="lazy" src="https://memaraluminum.github.io/assets/projects/p10/001.webp" alt="مول تجاري بمحافظة المنيا الجديدة"><span class="proj-info"><b>مول تجاري بمحافظة المنيا الجديدة</b><small>15 صورة من التنفيذ</small></span></button></article>
+<article class="proj" data-title="كاسكادا بلازا بالتجمع"><button type="button" class="proj-btn" data-name="كاسكادا بلازا بالتجمع" data-count="14" data-img="https://memaraluminum.github.io/assets/projects/p11/001.webp"><img loading="lazy" src="https://memaraluminum.github.io/assets/projects/p11/001.webp" alt="كاسكادا بلازا بالتجمع"><span class="proj-info"><b>كاسكادا بلازا بالتجمع</b><small>14 صورة من التنفيذ</small></span></button></article>
+<article class="proj" data-title="استاد كرة القدم بالكيان العسكري بالعاصمة الإدارية"><button type="button" class="proj-btn" data-name="استاد كرة القدم بالكيان العسكري بالعاصمة الإدارية" data-count="11" data-img="https://memaraluminum.github.io/assets/projects/p12/001.webp"><img loading="lazy" src="https://memaraluminum.github.io/assets/projects/p12/001.webp" alt="استاد كرة القدم بالكيان العسكري بالعاصمة الإدارية"><span class="proj-info"><b>استاد كرة القدم بالكيان العسكري بالعاصمة الإدارية</b><small>11 صورة من التنفيذ</small></span></button></article>
+<article class="proj" data-title="عدة محلات تجارية أسفل كوبري بالتجمع الخامس"><button type="button" class="proj-btn" data-name="عدة محلات تجارية أسفل كوبري بالتجمع الخامس" data-count="11" data-img="https://memaraluminum.github.io/assets/projects/p13/001.webp"><img loading="lazy" src="https://memaraluminum.github.io/assets/projects/p13/001.webp" alt="عدة محلات تجارية أسفل كوبري بالتجمع الخامس"><span class="proj-info"><b>عدة محلات تجارية أسفل كوبري بالتجمع الخامس</b><small>11 صورة من التنفيذ</small></span></button></article>
+<article class="proj" data-title="محطة وقود طريق العلمين"><button type="button" class="proj-btn" data-name="محطة وقود طريق العلمين" data-count="8" data-img="https://memaraluminum.github.io/assets/projects/p14/001.webp"><img loading="lazy" src="https://memaraluminum.github.io/assets/projects/p14/001.webp" alt="محطة وقود طريق العلمين"><span class="proj-info"><b>محطة وقود طريق العلمين</b><small>8 صورة من التنفيذ</small></span></button></article>
+<article class="proj" data-title="مول تجاري بالتجمع الأول - تجاليد كلادينج"><button type="button" class="proj-btn" data-name="مول تجاري بالتجمع الأول - تجاليد كلادينج" data-count="6" data-img="https://memaraluminum.github.io/assets/projects/p15/001.webp"><img loading="lazy" src="https://memaraluminum.github.io/assets/projects/p15/001.webp" alt="مول تجاري بالتجمع الأول - تجاليد كلادينج"><span class="proj-info"><b>مول تجاري بالتجمع الأول - تجاليد كلادينج</b><small>6 صورة من التنفيذ</small></span></button></article>
+<article class="proj" data-title="مطار سفنكس الدولي"><button type="button" class="proj-btn" data-name="مطار سفنكس الدولي" data-count="4" data-img="https://memaraluminum.github.io/assets/projects/p16/001.webp"><img loading="lazy" src="https://memaraluminum.github.io/assets/projects/p16/001.webp" alt="مطار سفنكس الدولي"><span class="proj-info"><b>مطار سفنكس الدولي</b><small>4 صورة من التنفيذ</small></span></button></article>
+<article class="proj" data-title="كافيه كوكب الشرق بحدائق القبة"><button type="button" class="proj-btn" data-name="كافيه كوكب الشرق بحدائق القبة" data-count="22" data-img="https://memaraluminum.github.io/assets/projects/p17/001.webp"><img loading="lazy" src="https://memaraluminum.github.io/assets/projects/p17/001.webp" alt="كافيه كوكب الشرق بحدائق القبة"><span class="proj-info"><b>كافيه كوكب الشرق بحدائق القبة</b><small>22 صورة من التنفيذ</small></span></button></article>
+<article class="proj" data-title="حلواني راسبيري بموقف العمارة ببشتيل"><button type="button" class="proj-btn" data-name="حلواني راسبيري بموقف العمارة ببشتيل" data-count="9" data-img="https://memaraluminum.github.io/assets/projects/p18/001.webp"><img loading="lazy" src="https://memaraluminum.github.io/assets/projects/p18/001.webp" alt="حلواني راسبيري بموقف العمارة ببشتيل"><span class="proj-info"><b>حلواني راسبيري بموقف العمارة ببشتيل</b><small>9 صورة من التنفيذ</small></span></button></article>
+<article class="proj" data-title="مطعم الفاروق للمأكولات البحرية بمحافظة سوهاج"><button type="button" class="proj-btn" data-name="مطعم الفاروق للمأكولات البحرية بمحافظة سوهاج" data-count="6" data-img="https://memaraluminum.github.io/assets/projects/p19/001.webp"><img loading="lazy" src="https://memaraluminum.github.io/assets/projects/p19/001.webp" alt="مطعم الفاروق للمأكولات البحرية بمحافظة سوهاج"><span class="proj-info"><b>مطعم الفاروق للمأكولات البحرية بمحافظة سوهاج</b><small>6 صورة من التنفيذ</small></span></button></article>
+<article class="proj" data-title="أوناتي إيجيبت ترافيل بعمارات طيبة بالمعادي"><button type="button" class="proj-btn" data-name="أوناتي إيجيبت ترافيل بعمارات طيبة بالمعادي" data-count="19" data-img="https://memaraluminum.github.io/assets/projects/p20/001.webp"><img loading="lazy" src="https://memaraluminum.github.io/assets/projects/p20/001.webp" alt="أوناتي إيجيبت ترافيل بعمارات طيبة بالمعادي"><span class="proj-info"><b>أوناتي إيجيبت ترافيل بعمارات طيبة بالمعادي</b><small>19 صورة من التنفيذ</small></span></button></article>
+<article class="proj" data-title="مؤسسة المستشار أسامة الشيمي للمحاماة والاستشارات القانونية بشارع التروللي بعين شمس"><button type="button" class="proj-btn" data-name="مؤسسة المستشار أسامة الشيمي للمحاماة والاستشارات القانونية بشارع التروللي بعين شمس" data-count="17" data-img="https://memaraluminum.github.io/assets/projects/p21/001.webp"><img loading="lazy" src="https://memaraluminum.github.io/assets/projects/p21/001.webp" alt="مؤسسة المستشار أسامة الشيمي للمحاماة والاستشارات القانونية بشارع التروللي بعين شمس"><span class="proj-info"><b>مؤسسة المستشار أسامة الشيمي للمحاماة والاستشارات القانونية بشارع التروللي بعين شمس</b><small>17 صورة من التنفيذ</small></span></button></article>
+<article class="proj" data-title="البنك الزراعي المصري فرع قرية العصلوجي ببلبيس"><button type="button" class="proj-btn" data-name="البنك الزراعي المصري فرع قرية العصلوجي ببلبيس" data-count="21" data-img="https://memaraluminum.github.io/assets/projects/p22/001.webp"><img loading="lazy" src="https://memaraluminum.github.io/assets/projects/p22/001.webp" alt="البنك الزراعي المصري فرع قرية العصلوجي ببلبيس"><span class="proj-info"><b>البنك الزراعي المصري فرع قرية العصلوجي ببلبيس</b><small>21 صورة من التنفيذ</small></span></button></article>
+<article class="proj" data-title="عينة مبدئية لواجهة مبنى هيئة الطاقة الشمسية بمدينة نصر"><button type="button" class="proj-btn" data-name="عينة مبدئية لواجهة مبنى هيئة الطاقة الشمسية بمدينة نصر" data-count="14" data-img="https://memaraluminum.github.io/assets/projects/p23/001.webp"><img loading="lazy" src="https://memaraluminum.github.io/assets/projects/p23/001.webp" alt="عينة مبدئية لواجهة مبنى هيئة الطاقة الشمسية بمدينة نصر"><span class="proj-info"><b>عينة مبدئية لواجهة مبنى هيئة الطاقة الشمسية بمدينة نصر</b><small>14 صورة من التنفيذ</small></span></button></article>
+<article class="proj" data-title="حضانة رينبو بعبور الشباب الحي الثامن"><button type="button" class="proj-btn" data-name="حضانة رينبو بعبور الشباب الحي الثامن" data-count="11" data-img="https://memaraluminum.github.io/assets/projects/p24/001.webp"><img loading="lazy" src="https://memaraluminum.github.io/assets/projects/p24/001.webp" alt="حضانة رينبو بعبور الشباب الحي الثامن"><span class="proj-info"><b>حضانة رينبو بعبور الشباب الحي الثامن</b><small>11 صورة من التنفيذ</small></span></button></article>
+<article class="proj" data-title="البنك الزراعي المصري — فرع قرية قلهانة بمحافظة الفيوم"><button type="button" class="proj-btn" data-name="البنك الزراعي المصري — فرع قرية قلهانة بمحافظة الفيوم" data-count="11" data-img="https://memaraluminum.github.io/assets/projects/p25/001.webp"><img loading="lazy" src="https://memaraluminum.github.io/assets/projects/p25/001.webp" alt="البنك الزراعي المصري — فرع قرية قلهانة بمحافظة الفيوم"><span class="proj-info"><b>البنك الزراعي المصري — فرع قرية قلهانة بمحافظة الفيوم</b><small>11 صورة من التنفيذ</small></span></button></article>
+<article class="proj" data-title="البنك الزراعي المصري — قرية زاوية الناعورة (نادر) بمحافظة المنوفية"><button type="button" class="proj-btn" data-name="البنك الزراعي المصري — قرية زاوية الناعورة (نادر) بمحافظة المنوفية" data-count="8" data-img="https://memaraluminum.github.io/assets/projects/p26/001.webp"><img loading="lazy" src="https://memaraluminum.github.io/assets/projects/p26/001.webp" alt="البنك الزراعي المصري — قرية زاوية الناعورة (نادر) بمحافظة المنوفية"><span class="proj-info"><b>البنك الزراعي المصري — قرية زاوية الناعورة (نادر) بمحافظة المنوفية</b><small>8 صورة من التنفيذ</small></span></button></article>
+<article class="proj" data-title="واجهة مستشفى حميات الغردقة"><button type="button" class="proj-btn" data-name="واجهة مستشفى حميات الغردقة" data-count="5" data-img="https://memaraluminum.github.io/assets/projects/p27/001.webp"><img loading="lazy" src="https://memaraluminum.github.io/assets/projects/p27/001.webp" alt="واجهة مستشفى حميات الغردقة"><span class="proj-info"><b>واجهة مستشفى حميات الغردقة</b><small>5 صورة من التنفيذ</small></span></button></article>
+<article class="proj" data-title="المستشفى البيطري الألماني بالحجاز بجانب المستشفى الوطني للعيون"><button type="button" class="proj-btn" data-name="المستشفى البيطري الألماني بالحجاز بجانب المستشفى الوطني للعيون" data-count="4" data-img="https://memaraluminum.github.io/assets/projects/p28/001.webp"><img loading="lazy" src="https://memaraluminum.github.io/assets/projects/p28/001.webp" alt="المستشفى البيطري الألماني بالحجاز بجانب المستشفى الوطني للعيون"><span class="proj-info"><b>المستشفى البيطري الألماني بالحجاز بجانب المستشفى الوطني للعيون</b><small>4 صورة من التنفيذ</small></span></button></article>
+<article class="proj" data-title="يافطة كلادينج إماراتي برمسيس - شركة خدمات أمن صناعي"><button type="button" class="proj-btn" data-name="يافطة كلادينج إماراتي برمسيس - شركة خدمات أمن صناعي" data-count="37" data-img="https://memaraluminum.github.io/assets/projects/p29/001.webp"><img loading="lazy" src="https://memaraluminum.github.io/assets/projects/p29/001.webp" alt="يافطة كلادينج إماراتي برمسيس - شركة خدمات أمن صناعي"><span class="proj-info"><b>يافطة كلادينج إماراتي برمسيس - شركة خدمات أمن صناعي</b><small>37 صورة من التنفيذ</small></span></button></article>
+<article class="proj" data-title="شلبي مأمون للدعاية والإعلان بمسلسل التلفزيوني شرق الدلتا"><button type="button" class="proj-btn" data-name="شلبي مأمون للدعاية والإعلان بمسلسل التلفزيوني شرق الدلتا" data-count="25" data-img="https://memaraluminum.github.io/assets/projects/p30/001.webp"><img loading="lazy" src="https://memaraluminum.github.io/assets/projects/p30/001.webp" alt="شلبي مأمون للدعاية والإعلان بمسلسل التلفزيوني شرق الدلتا"><span class="proj-info"><b>شلبي مأمون للدعاية والإعلان بمسلسل التلفزيوني شرق الدلتا</b><small>25 صورة من التنفيذ</small></span></button></article>
+<article class="proj" data-title="يافطة كلادينج بسوق خضار 6 أكتوبر"><button type="button" class="proj-btn" data-name="يافطة كلادينج بسوق خضار 6 أكتوبر" data-count="16" data-img="https://memaraluminum.github.io/assets/projects/p31/001.webp"><img loading="lazy" src="https://memaraluminum.github.io/assets/projects/p31/001.webp" alt="يافطة كلادينج بسوق خضار 6 أكتوبر"><span class="proj-info"><b>يافطة كلادينج بسوق خضار 6 أكتوبر</b><small>16 صورة من التنفيذ</small></span></button></article>
+<article class="proj" data-title="أونو كوزمتكس بمدينة 6 أكتوبر الحي العاشر"><button type="button" class="proj-btn" data-name="أونو كوزمتكس بمدينة 6 أكتوبر الحي العاشر" data-count="20" data-img="https://memaraluminum.github.io/assets/projects/p32/001.webp"><img loading="lazy" src="https://memaraluminum.github.io/assets/projects/p32/001.webp" alt="أونو كوزمتكس بمدينة 6 أكتوبر الحي العاشر"><span class="proj-info"><b>أونو كوزمتكس بمدينة 6 أكتوبر الحي العاشر</b><small>20 صورة من التنفيذ</small></span></button></article>
+<article class="proj" data-title="ماركت نور الإسلام بشارع جسر السويس"><button type="button" class="proj-btn" data-name="ماركت نور الإسلام بشارع جسر السويس" data-count="23" data-img="https://memaraluminum.github.io/assets/projects/p33/001.webp"><img loading="lazy" src="https://memaraluminum.github.io/assets/projects/p33/001.webp" alt="ماركت نور الإسلام بشارع جسر السويس"><span class="proj-info"><b>ماركت نور الإسلام بشارع جسر السويس</b><small>23 صورة من التنفيذ</small></span></button></article>
+<article class="proj" data-title="محل ملابس زيانا بالحجاز بجانب المستشفى الوطني للعيون"><button type="button" class="proj-btn" data-name="محل ملابس زيانا بالحجاز بجانب المستشفى الوطني للعيون" data-count="19" data-img="https://memaraluminum.github.io/assets/projects/p34/001.webp"><img loading="lazy" src="https://memaraluminum.github.io/assets/projects/p34/001.webp" alt="محل ملابس زيانا بالحجاز بجانب المستشفى الوطني للعيون"><span class="proj-info"><b>محل ملابس زيانا بالحجاز بجانب المستشفى الوطني للعيون</b><small>19 صورة من التنفيذ</small></span></button></article>
+<article class="proj" data-title="يافطة سيركل K بمدينة نصر الحي السابع"><button type="button" class="proj-btn" data-name="يافطة سيركل K بمدينة نصر الحي السابع" data-count="16" data-img="https://memaraluminum.github.io/assets/projects/p35/001.webp"><img loading="lazy" src="https://memaraluminum.github.io/assets/projects/p35/001.webp" alt="يافطة سيركل K بمدينة نصر الحي السابع"><span class="proj-info"><b>يافطة سيركل K بمدينة نصر الحي السابع</b><small>16 صورة من التنفيذ</small></span></button></article>
+<article class="proj" data-title="بيوتي صالون ريڤا بالحجاز بجانب المستشفى الوطني للعيون"><button type="button" class="proj-btn" data-name="بيوتي صالون ريڤا بالحجاز بجانب المستشفى الوطني للعيون" data-count="16" data-img="https://memaraluminum.github.io/assets/projects/p36/001.webp"><img loading="lazy" src="https://memaraluminum.github.io/assets/projects/p36/001.webp" alt="بيوتي صالون ريڤا بالحجاز بجانب المستشفى الوطني للعيون"><span class="proj-info"><b>بيوتي صالون ريڤا بالحجاز بجانب المستشفى الوطني للعيون</b><small>16 صورة من التنفيذ</small></span></button></article>
+<article class="proj" data-title="مايكل براندز لإكسسوارات الموبايل بشارع شبرا بشبرا مصر"><button type="button" class="proj-btn" data-name="مايكل براندز لإكسسوارات الموبايل بشارع شبرا بشبرا مصر" data-count="15" data-img="https://memaraluminum.github.io/assets/projects/p37/001.webp"><img loading="lazy" src="https://memaraluminum.github.io/assets/projects/p37/001.webp" alt="مايكل براندز لإكسسوارات الموبايل بشارع شبرا بشبرا مصر"><span class="proj-info"><b>مايكل براندز لإكسسوارات الموبايل بشارع شبرا بشبرا مصر</b><small>15 صورة من التنفيذ</small></span></button></article>
+<article class="proj" data-title="يافطة هاشتاج بمنطقة التاشتوشي في باب الشعرية"><button type="button" class="proj-btn" data-name="يافطة هاشتاج بمنطقة التاشتوشي في باب الشعرية" data-count="13" data-img="https://memaraluminum.github.io/assets/projects/p38/001.webp"><img loading="lazy" src="https://memaraluminum.github.io/assets/projects/p38/001.webp" alt="يافطة هاشتاج بمنطقة التاشتوشي في باب الشعرية"><span class="proj-info"><b>يافطة هاشتاج بمنطقة التاشتوشي في باب الشعرية</b><small>13 صورة من التنفيذ</small></span></button></article>
+<article class="proj" data-title="محل فور تيم بالعتبة سوق الكهرباء"><button type="button" class="proj-btn" data-name="محل فور تيم بالعتبة سوق الكهرباء" data-count="22" data-img="https://memaraluminum.github.io/assets/projects/p39/001.webp"><img loading="lazy" src="https://memaraluminum.github.io/assets/projects/p39/001.webp" alt="محل فور تيم بالعتبة سوق الكهرباء"><span class="proj-info"><b>محل فور تيم بالعتبة سوق الكهرباء</b><small>22 صورة من التنفيذ</small></span></button></article>
+<article class="proj" data-title="معرض أثاث وموبيليا جاستن بمدينة نصر"><button type="button" class="proj-btn" data-name="معرض أثاث وموبيليا جاستن بمدينة نصر" data-count="11" data-img="https://memaraluminum.github.io/assets/projects/p40/001.webp"><img loading="lazy" src="https://memaraluminum.github.io/assets/projects/p40/001.webp" alt="معرض أثاث وموبيليا جاستن بمدينة نصر"><span class="proj-info"><b>معرض أثاث وموبيليا جاستن بمدينة نصر</b><small>11 صورة من التنفيذ</small></span></button></article>
+<article class="proj" data-title="محل مكة للموبايل بشارع أحمد عصمت بعين شمس"><button type="button" class="proj-btn" data-name="محل مكة للموبايل بشارع أحمد عصمت بعين شمس" data-count="11" data-img="https://memaraluminum.github.io/assets/projects/p41/001.webp"><img loading="lazy" src="https://memaraluminum.github.io/assets/projects/p41/001.webp" alt="محل مكة للموبايل بشارع أحمد عصمت بعين شمس"><span class="proj-info"><b>محل مكة للموبايل بشارع أحمد عصمت بعين شمس</b><small>11 صورة من التنفيذ</small></span></button></article>
+<article class="proj" data-title="برازر للأثاث المكتبي بمدينة نصر"><button type="button" class="proj-btn" data-name="برازر للأثاث المكتبي بمدينة نصر" data-count="11" data-img="https://memaraluminum.github.io/assets/projects/p42/001.webp"><img loading="lazy" src="https://memaraluminum.github.io/assets/projects/p42/001.webp" alt="برازر للأثاث المكتبي بمدينة نصر"><span class="proj-info"><b>برازر للأثاث المكتبي بمدينة نصر</b><small>11 صورة من التنفيذ</small></span></button></article>
+<article class="proj" data-title="يافطة أسعارنا بمؤسسة الزكاة"><button type="button" class="proj-btn" data-name="يافطة أسعارنا بمؤسسة الزكاة" data-count="9" data-img="https://memaraluminum.github.io/assets/projects/p43/001.webp"><img loading="lazy" src="https://memaraluminum.github.io/assets/projects/p43/001.webp" alt="يافطة أسعارنا بمؤسسة الزكاة"><span class="proj-info"><b>يافطة أسعارنا بمؤسسة الزكاة</b><small>9 صورة من التنفيذ</small></span></button></article>
+<article class="proj" data-title="يافطة فلافور لاند بشارع محمد الخلفاوي شبرا مصر"><button type="button" class="proj-btn" data-name="يافطة فلافور لاند بشارع محمد الخلفاوي شبرا مصر" data-count="10" data-img="https://memaraluminum.github.io/assets/projects/p44/001.webp"><img loading="lazy" src="https://memaraluminum.github.io/assets/projects/p44/001.webp" alt="يافطة فلافور لاند بشارع محمد الخلفاوي شبرا مصر"><span class="proj-info"><b>يافطة فلافور لاند بشارع محمد الخلفاوي شبرا مصر</b><small>10 صورة من التنفيذ</small></span></button></article>
+<article class="proj" data-title="تونيزن بوسط البلد"><button type="button" class="proj-btn" data-name="تونيزن بوسط البلد" data-count="10" data-img="https://memaraluminum.github.io/assets/projects/p45/001.webp"><img loading="lazy" src="https://memaraluminum.github.io/assets/projects/p45/001.webp" alt="تونيزن بوسط البلد"><span class="proj-info"><b>تونيزن بوسط البلد</b><small>10 صورة من التنفيذ</small></span></button></article>
+<article class="proj" data-title="المدينة المنورة للمجمدات"><button type="button" class="proj-btn" data-name="المدينة المنورة للمجمدات" data-count="21" data-img="https://memaraluminum.github.io/assets/projects/p46/001.webp"><img loading="lazy" src="https://memaraluminum.github.io/assets/projects/p46/001.webp" alt="المدينة المنورة للمجمدات"><span class="proj-info"><b>المدينة المنورة للمجمدات</b><small>21 صورة من التنفيذ</small></span></button></article>
+<article class="proj" data-title="الرويش صالون حلاقة رجالي بالخصوص"><button type="button" class="proj-btn" data-name="الرويش صالون حلاقة رجالي بالخصوص" data-count="7" data-img="https://memaraluminum.github.io/assets/projects/p47/001.webp"><img loading="lazy" src="https://memaraluminum.github.io/assets/projects/p47/001.webp" alt="الرويش صالون حلاقة رجالي بالخصوص"><span class="proj-info"><b>الرويش صالون حلاقة رجالي بالخصوص</b><small>7 صورة من التنفيذ</small></span></button></article>
+<article class="proj" data-title="يافطة كلادينج بساقية مكي بالجيزة"><button type="button" class="proj-btn" data-name="يافطة كلادينج بساقية مكي بالجيزة" data-count="6" data-img="https://memaraluminum.github.io/assets/projects/p48/001.webp"><img loading="lazy" src="https://memaraluminum.github.io/assets/projects/p48/001.webp" alt="يافطة كلادينج بساقية مكي بالجيزة"><span class="proj-info"><b>يافطة كلادينج بساقية مكي بالجيزة</b><small>6 صورة من التنفيذ</small></span></button></article>
+<article class="proj" data-title="اسكرينة وجراب بمول شبرا على الكورنيش"><button type="button" class="proj-btn" data-name="اسكرينة وجراب بمول شبرا على الكورنيش" data-count="6" data-img="https://memaraluminum.github.io/assets/projects/p49/001.webp"><img loading="lazy" src="https://memaraluminum.github.io/assets/projects/p49/001.webp" alt="اسكرينة وجراب بمول شبرا على الكورنيش"><span class="proj-info"><b>اسكرينة وجراب بمول شبرا على الكورنيش</b><small>6 صورة من التنفيذ</small></span></button></article>
+<article class="proj" data-title="سنتر حبيبة ستايل بالعتبة"><button type="button" class="proj-btn" data-name="سنتر حبيبة ستايل بالعتبة" data-count="6" data-img="https://memaraluminum.github.io/assets/projects/p50/001.webp"><img loading="lazy" src="https://memaraluminum.github.io/assets/projects/p50/001.webp" alt="سنتر حبيبة ستايل بالعتبة"><span class="proj-info"><b>سنتر حبيبة ستايل بالعتبة</b><small>6 صورة من التنفيذ</small></span></button></article>
+<article class="proj" data-title="مصنع بالعين السخنة بالمنطقة الصناعية"><button type="button" class="proj-btn" data-name="مصنع بالعين السخنة بالمنطقة الصناعية" data-count="17" data-img="https://memaraluminum.github.io/assets/projects/p51/001.webp"><img loading="lazy" src="https://memaraluminum.github.io/assets/projects/p51/001.webp" alt="مصنع بالعين السخنة بالمنطقة الصناعية"><span class="proj-info"><b>مصنع بالعين السخنة بالمنطقة الصناعية</b><small>17 صورة من التنفيذ</small></span></button></article>
+<article class="proj" data-title="مصنع أجيليتي بالمنطقة الصناعية بمدينة بدر"><button type="button" class="proj-btn" data-name="مصنع أجيليتي بالمنطقة الصناعية بمدينة بدر" data-count="7" data-img="https://memaraluminum.github.io/assets/projects/p53/001.webp"><img loading="lazy" src="https://memaraluminum.github.io/assets/projects/p53/001.webp" alt="مصنع أجيليتي بالمنطقة الصناعية بمدينة بدر"><span class="proj-info"><b>مصنع أجيليتي بالمنطقة الصناعية بمدينة بدر</b><small>7 صورة من التنفيذ</small></span></button></article>
+<article class="proj" data-title="مصنع بالمنطقة الصناعية بالعاشر من رمضان"><button type="button" class="proj-btn" data-name="مصنع بالمنطقة الصناعية بالعاشر من رمضان" data-count="5" data-img="https://memaraluminum.github.io/assets/projects/p54/001.webp"><img loading="lazy" src="https://memaraluminum.github.io/assets/projects/p54/001.webp" alt="مصنع بالمنطقة الصناعية بالعاشر من رمضان"><span class="proj-info"><b>مصنع بالمنطقة الصناعية بالعاشر من رمضان</b><small>5 صورة من التنفيذ</small></span></button></article>
+<article class="proj" data-title="تجاليد صاج معالج إلكتروستاتك وتركيبات ألومنيوم لكومبوند الخمائل بمدينة 6 أكتوبر"><button type="button" class="proj-btn" data-name="تجاليد صاج معالج إلكتروستاتك وتركيبات ألومنيوم لكومبوند الخمائل بمدينة 6 أكتوبر" data-count="20" data-img="https://memaraluminum.github.io/assets/projects/p55/001.webp"><img loading="lazy" src="https://memaraluminum.github.io/assets/projects/p55/001.webp" alt="تجاليد صاج معالج إلكتروستاتك وتركيبات ألومنيوم لكومبوند الخمائل بمدينة 6 أكتوبر"><span class="proj-info"><b>تجاليد صاج معالج إلكتروستاتك وتركيبات ألومنيوم لكومبوند الخمائل بمدينة 6 أكتوبر</b><small>20 صورة من التنفيذ</small></span></button></article>
+<article class="proj" data-title="توريد وتركيب جميع أعمال الأبواب والشبابيك الألومنيوم بقطاعاتها"><button type="button" class="proj-btn" data-name="توريد وتركيب جميع أعمال الأبواب والشبابيك الألومنيوم بقطاعاتها" data-count="12" data-img="https://memaraluminum.github.io/assets/projects/p56/001.webp"><img loading="lazy" src="https://memaraluminum.github.io/assets/projects/p56/001.webp" alt="توريد وتركيب جميع أعمال الأبواب والشبابيك الألومنيوم بقطاعاتها"><span class="proj-info"><b>توريد وتركيب جميع أعمال الأبواب والشبابيك الألومنيوم بقطاعاتها</b><small>12 صورة من التنفيذ</small></span></button></article>
+<article class="proj" data-title="عمارة سكنية بالتجمع الخامس"><button type="button" class="proj-btn" data-name="عمارة سكنية بالتجمع الخامس" data-count="8" data-img="https://memaraluminum.github.io/assets/projects/p57/001.webp"><img loading="lazy" src="https://memaraluminum.github.io/assets/projects/p57/001.webp" alt="عمارة سكنية بالتجمع الخامس"><span class="proj-info"><b>عمارة سكنية بالتجمع الخامس</b><small>8 صورة من التنفيذ</small></span></button></article>
+<article class="proj" data-title="كرفان W.C بحفلة كومبوند بادية بالم هيلز 6 أكتوبر"><button type="button" class="proj-btn" data-name="كرفان W.C بحفلة كومبوند بادية بالم هيلز 6 أكتوبر" data-count="8" data-img="https://memaraluminum.github.io/assets/projects/p58/001.webp"><img loading="lazy" src="https://memaraluminum.github.io/assets/projects/p58/001.webp" alt="كرفان W.C بحفلة كومبوند بادية بالم هيلز 6 أكتوبر"><span class="proj-info"><b>كرفان W.C بحفلة كومبوند بادية بالم هيلز 6 أكتوبر</b><small>8 صورة من التنفيذ</small></span></button></article>
+<article class="proj" data-title="واجهة كلادينج إماراتي بشبرا الخيمة"><button type="button" class="proj-btn" data-name="واجهة كلادينج إماراتي بشبرا الخيمة" data-count="4" data-img="https://memaraluminum.github.io/assets/projects/p59/001.webp"><img loading="lazy" src="https://memaraluminum.github.io/assets/projects/p59/001.webp" alt="واجهة كلادينج إماراتي بشبرا الخيمة"><span class="proj-info"><b>واجهة كلادينج إماراتي بشبرا الخيمة</b><small>4 صورة من التنفيذ</small></span></button></article>
+<article class="proj" data-title="يافطة كلادينج بسوق الرحاب فرع حامد موسى"><button type="button" class="proj-btn" data-name="يافطة كلادينج بسوق الرحاب فرع حامد موسى" data-count="4" data-img="https://memaraluminum.github.io/assets/projects/p60/001.webp"><img loading="lazy" src="https://memaraluminum.github.io/assets/projects/p60/001.webp" alt="يافطة كلادينج بسوق الرحاب فرع حامد موسى"><span class="proj-info"><b>يافطة كلادينج بسوق الرحاب فرع حامد موسى</b><small>4 صورة من التنفيذ</small></span></button></article>
+<article class="proj" data-title="لوجو حائط لشركة Arab Developers Holding"><button type="button" class="proj-btn" data-name="لوجو حائط لشركة Arab Developers Holding" data-count="4" data-img="https://memaraluminum.github.io/assets/projects/p61/001.webp"><img loading="lazy" src="https://memaraluminum.github.io/assets/projects/p61/001.webp" alt="لوجو حائط لشركة Arab Developers Holding"><span class="proj-info"><b>لوجو حائط لشركة Arab Developers Holding</b><small>4 صورة من التنفيذ</small></span></button></article>
+<article class="proj" data-title="كافيه نوفيل بمدينتي"><button type="button" class="proj-btn" data-name="كافيه نوفيل بمدينتي" data-count="4" data-img="https://memaraluminum.github.io/assets/projects/p62/001.webp"><img loading="lazy" src="https://memaraluminum.github.io/assets/projects/p62/001.webp" alt="كافيه نوفيل بمدينتي"><span class="proj-info"><b>كافيه نوفيل بمدينتي</b><small>4 صورة من التنفيذ</small></span></button></article>
+<article class="proj" data-title="مطعم سمسم بمول تجاري في شبرا مصر"><button type="button" class="proj-btn" data-name="مطعم سمسم بمول تجاري في شبرا مصر" data-count="3" data-img="https://memaraluminum.github.io/assets/projects/p63/001.webp"><img loading="lazy" src="https://memaraluminum.github.io/assets/projects/p63/001.webp" alt="مطعم سمسم بمول تجاري في شبرا مصر"><span class="proj-info"><b>مطعم سمسم بمول تجاري في شبرا مصر</b><small>3 صورة من التنفيذ</small></span></button></article>
+<article class="proj" data-title="أتيليه محمد إبراهيم بشارع مصر والسودان أمام نادي مصر للبترول بحدائق القبة"><button type="button" class="proj-btn" data-name="أتيليه محمد إبراهيم بشارع مصر والسودان أمام نادي مصر للبترول بحدائق القبة" data-count="3" data-img="https://memaraluminum.github.io/assets/projects/p64/001.webp"><img loading="lazy" src="https://memaraluminum.github.io/assets/projects/p64/001.webp" alt="أتيليه محمد إبراهيم بشارع مصر والسودان أمام نادي مصر للبترول بحدائق القبة"><span class="proj-info"><b>أتيليه محمد إبراهيم بشارع مصر والسودان أمام نادي مصر للبترول بحدائق القبة</b><small>3 صورة من التنفيذ</small></span></button></article>
+<article class="proj" data-title="يافطة كلادينج بالجيزة"><button type="button" class="proj-btn" data-name="يافطة كلادينج بالجيزة" data-count="3" data-img="https://memaraluminum.github.io/assets/projects/p65/001.webp"><img loading="lazy" src="https://memaraluminum.github.io/assets/projects/p65/001.webp" alt="يافطة كلادينج بالجيزة"><span class="proj-info"><b>يافطة كلادينج بالجيزة</b><small>3 صورة من التنفيذ</small></span></button></article>
+<article class="proj" data-title="مشروع حدائق الفسطاط بمصر القديمة"><button type="button" class="proj-btn" data-name="مشروع حدائق الفسطاط بمصر القديمة" data-count="3" data-img="https://memaraluminum.github.io/assets/projects/p66/001.webp"><img loading="lazy" src="https://memaraluminum.github.io/assets/projects/p66/001.webp" alt="مشروع حدائق الفسطاط بمصر القديمة"><span class="proj-info"><b>مشروع حدائق الفسطاط بمصر القديمة</b><small>3 صورة من التنفيذ</small></span></button></article>
+<article class="proj" data-title="تريست بالعتبة شارع عبدالعزيز"><button type="button" class="proj-btn" data-name="تريست بالعتبة شارع عبدالعزيز" data-count="2" data-img="https://memaraluminum.github.io/assets/projects/p67/001.webp"><img loading="lazy" src="https://memaraluminum.github.io/assets/projects/p67/001.webp" alt="تريست بالعتبة شارع عبدالعزيز"><span class="proj-info"><b>تريست بالعتبة شارع عبدالعزيز</b><small>2 صورة من التنفيذ</small></span></button></article>
+<article class="proj" data-title="الإسماعيلية لتجارة الموبايلات بمول شبرا كورنيش النيل"><button type="button" class="proj-btn" data-name="الإسماعيلية لتجارة الموبايلات بمول شبرا كورنيش النيل" data-count="2" data-img="https://memaraluminum.github.io/assets/projects/p68/001.webp"><img loading="lazy" src="https://memaraluminum.github.io/assets/projects/p68/001.webp" alt="الإسماعيلية لتجارة الموبايلات بمول شبرا كورنيش النيل"><span class="proj-info"><b>الإسماعيلية لتجارة الموبايلات بمول شبرا كورنيش النيل</b><small>2 صورة من التنفيذ</small></span></button></article>
+<article class="proj" data-title="قاعة أفراح بالسواح"><button type="button" class="proj-btn" data-name="قاعة أفراح بالسواح" data-count="1" data-img="https://memaraluminum.github.io/assets/projects/p69/001.webp"><img loading="lazy" src="https://memaraluminum.github.io/assets/projects/p69/001.webp" alt="قاعة أفراح بالسواح"><span class="proj-info"><b>قاعة أفراح بالسواح</b><small>1 صورة من التنفيذ</small></span></button></article>
+<article class="proj" data-title="الكينج لإكسسوارات الموبايل بالعتبة"><button type="button" class="proj-btn" data-name="الكينج لإكسسوارات الموبايل بالعتبة" data-count="1" data-img="https://memaraluminum.github.io/assets/projects/p70/001.webp"><img loading="lazy" src="https://memaraluminum.github.io/assets/projects/p70/001.webp" alt="الكينج لإكسسوارات الموبايل بالعتبة"><span class="proj-info"><b>الكينج لإكسسوارات الموبايل بالعتبة</b><small>1 صورة من التنفيذ</small></span></button></article>
+<article class="proj" data-title="كاونتر H PRESSO بالحجاز بجانب المستشفى الوطني للعيون"><button type="button" class="proj-btn" data-name="كاونتر H PRESSO بالحجاز بجانب المستشفى الوطني للعيون" data-count="1" data-img="https://memaraluminum.github.io/assets/projects/p71/001.webp"><img loading="lazy" src="https://memaraluminum.github.io/assets/projects/p71/001.webp" alt="كاونتر H PRESSO بالحجاز بجانب المستشفى الوطني للعيون"><span class="proj-info"><b>كاونتر H PRESSO بالحجاز بجانب المستشفى الوطني للعيون</b><small>1 صورة من التنفيذ</small></span></button></article>
+<article class="proj" data-title="البنك الزراعي المصري — فرع قرية القارة بمركز نجع حمادي بمحافظة قنا"><button type="button" class="proj-btn" data-name="البنك الزراعي المصري — فرع قرية القارة بمركز نجع حمادي بمحافظة قنا" data-count="1" data-img="https://memaraluminum.github.io/assets/projects/p72/001.webp"><img loading="lazy" src="https://memaraluminum.github.io/assets/projects/p72/001.webp" alt="البنك الزراعي المصري — فرع قرية القارة بمركز نجع حمادي بمحافظة قنا"><span class="proj-info"><b>البنك الزراعي المصري — فرع قرية القارة بمركز نجع حمادي بمحافظة قنا</b><small>1 صورة من التنفيذ</small></span></button></article>
+</div>
+<p id="no-results" hidden style="text-align:center;color:var(--muted);font-weight:700">مفيش مشروع بالاسم ده — جرّب كلمة تانية أو كلمنا واتساب.</p>
+<div class="more-wrap"><button class="btn btn-navy" id="show-more" type="button">عرض كل المشاريع</button></div>
+</div></section>
+
+<section class="quote-sec" id="quote"><div class="wrap">
+<div class="sec-head"><span class="kicker" style="color:#ffc95c">طلب عرض سعر</span><h2>عندك مشروع؟ ابعته وهنجهز لك عرض سعر واضح</h2><p>اختار الخدمة واكتب المقاسات والمكان، وهنبعت طلبك جاهز على واتساب معمار مباشرة.</p></div>
+<div class="quote-grid">
+<form class="qcard" id="quote-form">
+<label for="q-service">نوع الشغل</label>
+<select id="q-service"><option>شبابيك وأبواب ألومنيوم</option><option>أبواب وشبابيك داخلية</option><option>واجهات زجاجية</option><option>كلادينج</option><option>ديكورات وتشطيبات</option><option>أعمال إعلانات</option><option>شغل تاني</option></select>
+<label for="q-size">المقاسات التقريبية (لو متاحة)</label>
+<input id="q-size" type="text" placeholder="مثال: شباك ١٥٠×١٢٠ — عدد ٣">
+<label for="q-place">مكان المشروع</label>
+<input id="q-place" type="text" placeholder="مثال: الخصوص، التجمع، ٦ أكتوبر…">
+<label for="q-notes">تفاصيل إضافية</label>
+<textarea id="q-notes" rows="3" placeholder="أي تفاصيل تساعدنا نجهز عرض السعر"></textarea>
+<button class="btn btn-wa" type="submit">ابعت الطلب على واتساب</button>
+<p style="color:var(--muted);margin:12px 0 0;font-size:14px">أو استخدم صفحة عرض السعر الحالية: <a href="https://memaraluminum.github.io/quote.html" style="color:var(--sky);font-weight:900">memaraluminum.github.io/quote.html</a></p>
+</form>
+<div class="qside">
+<div class="box"><h3>واتساب مباشر</h3><p>كلمنا على <b dir="ltr">01124988697</b> في مواعيد العمل: السبت–الخميس ٩ صباحًا–٦ مساءً، والجمعة إجازة.</p></div>
+<div class="box"><h3>ابعتلنا صور المكان</h3><p>صور المكان والمقاسات بتساعدنا نجهز عرض سعر أدق وأسرع.</p></div>
+<div class="box"><h3>معاينة ورفع مقاسات</h3><p>لأي استفسار عن الأسعار أو المقاسات أو حجز معاينة، ابعتلنا رسالة وهنرد عليك في مواعيد العمل.</p></div>
+</div>
+</div></div></section>
+
+<section><div class="wrap"><div class="expat">
+<div><span class="kicker">للمغتربين</span><h2>برّه مصر وعاوز تشطّب شقتك أو محلك؟</h2><p>عندنا صفحة مخصوصة لتشطيبات المغتربين — شوف التفاصيل وابعتلنا طلبك من أي مكان.</p></div>
+<a class="btn btn-navy" href="https://memaraluminum.github.io/expat.html">تشطيب للمغتربين</a>
+</div></div></section>
+
+<section class="faq" style="padding-top:0"><div class="wrap">
+<div class="sec-head"><span class="kicker">أسئلة شائعة</span><h2>قبل ما تكلمنا</h2></div>
+<details><summary>أطلب عرض سعر إزاي؟</summary><p>من نموذج طلب عرض السعر فوق، أو واتساب على 01124988697، أو صفحة عرض السعر الحالية. ابعت المقاسات أو صور المكان عشان العرض يبقى واضح.</p></details>
+<details><summary>مواعيد العمل إيه؟</summary><p>السبت إلى الخميس من ٩ صباحًا لحد ٦ مساءً، والجمعة إجازة.</p></details>
+<details><summary>مقرّكم فين؟</summary><p>الخصوص بمحافظة القليوبية، ومشاريعنا المنفذة وصلت لأماكن كتير — شوف قسم «من مشاريعنا» فوق.</p></details>
+<details><summary>بتشتغلوا للبيوت ولا المحلات بس؟</summary><p>للبيوت والمحلات والشركات: شبابيك وأبواب، واجهات زجاجية، كلادينج، ديكورات وتشطيبات، وأعمال إعلانات.</p></details>
+</div></section>
+
+<section id="contact" style="padding-top:0"><div class="wrap">
+<div class="sec-head"><span class="kicker">تواصل معانا</span><h2>زورنا أو كلّمنا</h2></div>
+<div class="contact-grid">
+<div class="contact"><h3>المقر ومواعيد العمل</h3><p>الخصوص — محافظة القليوبية<br>السبت–الخميس: ٩ صباحًا–٦ مساءً<br>الجمعة: إجازة</p></div>
+<div class="contact"><h3>واتساب</h3><p><a href="https://wa.me/201124988697" dir="ltr">01124988697</a><br>للاستفسار عن الأسعار والمقاسات وحجز المعاينات.</p></div>
+<div class="contact"><h3>فيسبوك والبريد</h3><p><a href="https://www.facebook.com/memaraluminum.eg">صفحتنا على فيسبوك</a><br><a href="mailto:mmarllalmwnywm@gmail.com">mmarllalmwnywm@gmail.com</a></p></div>
+</div></div></section>
+</main>
+
+<footer><div class="wrap">
+<span class="logo">معمار للألمونيوم</span>
+<p>ديكور وتشطيبات، واجهات زجاجية، كلادينج، إعلانات وأعمال ألومنيوم — الخصوص، القليوبية.<br>
+<a href="https://memaraluminum.github.io/">الموقع الحالي</a> · <a href="https://memaraluminum.github.io/quote.html">طلب عرض سعر</a> · <a href="https://memaraluminum.github.io/expat.html">تشطيب للمغتربين</a> · <a href="https://www.facebook.com/memaraluminum.eg">فيسبوك</a></p>
+<p style="font-size:14px">دي معاينة تصميم للمراجعة فقط، ولم تُطبق على الموقع الحي.</p>
+</div></footer>
+
+<div class="bottombar">
+<a class="btn btn-wa" href="https://wa.me/201124988697">واتساب</a>
+<a class="btn btn-amber" href="#quote">اطلب عرض سعر</a>
+</div>
+
+<dialog id="proj-dialog"><img id="dlg-img" alt=""><div class="dlg-body">
+<h3 id="dlg-name"></h3><p id="dlg-count"></p>
+<div class="dlg-actions"><a class="btn btn-wa" id="dlg-wa" href="https://wa.me/201124988697">عاوز شغل زي ده</a>
+<button class="btn btn-ghost" type="button" onclick="document.getElementById('proj-dialog').close()">إغلاق</button></div>
+</div></dialog>
+
+<script>
+const grid=document.getElementById('proj-grid'),items=[...grid.children],search=document.getElementById('proj-search'),
+moreBtn=document.getElementById('show-more'),noRes=document.getElementById('no-results');let expanded=false;
+function render(){const q=search.value.trim();let shown=0;
+items.forEach((el,i)=>{const match=!q||el.dataset.title.includes(q);const within=expanded||q||i<12;
+const vis=match&&within;el.style.display=vis?'':'none';if(vis)shown++;});
+noRes.hidden=shown>0;moreBtn.style.display=(q||expanded)?'none':'';}
+search.addEventListener('input',render);moreBtn.addEventListener('click',()=>{expanded=true;render();});render();
+const dlg=document.getElementById('proj-dialog');
+grid.addEventListener('click',e=>{const b=e.target.closest('.proj-btn');if(!b)return;
+document.getElementById('dlg-img').src=b.dataset.img;document.getElementById('dlg-img').alt=b.dataset.name;
+document.getElementById('dlg-name').textContent=b.dataset.name;
+document.getElementById('dlg-count').textContent=b.dataset.count+' صورة موثقة من تنفيذنا لهذا المشروع.';
+document.getElementById('dlg-wa').href='https://wa.me/201124988697?text='+encodeURIComponent('أهلًا معمار للألمونيوم، شفت مشروع «'+b.dataset.name+'» وعاوز أستفسر عن شغل مشابه.');
+dlg.showModal();});
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close();});
+document.getElementById('quote-form').addEventListener('submit',e=>{e.preventDefault();
+const s=document.getElementById('q-service').value,size=document.getElementById('q-size').value.trim(),
+place=document.getElementById('q-place').value.trim(),notes=document.getElementById('q-notes').value.trim();
+let msg='أهلًا معمار للألمونيوم، عاوز أطلب عرض سعر.\nنوع الشغل: '+s;
+if(size)msg+='\nالمقاسات: '+size;if(place)msg+='\nمكان المشروع: '+place;if(notes)msg+='\nتفاصيل: '+notes;
+window.open('https://wa.me/201124988697?text='+encodeURIComponent(msg),'_blank');});
+</script>
+</body></html>
