@@ -52,10 +52,6 @@ h1 em{font-style:normal;background:linear-gradient(90deg,var(--acc2),#fff,var(--
 .scroll-hint{position:absolute;bottom:18px;left:22px;width:26px;height:42px;border:2px solid rgba(255,255,255,.7);border-radius:14px}
 .scroll-hint::after{content:"";position:absolute;top:7px;left:50%;width:5px;height:9px;margin-left:-2.5px;border-radius:4px;background:#fff;animation:drop 1.6s infinite}
 @keyframes drop{60%{transform:translateY(14px);opacity:0}100%{opacity:0}}
-.marquee{overflow:hidden;background:var(--acc);color:#fff;padding:13px 0;transform:rotate(-1.1deg) scale(1.03);margin:-8px 0 0;box-shadow:0 16px 40px rgba(0,0,0,.2)}
-.marquee-track{display:flex;width:max-content;animation:marq 26s linear infinite;font-weight:900;font-size:18px;white-space:nowrap}
-.marquee:hover .marquee-track{animation-play-state:paused}
-@keyframes marq{to{transform:translateX(50%)}}
 section{width:min(1180px,100%);margin:auto;padding:clamp(56px,9vw,96px) clamp(18px,5vw,48px) 10px}
 .kicker{color:var(--acc);font-weight:900;letter-spacing:.5px}
 h2{font-size:clamp(30px,6vw,52px);font-weight:var(--hweight);letter-spacing:-1px;margin:8px 0 12px}
@@ -172,8 +168,6 @@ html[dir=ltr] .wa-float{left:auto;right:16px}
 html[dir=ltr] .scroll-hint{left:auto;right:22px}
 html[dir=ltr] .steps::before,html[dir=ltr] .steps .fill{right:auto;left:23px}
 html[dir=ltr] .svc .num{left:auto;right:18px}
-html[dir=ltr] .marquee-track{animation-name:marqL}
-@keyframes marqL{to{transform:translateX(-50%)}}
 html[dir=ltr] body{font-family:'Tajawal',system-ui,sans-serif}
 .side-menu.no-trans{transition:none!important}
 
@@ -237,7 +231,6 @@ html[dir=ltr] body{font-family:'Tajawal',system-ui,sans-serif}
  </div><div class="scroll-hint" aria-hidden="true"></div>
 </div>
 
-<div class="marquee" aria-hidden="true"><div class="marquee-track"><span>شبابيك وأبواب ألومنيوم ✦ واجهات زجاجية ✦ كلادينج ✦ كيرتن وول ✦ هاندريل زجاج ✦ ديكورات وتشطيبات ✦ أعمال إعلانات وحروف ✦&nbsp;</span><span>شبابيك وأبواب ألومنيوم ✦ واجهات زجاجية ✦ كلادينج ✦ كيرتن وول ✦ هاندريل زجاج ✦ ديكورات وتشطيبات ✦ أعمال إعلانات وحروف ✦&nbsp;</span></div></div>
 
 <section id="services"><p class="kicker reveal">خدماتنا</p><h2 class="reveal">سبع خدمات، شغل واحد مضبوط</h2>
 <p class="sub reveal">اختار الخدمة اللي محتاجها، وهتتعبّى لوحدها في نموذج المعاينة تحت.</p>
